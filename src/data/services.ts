@@ -8,6 +8,8 @@ export interface PrimaryServiceConfig {
   id: PrimaryServiceId;
   code: string;
   category: Exclude<ServiceCategory, 'all'>;
+  image: string;
+  relatedCapabilities: SecondaryCapabilityId[];
   featured?: boolean;
 }
 
@@ -29,28 +31,51 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     id: 'mechanical',
     code: '01',
     category: 'mechanical',
+    image: '/images/showroom/story-mechanical.jpg',
+    relatedCapabilities: ['diagnostics', 'electrical', 'brakes'],
     featured: true,
   },
   {
     id: 'car-wash',
     code: '02',
     category: 'wash-detailing',
+    image: '/images/showroom/story-steam-wash.jpg',
+    relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'auto-painting',
     code: '03',
     category: 'body-paint',
+    image: '/images/showroom/story-painting.jpg',
+    relatedCapabilities: ['denting'],
   },
   {
     id: 'detailing',
     code: '04',
     category: 'wash-detailing',
+    image: '/images/showroom/story-detailing.jpg',
+    relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'maintenance',
     code: '05',
     category: 'maintenance',
+    image: '/images/showroom/story-maintenance.jpg',
+    relatedCapabilities: ['oil-change', 'ac-service', 'tyres', 'alignment'],
   },
+];
+
+/**
+ * Exact 5-step Pinned Scroll-Storytelling sequence ("The SyamZ Standard"):
+ * 1. Mechanical Diagnostics -> 2. Precision Auto Painting -> 3. Ceramic Detailing
+ * -> 4. Steam Wash -> 5. Scheduled Maintenance
+ */
+export const STORY_SEQUENCE: PrimaryServiceConfig[] = [
+  PRIMARY_SERVICES.find((s) => s.id === 'mechanical')!,
+  PRIMARY_SERVICES.find((s) => s.id === 'auto-painting')!,
+  PRIMARY_SERVICES.find((s) => s.id === 'detailing')!,
+  PRIMARY_SERVICES.find((s) => s.id === 'car-wash')!,
+  PRIMARY_SERVICES.find((s) => s.id === 'maintenance')!,
 ];
 
 export const SECONDARY_CAPABILITIES: SecondaryCapabilityConfig[] = [
@@ -64,6 +89,12 @@ export const SECONDARY_CAPABILITIES: SecondaryCapabilityConfig[] = [
   { id: 'brakes', parentCategory: 'mechanical' },
   { id: 'alignment', parentCategory: 'maintenance' },
 ];
+
+export const SHOWROOM_MEDIA = {
+  hero: '/images/showroom/hero-showroom.jpg',
+  compareBefore: '/images/showroom/compare-before.jpg',
+  compareAfter: '/images/showroom/compare-after.jpg',
+} as const;
 
 export const CONTACT_CONSTANTS = {
   phoneE164: '+971555416655',

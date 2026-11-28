@@ -5,6 +5,13 @@ export const en: TranslationDictionary = {
     pageTitle: 'SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11',
     langSwitchLabel: 'Switch language to Arabic',
   },
+  preloader: {
+    bayTag: 'SHARJAH INDUSTRIAL AREA 11 • MULTI-BAY SHOWROOM',
+    telemetryLabel: 'BAY TELEMETRY INITIALIZING',
+    skipButton: 'Skip',
+    replayButton: 'Replay Intro',
+    openingStatus: 'OPENING WORKSHOP BAY',
+  },
   brand: {
     name: 'SyamZ Garage®',
     legalName: 'Tareeq Al Fakhr Auto Maintenance L.L.C.',
@@ -25,8 +32,9 @@ export const en: TranslationDictionary = {
     scheduleDetail: 'Call or WhatsApp to confirm immediate bay availability',
   },
   nav: {
+    standard: 'The Standard',
     services: 'Services',
-    whySyamz: 'Why SyamZ',
+    transformations: 'Detailing Results',
     location: 'Location',
     bookService: 'Book Service',
     callWorkshop: '055 541 6655',
@@ -35,50 +43,63 @@ export const en: TranslationDictionary = {
     menuClose: 'Close navigation menu',
   },
   hero: {
-    eyebrow: 'SHARJAH INDUSTRIAL AREA 11 • COMPLETE AUTO CARE',
-    headlineMain: 'Precision Auto Engineering & Detailing',
-    headlineAccent: 'Under One Roof.',
+    eyebrow: 'COMPLETE AUTO CARE • SHARJAH INDUSTRIAL AREA 11',
+    headlineTop: 'PRECISION MOTORSPORT',
+    headlineBottom: 'COMPLETE AUTO CARE.',
     description:
-      'From advanced mechanical diagnostics and scheduled servicing to precision body refinishing, steam washing, and executive detailing—SyamZ Garage® delivers dependable, multi-bay care directly opposite Industrial Area Police Station in Sharjah.',
+      'Step into Sharjah’s integrated multi-bay automotive facility—uniting OBD mechanical diagnostics, pressurized oven painting, mirror paint correction, thermal steam washing, and scheduled maintenance opposite Industrial Area Police Station.',
     primaryCta: 'Book an Appointment',
     whatsappCta: 'WhatsApp +971 555 41 66 55',
     callCta: 'Call 055 541 6655',
-    trustItems: {
-      trnTitle: 'UAE Tax Registered',
-      trnValue: 'TRN: 104839620200003',
-      facilityTitle: 'Multi-Bay Workshop',
-      facilityValue: 'Mechanical, Paint, Wash & Alignment',
-      coverageTitle: 'Prime Sharjah Access',
-      coverageValue: 'Opp. Industrial Area Police Station',
-    },
-    showcase: {
-      panelLabel: 'INTEGRATED WORKSHOP FACILITY',
-      bayStatus: 'Active Multi-Service Bays',
-      pillarsHeading: 'Five Core Workshop Divisions',
-      locationBadge: 'Industrial Area 11, Sharjah',
-      scheduleBadge: 'Sat – Thu • Direct Reception & Recovery Access',
+    scrollCue: 'SCROLL TO EXPLORE',
+    statsPill: {
+      location: 'Sharjah Industrial Area 11',
+      facility: 'Multi-Bay Facility',
+      trn: 'TRN: 104839620200003',
+      schedule: 'Sat – Thu Reception',
     },
   },
-  services: {
-    eyebrow: 'CORE WORKSHOP DIVISIONS',
-    heading: 'Complete Automotive Care, Engineered Around Your Vehicle',
+  story: {
+    eyebrow: 'THE SYAMZ STANDARD',
+    heading: 'Five Dedicated Divisions. One Seamless Workshop Flow.',
     subheading:
-      'Explore our five primary workshop pillars and specialized technical bays. Select any capability to pre-load an instant service booking or estimate request.',
+      'Scroll through our five precision bays engineered to take your vehicle from mechanical diagnostics to showroom-grade gloss.',
+    stepOfLabel: 'DIVISION',
+    bookBayCta: 'Book This Division',
+    scrollHint: 'Keep scrolling to cycle through all 5 divisions',
+  },
+  services: {
+    eyebrow: 'VISUAL SERVICE SHOWCASE',
+    heading: 'Engineered Across Every Bay',
+    subheading:
+      'Inspect any primary division for detailed deliverables or select specialized technical stations to pre-fill your appointment request.',
     filters: {
-      all: 'All Services',
+      all: 'All Divisions',
       mechanical: 'Mechanical & Diagnostics',
       'wash-detailing': 'Wash & Detailing',
       'body-paint': 'Painting & Denting',
       maintenance: 'Maintenance & Tyres',
     },
-    selectServiceCta: 'Select for Estimate',
+    inspectCta: 'Inspect Bay',
+    selectServiceCta: 'Select for Booking',
     selectedServiceCta: 'Added to Request',
+    modal: {
+      eyebrow: 'WORKSHOP DIVISION SPECIFICATION',
+      deliverablesHeading: 'Key Inspection & Service Deliverables',
+      bookThisServiceCta: 'Book This Service',
+      closeLabel: 'Close service details',
+      whatsappInquiryCta: 'Ask on WhatsApp',
+    },
     primaryItems: {
       mechanical: {
         title: 'Mechanical Repair',
         badge: 'Engine • Brakes • Diagnostics',
         summary:
-          'Comprehensive mechanical troubleshooting and precision repairs across powertrain, suspension, steering, braking, and vehicle electronics.',
+          'Full-spectrum powertrain, suspension, braking, electrical, and ECU computer diagnostics executed with transparent pre-work reporting.',
+        storyTitle: 'Mechanical Diagnostics',
+        storySubtitle:
+          'Deep ECU fault scanning, powertrain precision repairs, suspension geometry, and brake system overhauls—diagnosed right the first time.',
+        storyMetric: 'OBD-II ECU & Heavy Mechanical Lifts',
         highlights: [
           'Engine, transmission & cooling system repair',
           'Suspension, steering rack & drivetrain overhaul',
@@ -90,7 +111,11 @@ export const en: TranslationDictionary = {
         title: 'Car Wash & Steam Wash',
         badge: 'Exterior • Interior • Sanitization',
         summary:
-          'Thorough multi-stage exterior foam washing, underbody rinsing, and high-temperature steam sanitization for spotless cabins and engine bays.',
+          'pH-balanced snow-foam exterior washing combined with high-temperature cabin, AC duct, and engine bay steam sanitization.',
+        storyTitle: 'Steam Wash',
+        storySubtitle:
+          'High-temperature dry steam lifts embedded grime, sanitizes cabin vents, and refreshes engine bays safely without harsh moisture runoff.',
+        storyMetric: 'Thermal Sanitization & Foam Bays',
         highlights: [
           'Safe snow-foam exterior wash & microfibre dry',
           'Deep interior vacuuming & trim dressing',
@@ -102,7 +127,11 @@ export const en: TranslationDictionary = {
         title: 'Auto Painting & Denting',
         badge: 'Body Repair • Color Matching',
         summary:
-          'Expert panel beating, dent removal, and controlled-booth refinishing using computerized color matching for factory-grade gloss and durability.',
+          'Expert panel beating, precision dent restoration, computerized OEM color matching, and dust-controlled oven booth refinishing.',
+        storyTitle: 'Precision Auto Painting',
+        storySubtitle:
+          'Computerized OEM paint code mixing and controlled clear-coat baking restore factory panel alignment and flawless metallic depth.',
+        storyMetric: 'Pressurized Paint Booth & Color Match',
         highlights: [
           'Precision panel denting & chassis alignment',
           'Computerized OEM paint code color matching',
@@ -114,7 +143,11 @@ export const en: TranslationDictionary = {
         title: 'Detailing & Polish',
         badge: 'Paint Correction • Interior Care',
         summary:
-          'Multi-stage machine polishing, swirl removal, and deep cabin rejuvenation engineered to restore showroom depth and protect against UAE heat.',
+          'Multi-stage machine paint correction, swirl & haze elimination, ceramic gloss protection, and executive interior leather/fabric care.',
+        storyTitle: 'Ceramic Detailing',
+        storySubtitle:
+          'Multi-stage rotary and dual-action paint correction erases harsh wash swirls and locks in liquid-glass reflections built for the UAE climate.',
+        storyMetric: 'Multi-Stage Swirl Removal & UV Shield',
         highlights: [
           'Multi-stage machine polish & swirl mark removal',
           'Paint sealant, wax & UV gloss protection',
@@ -126,7 +159,11 @@ export const en: TranslationDictionary = {
         title: 'Maintenance & Oil Change',
         badge: 'Periodic Service • AC • Alignment',
         summary:
-          'Preventive periodic servicing, premium synthetic oil changes, UAE-climate AC performance servicing, tyre replacement, and wheel alignment.',
+          'Scheduled manufacturer-grade oil & filter changes, UAE-ready AC cooling overhaul, tyre fitting, and laser wheel alignment & balancing.',
+        storyTitle: 'Scheduled Maintenance',
+        storySubtitle:
+          'Preventive synthetic oil servicing, ice-cold AC diagnostics, tyre care, and precision wheel alignment keep every kilometer effortless.',
+        storyMetric: 'Synthetic Lube, AC & 3D Alignment',
         highlights: [
           'Engine oil, oil filter, air & cabin filter service',
           'Multi-point safety & fluid level inspection',
@@ -135,11 +172,11 @@ export const en: TranslationDictionary = {
         ],
       },
     },
-    secondaryEyebrow: 'SPECIALIZED WORKSHOP CAPABILITIES',
-    secondaryHeading: 'Dedicated Bays & Technical Stations',
+    secondaryEyebrow: 'SPECIALIZED WORKSHOP STATIONS',
+    secondaryHeading: 'Nine Dedicated Technical Capabilities',
     secondarySubheading:
-      'Tap any specialized station below to toggle it directly inside your booking or estimate request.',
-    addCapabilityHint: 'Tap to include in estimate',
+      'Tap any technical station to add or remove it directly inside your multi-service booking request.',
+    addCapabilityHint: 'Toggle in booking request',
     secondaryItems: {
       'oil-change': {
         title: 'Oil Change',
@@ -179,98 +216,123 @@ export const en: TranslationDictionary = {
       },
     },
   },
-  whyChoose: {
-    eyebrow: 'WHY CHOOSE SYAMZ GARAGE®',
-    heading: 'Built on Workshop Transparency & Multi-Bay Precision',
+  comparison: {
+    eyebrow: 'BEFORE & AFTER SHOWCASE',
+    heading: 'Paint Correction & Mirror Detailing',
     subheading:
-      'Operated under Tareeq Al Fakhr Auto Maintenance L.L.C., our Sharjah facility combines mechanical depth, bodyshop craftsmanship, and detailing finesse in one accessible location.',
+      'Drag the telemetry slider to inspect how multi-stage machine compounding and gloss sealing transform heavily swirled, sun-hazed clear coat into showroom-grade depth.',
+    beforeLabel: 'BEFORE',
+    beforeSublabel: 'Wash Swirls & Oxidation',
+    afterLabel: 'AFTER',
+    afterSublabel: 'SyamZ Paint Correction',
+    dragHint: 'Drag slider or use arrow keys',
+    presets: {
+      before: 'Inspect Before',
+      split: '50 / 50 Split',
+      after: 'Inspect After',
+    },
+    bookDetailingCta: 'Book Detailing & Paint Correction',
+    highlights: [
+      'Removes swirl marks, oxidation haze & light clear-coat marring',
+      'Restores true optical reflection under harsh UAE sunlight',
+      'Finished with UV sealant & hydrophobic gloss protection',
+    ],
+  },
+  whyChoose: {
+    eyebrow: 'WHY SYAMZ GARAGE®',
+    heading: 'Transparent Diagnostics. Multi-Bay Execution.',
+    subheading:
+      'Operated under Tareeq Al Fakhr Auto Maintenance L.L.C. in Sharjah Industrial Area 11, built for drivers who demand both technical rigor and showroom presentation.',
     pillars: [
       {
         number: '01',
         title: 'Transparent Written Estimates',
         description:
-          'Clear diagnostic findings and itemized service approvals before any mechanical, body, or maintenance work begins—no hidden charges.',
+          'Itemized diagnostic reports and clear cost approval before any wrench turns or paint mixes.',
       },
       {
         number: '02',
-        title: 'Skilled Multi-Discipline Technicians',
+        title: 'Specialist Technicians',
         description:
-          'Dedicated specialists across mechanical diagnostics, auto electricals, denting & painting, and precision detailing.',
+          'Dedicated mechanical, electrical, body/paint, and detailing craftspeople in separate bays.',
       },
       {
         number: '03',
-        title: 'Multi-Bay Turnaround Efficiency',
+        title: 'Single-Visit Multi-Bay Flow',
         description:
-          'Separate wash, lift, paint, and alignment bays allow you to combine routine maintenance, repairs, and detailing in a single visit.',
+          'Combine scheduled oil servicing, brake repair, steam wash, and polish under one roof.',
       },
       {
         number: '04',
-        title: 'Prime Industrial Area 11 Access',
+        title: 'Landmark Sharjah Location',
         description:
-          'Conveniently situated directly opposite Industrial Area Police Station in Sharjah for effortless drop-off, pickup, and recovery access.',
+          'Directly opposite Industrial Area Police Station in Industrial Area 11 for effortless access.',
       },
     ],
-    bannerTitle: 'Need immediate diagnostic advice or recovery drop-off coordination?',
-    bannerSubtitle: 'Speak directly with our workshop reception team on phone or WhatsApp.',
-    bannerCta: 'Call 055 541 6655',
   },
   booking: {
-    eyebrow: 'BOOK SERVICE OR REQUEST AN ESTIMATE',
-    heading: 'Schedule Your Workshop Visit',
+    eyebrow: 'RESERVE A WORKSHOP BAY',
+    heading: 'Book Your Service or Request an Estimate',
     subheading:
-      'Share your vehicle details and select the services you need. You will receive an instant booking reference with optional one-tap WhatsApp or Email dispatch to our reception desk.',
+      'Complete two quick steps to generate an instant booking reference and optionally dispatch your structured summary directly via WhatsApp or Email.',
+    steps: {
+      step1: 'Vehicle & Services',
+      step2: 'Schedule & Contact',
+      nextCta: 'Continue to Schedule & Contact',
+      backCta: 'Back to Vehicle & Services',
+    },
     sideHighlights: [
-      'Combine multiple mechanical, wash, paint, or maintenance services in one visit.',
-      'Clear inspection & upfront cost confirmation upon vehicle reception.',
-      'Easy landmark arrival opposite Industrial Area Police Station, Sharjah.',
+      'Pre-select multiple mechanical, paint, detailing, or maintenance bays in one request.',
+      'Transparent on-site inspection and cost confirmation upon vehicle reception.',
+      'Direct arrival opposite Industrial Area Police Station, Sharjah.',
     ],
-    directAssistanceTitle: 'Prefer Instant Reception Booking?',
+    directAssistanceTitle: 'Need Immediate Reception Support?',
     directAssistanceText:
-      'Message us on WhatsApp or call +971 555 41 66 55 for immediate bay availability and urgent breakdown support.',
+      'Call or WhatsApp +971 555 41 66 55 for same-day bay availability or recovery drop-off guidance.',
     fields: {
-      vehicleSection: '1. Vehicle Information',
+      vehicleSection: 'Vehicle Specification',
       vehicleMake: 'Vehicle Make',
-      vehicleMakePlaceholder: 'e.g. Toyota, Nissan, BMW, Mercedes',
+      vehicleMakePlaceholder: 'e.g. Toyota, Nissan, Porsche, BMW',
       vehicleModel: 'Model',
-      vehicleModelPlaceholder: 'e.g. Land Cruiser, Patrol, 5 Series',
+      vehicleModelPlaceholder: 'e.g. Land Cruiser, Patrol, 911, X5',
       vehicleYear: 'Model Year',
-      vehicleYearPlaceholder: 'e.g. 2023',
-      servicesSection: '2. Select Required Services',
-      servicesHint: 'Choose one or more primary services or specialized workshop stations',
-      primaryGroupLabel: 'Primary Service Pillars',
-      specializedGroupLabel: 'Specialized Stations',
-      scheduleSection: '3. Preferred Date & Time Window',
+      vehicleYearPlaceholder: '2024',
+      servicesSection: 'Selected Divisions & Stations',
+      servicesHint: 'Tap to combine any primary pillars or specialized workshop bays',
+      primaryGroupLabel: 'Primary Workshop Divisions',
+      specializedGroupLabel: 'Specialized Technical Stations',
+      scheduleSection: 'Preferred Date & Arrival Window',
       preferredDate: 'Preferred Date',
-      preferredTime: 'Preferred Arrival Window',
+      preferredTime: 'Arrival Window',
       timeSlots: {
         morning: 'Morning (8:30 AM – 12:00 PM)',
         midday: 'Midday (12:00 PM – 4:00 PM)',
         afternoon: 'Afternoon / Evening (4:00 PM – 8:30 PM)',
       },
-      contactSection: '4. Your Contact Details',
+      contactSection: 'Driver Contact Details',
       customerName: 'Full Name',
-      customerNamePlaceholder: 'Enter your name',
+      customerNamePlaceholder: 'Enter your full name',
       phone: 'Mobile / WhatsApp Number',
       phonePlaceholder: '+971 5X XXX XXXX',
       notes: 'Additional Notes or Symptoms (Optional)',
-      notesPlaceholder: 'Describe warning lights, noises, paint areas, or specific requests...',
+      notesPlaceholder: 'Describe warning lights, noises, body panels, or detailing goals...',
     },
-    submitButton: 'Confirm Service / Estimate Request',
+    submitButton: 'Generate Booking Confirmation',
     selectedCountLabel: 'selected',
     errors: {
       requiredMake: 'Please enter the vehicle make.',
       requiredModel: 'Please enter the vehicle model.',
-      invalidYear: 'Enter a valid 4-digit year (1980–2027).',
+      invalidYear: 'Enter a valid 4-digit year (1980–2028).',
       requiredServices: 'Please select at least one service.',
-      requiredDate: 'Please choose your preferred date.',
+      requiredDate: 'Please select a preferred date.',
       requiredName: 'Please enter your name.',
       invalidPhone: 'Please enter a valid contact phone number.',
     },
     confirmation: {
-      badge: 'REQUEST READY • SYAMZ GARAGE®',
-      heading: 'Your Service Request Has Been Prepared',
+      badge: 'BAY REQUEST READY • SYAMZ GARAGE®',
+      heading: 'Booking Summary Prepared',
       message:
-        'Your booking summary is ready below. Send it directly via WhatsApp for the fastest bay confirmation from our Sharjah Industrial Area 11 reception team.',
+        'Your request reference is ready below. Send it directly via WhatsApp for the fastest bay allocation from our Sharjah Industrial Area 11 reception team.',
       referenceLabel: 'Request Reference',
       vehicleLabel: 'Vehicle',
       servicesLabel: 'Selected Services',
@@ -278,14 +340,14 @@ export const en: TranslationDictionary = {
       customerLabel: 'Customer Contact',
       whatsappSendCta: 'Send Summary via WhatsApp',
       emailSendCta: 'Send via Email',
-      resetCta: 'Submit Another Vehicle Request',
+      resetCta: 'Book Another Vehicle',
     },
   },
   location: {
-    eyebrow: 'WORKSHOP LOCATION & DIRECT CONTACT',
-    heading: 'Visit SyamZ Garage® in Sharjah',
+    eyebrow: 'LOCATION & OFFICIAL CREDENTIALS',
+    heading: 'Industrial Area 11, Sharjah',
     subheading:
-      'Located in the heart of Industrial Area 11, directly opposite the Industrial Area Police Station for straightforward navigation from anywhere in Sharjah, Dubai, or Ajman.',
+      'Find us directly opposite the Industrial Area Police Station—easily reachable from Sharjah, Dubai, and Ajman.',
     addressLabel: 'Workshop Address',
     landmarkLabel: 'Key Landmark',
     postalLabel: 'Postal Address',
@@ -300,10 +362,9 @@ export const en: TranslationDictionary = {
   },
   footer: {
     description:
-      'Executive-grade multi-bay automotive repair, steam wash, auto painting, detailing, and scheduled maintenance in Industrial Area 11, Sharjah, U.A.E.',
+      'Cinematic multi-bay automotive repair, oven painting, mirror paint correction, steam wash, and scheduled maintenance in Industrial Area 11, Sharjah, U.A.E.',
     quickLinksHeading: 'Navigation',
-    coreServicesHeading: 'Core Services',
-    officialRegistrationHeading: 'Corporate & Tax Registration',
+    coreServicesHeading: 'Workshop Divisions',
     legalEntityLabel: 'Licensed Legal Entity',
     taxRegistrationLabel: 'UAE Federal Tax Authority (TRN)',
     rightsReserved: 'All rights reserved.',
@@ -311,6 +372,6 @@ export const en: TranslationDictionary = {
   mobileDock: {
     call: 'Call',
     whatsapp: 'WhatsApp',
-    book: 'Book Service',
+    book: 'Book Bay',
   },
 };

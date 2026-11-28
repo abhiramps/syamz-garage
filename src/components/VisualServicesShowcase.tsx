@@ -1,0 +1,415 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import {
+  CONTACT_CONSTANTS,
+  PRIMARY_SERVICES,
+  SECONDARY_CAPABILITIES,
+  SERVICE_CATEGORIES,
+  type PrimaryServiceConfig,
+} from '../data/services';
+import { useLanguage } from '../i18n/LanguageContext';
+import type { SelectableServiceId, ServiceCategory } from '../i18n/types';
+import {
+  ArrowIcon,
+  CheckIcon,
+  PrimaryServiceIcon,
+  SecondaryCapabilityIcon,
+  WhatsAppIcon,
+} from './ServiceIcons';
+import { useSmoothScroll } from './SmoothScrollProvider';
+
+interface VisualServicesShowcaseProps {
+  selectedServices: SelectableServiceId[];
+  onToggleService: (id: SelectableServiceId, scrollToBooking?: boolean) => void;
+  onBookSpecificService: (id: SelectableServiceId) => void;
+}
+
+export function VisualServicesShowcase({
+  selectedServices,
+  onToggleService,
+  onBookSpecificService,
+}: VisualServicesShowcaseProps) {
+  const { t } = useLanguage();
+  const { setLocked } = useSmoothScroll();
+  const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
+  const [inspectedService, setInspectedService] =
+    useState<PrimaryServiceConfig | null>(null);
+
+  useEffect(() => {
+    if (!inspectedService) {
+      setLocked(false);
+      return;
+    }
+    setLocked(true);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setInspectedService(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      setLocked(false);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [inspectedService, setLocked]);
+
+  const filteredPrimary =
+    activeCategory === 'all'
+      ? PRIMARY_SERVICES
+      : PRIMARY_SERVICES.filter((item) => item.category === activeCategory);
+
+  const filteredSecondary =
+    activeCategory === 'all'
+      ? SECONDARY_CAPABILITIES
+      : SECONDARY_CAPABILITIES.filter((item) => item.parentCategory === activeCategory);
+
+  const handleBookFromModal = (id: SelectableServiceId) => {
+    setInspectedService(null);
+    onBookSpecificService(id);
+  };
+
+  return (
+    <section
+      id="services"
+      className="relative overflow-hidden bg-[#0B0D12] py-18 sm:py-24 text-white border-t border-white/10"
+    >
+      <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-35" />
+
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Heading */}
+        <div className="max-w-3xl text-start">
+          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
+            <span className="h-[2px] w-6 bg-[#E11D2A]" />
+            <span>{t.services.eyebrow}</span>
+          </div>
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            {t.services.heading}
+          </h2>
+          <p className="mt-3 text-base text-slate-300 leading-relaxed">
+            {t.services.subheading}
+          </p>
+        </div>
+
+        {/* Full-Width Category Filter Bar (Swipe-Scroll on Mobile, All Visible on Tablet/Desktop) */}
+        <div className="mt-7 -mx-4 px-4 sm:mx-0 sm:px-0">
+          <div
+            role="tablist"
+            aria-label={t.services.eyebrow}
+            className="no-scrollbar flex items-center gap-2.5 overflow-x-auto sm:flex-wrap sm:overflow-visible pb-1 snap-x"
+          >
+            {SERVICE_CATEGORIES.map((cat) => {
+              const isActive = activeCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(cat)}
+                  className={`snap-start shrink-0 min-h-[42px] rounded-full px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#E11D2A] text-white shadow-[0_0_18px_rgba(225,29,42,0.45)]'
+                      : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                  }`}
+                >
+                  {t.services.filters[cat]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Full-Bleed Visual Image Cards with Hover Zoom & Diagonal Crimson Slashes */}
+        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
+          {filteredPrimary.map((service, idx) => {
+            const copy = t.services.primaryItems[service.id];
+            const isSelected = selectedServices.includes(service.id);
+            const spanClass =
+              filteredPrimary.length === 5 && idx < 2
+                ? 'lg:col-span-3'
+                : filteredPrimary.length === 5
+                  ? 'lg:col-span-2'
+                  : 'lg:col-span-3';
+
+            return (
+              <motion.article
+                key={service.id}
+                layout
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.48, delay: idx * 0.05 }}
+                onClick={() => setInspectedService(service)}
+                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 ${spanClass} ${
+                  isSelected
+                    ? 'border-[#E11D2A] ring-1 ring-[#E11D2A]/50'
+                    : 'border-white/12 hover:border-[#E11D2A]/70'
+                }`}
+              >
+                {/* Full-bleed Hover-Zoom Image */}
+                <img
+                  src={service.image}
+                  alt={copy.title}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
+                />
+
+                {/* Moody Dark Readability Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/65 to-[#07080A]/25 transition-opacity duration-300 group-hover:via-[#07080A]/55" />
+
+                {/* Signature Diagonal Crimson Accent Slash */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 end-0 h-28 w-28 overflow-hidden rtl:-scale-x-100"
+                >
+                  <div className="absolute -top-6 -right-10 h-4 w-40 rotate-45 bg-[#E11D2A]/85 shadow-[0_0_20px_rgba(225,29,42,0.8)] transition-transform duration-300 group-hover:scale-110" />
+                </div>
+
+                {/* Top Badge & Icon */}
+                <div className="relative z-10 flex items-start justify-between p-5 sm:p-6">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md text-white transition-colors group-hover:border-[#E11D2A]">
+                    <PrimaryServiceIcon id={service.id} className="h-8 w-8" />
+                  </div>
+                  <span
+                    dir="ltr"
+                    className="rounded-full border border-white/15 bg-black/60 backdrop-blur-md px-3 py-1 text-xs font-extrabold tracking-widest text-white tabular-nums"
+                  >
+                    {service.code}
+                  </span>
+                </div>
+
+                {/* Bottom Editorial Overlay Content */}
+                <div className="relative z-10 p-5 sm:p-6">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF4A56]">
+                    {copy.badge}
+                  </p>
+                  <h3 className="mt-1.5 text-2xl font-extrabold text-white">
+                    {copy.title}
+                  </h3>
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-300 leading-relaxed">
+                    {copy.summary}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        setInspectedService(service);
+                      }}
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/12 backdrop-blur-md border border-white/15 px-4 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#07080A] cursor-pointer"
+                    >
+                      <span>{t.services.inspectCta}</span>
+                      <ArrowIcon className="h-3.5 w-3.5" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onToggleService(service.id, false);
+                      }}
+                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                        isSelected
+                          ? 'bg-[#E11D2A] text-white shadow-[0_0_16px_rgba(225,29,42,0.55)]'
+                          : 'border border-white/15 bg-black/50 text-slate-200 hover:border-[#E11D2A] hover:text-white'
+                      }`}
+                    >
+                      {isSelected && <CheckIcon className="h-3.5 w-3.5" />}
+                      <span>
+                        {isSelected
+                          ? t.services.selectedServiceCta
+                          : t.services.selectServiceCta}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
+        </div>
+
+        {/* 9 Specialized Technical Stations Grid */}
+        <div className="mt-14 rounded-3xl border border-white/10 bg-[#11141C]/90 p-6 sm:p-8 backdrop-blur-md">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-white/10 pb-5">
+            <div className="text-start">
+              <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
+                {t.services.secondaryEyebrow}
+              </p>
+              <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-white">
+                {t.services.secondaryHeading}
+              </h3>
+              <p className="mt-1 text-sm text-slate-400">
+                {t.services.secondarySubheading}
+              </p>
+            </div>
+            <a
+              href="#booking"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF4A56] hover:text-white transition-colors shrink-0"
+            >
+              <span>{t.nav.bookService}</span>
+              <ArrowIcon className="h-4 w-4" />
+            </a>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredSecondary.map((cap) => {
+              const copy = t.services.secondaryItems[cap.id];
+              const isSelected = selectedServices.includes(cap.id);
+
+              return (
+                <button
+                  key={cap.id}
+                  type="button"
+                  onClick={() => onToggleService(cap.id, false)}
+                  aria-pressed={isSelected}
+                  className={`group flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border p-3.5 text-start transition-all duration-200 cursor-pointer ${
+                    isSelected
+                      ? 'border-[#E11D2A] bg-[#E11D2A]/12 ring-1 ring-[#E11D2A]/35'
+                      : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                  }`}
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <span
+                      className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
+                        isSelected
+                          ? 'border-[#E11D2A] bg-[#E11D2A] text-white'
+                          : 'border-white/10 bg-black/45 text-white group-hover:border-[#E11D2A]/60'
+                      }`}
+                    >
+                      <SecondaryCapabilityIcon id={cap.id} className="h-5 w-5" />
+                    </span>
+                    <div className="min-w-0">
+                      <p className="truncate text-sm font-bold text-white">
+                        {copy.title}
+                      </p>
+                      <p className="truncate text-xs text-slate-400 mt-0.5">
+                        {copy.subtitle}
+                      </p>
+                    </div>
+                  </div>
+
+                  <span
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                      isSelected
+                        ? 'border-[#E11D2A] bg-[#E11D2A] text-white'
+                        : 'border-white/20 bg-transparent text-transparent group-hover:border-[#E11D2A]'
+                    }`}
+                    title={t.services.addCapabilityHint}
+                  >
+                    <CheckIcon className="h-3.5 w-3.5" />
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* Glassmorphic Service Inspection Modal */}
+      <AnimatePresence>
+        {inspectedService && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setInspectedService(null)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-label={t.services.primaryItems[inspectedService.id].title}
+              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              data-lenis-prevent
+              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#0E1118] text-start text-white shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+            >
+              {/* Modal Image Header */}
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+                <img
+                  src={inspectedService.image}
+                  alt={t.services.primaryItems[inspectedService.id].title}
+                  className="h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1118] via-[#0E1118]/35 to-black/30" />
+
+                <button
+                  type="button"
+                  onClick={() => setInspectedService(null)}
+                  aria-label={t.services.modal.closeLabel}
+                  className="absolute top-4 end-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/65 backdrop-blur-md text-white transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] cursor-pointer"
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6 6 18" />
+                  </svg>
+                </button>
+
+                <div className="absolute bottom-4 start-6 end-6 flex items-end justify-between gap-3">
+                  <div>
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF4A56]">
+                      {t.services.modal.eyebrow} • {inspectedService.code}
+                    </p>
+                    <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+                      {t.services.primaryItems[inspectedService.id].title}
+                    </h3>
+                  </div>
+                </div>
+              </div>
+
+              {/* Modal Body */}
+              <div className="p-6 sm:p-7">
+                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                  {t.services.primaryItems[inspectedService.id].summary}
+                </p>
+
+                <h4 className="mt-6 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                  {t.services.modal.deliverablesHeading}
+                </h4>
+                <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                  {t.services.primaryItems[inspectedService.id].highlights.map((pt) => (
+                    <li
+                      key={pt}
+                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-xs sm:text-sm text-slate-200"
+                    >
+                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/20 text-[#E11D2A]">
+                        <CheckIcon className="h-2.5 w-2.5" />
+                      </span>
+                      <span>{pt}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Instant "Book This Service" Pre-fill + WhatsApp Inquiry */}
+                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+                  <button
+                    type="button"
+                    onClick={() => handleBookFromModal(inspectedService.id)}
+                    className="inline-flex flex-1 min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#E11D2A] px-6 text-sm font-extrabold text-white crimson-glow transition-all hover:bg-[#DC2626] cursor-pointer"
+                  >
+                    <span>{t.services.modal.bookThisServiceCta}</span>
+                    <ArrowIcon className="h-4 w-4" />
+                  </button>
+
+                  <a
+                    href={`${CONTACT_CONSTANTS.whatsappBaseUrl}?text=${encodeURIComponent(
+                      `Hello SyamZ Garage, I would like an estimate for ${t.services.primaryItems[inspectedService.id].title}.`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-white transition-colors hover:bg-white/12"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                    <span>{t.services.modal.whatsappInquiryCta}</span>
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+}
