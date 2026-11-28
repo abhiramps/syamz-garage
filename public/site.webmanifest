@@ -1,0 +1,26 @@
+{
+  "name": "SyamZ Garage® — Complete Auto Care",
+  "short_name": "SyamZ Garage",
+  "description": "Complete Auto Care in Industrial Area 11, Sharjah, U.A.E. — Tareeq Al Fakhr Auto Maintenance L.L.C. (طريق الفخر لصيانة السيارات ذ.م.م)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B0C0E",
+  "theme_color": "#0B0C0E",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+export type Language = 'en' | 'ar';
+export type Direction = 'ltr' | 'rtl';
+
+export type ServiceCategory =
+  | 'all'
+  | 'mechanical'
+  | 'wash-detailing'
+  | 'body-paint'
+  | 'maintenance';
+
+export type PrimaryServiceId =
+  | 'mechanical'
+  | 'car-wash'
+  | 'auto-painting'
+  | 'detailing'
+  | 'maintenance';
+
+export type SecondaryCapabilityId =
+  | 'oil-change'
+  | 'steam-wash'
+  | 'denting'
+  | 'ac-service'
+  | 'electrical'
+  | 'diagnostics'
+  | 'tyres'
+  | 'brakes'
+  | 'alignment';
+
+export type SelectableServiceId = PrimaryServiceId | SecondaryCapabilityId;
+
+export type TimeSlotId = 'morning' | 'midday' | 'afternoon';
+
+export interface BookingFormState {
+  vehicleMake: string;
+  vehicleModel: string;
+  vehicleYear: string;
+  selectedServices: SelectableServiceId[];
+  preferredDate: string;
+  preferredTime: TimeSlotId;
+  customerName: string;
+  phone: string;
+  notes: string;
+}
+
+export interface BookingValidationErrors {
+  vehicleMake?: string;
+  vehicleModel?: string;
+  vehicleYear?: string;
+  selectedServices?: string;
+  preferredDate?: string;
+  customerName?: string;
+  phone?: string;
+}
+
+export interface PrimaryServiceTranslation {
+  title: string;
+  badge: string;
+  summary: string;
+  highlights: [string, string, string, string];
+}
+
+export interface SecondaryCapabilityTranslation {
+  title: string;
+  subtitle: string;
+}
+
+export interface PillarTranslation {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface TranslationDictionary {
+  meta: {
+    pageTitle: string;
+    langSwitchLabel: string;
+  };
+  brand: {
+    name: string;
+    legalName: string;
+    legalNameDual: {
+      en: string;
+      ar: string;
+    };
+    tagline: string;
+    addressLine1: string;
+    landmark: string;
+    poBox: string;
+    phoneDisplayLocal: string;
+    phoneDisplayIntl: string;
+    email: string;
+    trnLabel: string;
+    trnNumber: string;
+    scheduleSummary: string;
+    scheduleDetail: string;
+  };
+  nav: {
+    services: string;
+    whySyamz: string;
+    location: string;
+    bookService: string;
+    callWorkshop: string;
+    whatsappUs: string;
+    menuOpen: string;
+    menuClose: string;
+  };
+  hero: {
+    eyebrow: string;
+    headlineMain: string;
+    headlineAccent: string;
+    description: string;
+    primaryCta: string;
+    whatsappCta: string;
+    callCta: string;
+    trustItems: {
+      trnTitle: string;
+      trnValue: string;
+      facilityTitle: string;
+      facilityValue: string;
+      coverageTitle: string;
+      coverageValue: string;
+    };
+    showcase: {
+      panelLabel: string;
+      bayStatus: string;
+      pillarsHeading: string;
+      locationBadge: string;
+      scheduleBadge: string;
+    };
+  };
+  services: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    filters: Record<ServiceCategory, string>;
+    selectServiceCta: string;
+    selectedServiceCta: string;
+    primaryItems: Record<PrimaryServiceId, PrimaryServiceTranslation>;
+    secondaryEyebrow: string;
+    secondaryHeading: string;
+    secondarySubheading: string;
+    addCapabilityHint: string;
+    secondaryItems: Record<SecondaryCapabilityId, SecondaryCapabilityTranslation>;
+  };
+  whyChoose: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    pillars: [PillarTranslation, PillarTranslation, PillarTranslation, PillarTranslation];
+    bannerTitle: string;
+    bannerSubtitle: string;
+    bannerCta: string;
+  };
+  booking: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    sideHighlights: [string, string, string];
+    directAssistanceTitle: string;
+    directAssistanceText: string;
+    fields: {
+      vehicleSection: string;
+      vehicleMake: string;
+      vehicleMakePlaceholder: string;
+      vehicleModel: string;
+      vehicleModelPlaceholder: string;
+      vehicleYear: string;
+      vehicleYearPlaceholder: string;
+      servicesSection: string;
+      servicesHint: string;
+      primaryGroupLabel: string;
+      specializedGroupLabel: string;
+      scheduleSection: string;
+      preferredDate: string;
+      preferredTime: string;
+      timeSlots: Record<TimeSlotId, string>;
+      contactSection: string;
+      customerName: string;
+      customerNamePlaceholder: string;
+      phone: string;
+      phonePlaceholder: string;
+      notes: string;
+      notesPlaceholder: string;
+    };
+    submitButton: string;
+    selectedCountLabel: string;
+    errors: {
+      requiredMake: string;
+      requiredModel: string;
+      invalidYear: string;
+      requiredServices: string;
+      requiredDate: string;
+      requiredName: string;
+      invalidPhone: string;
+    };
+    confirmation: {
+      badge: string;
+      heading: string;
+      message: string;
+      referenceLabel: string;
+      vehicleLabel: string;
+      servicesLabel: string;
+      slotLabel: string;
+      customerLabel: string;
+      whatsappSendCta: string;
+      emailSendCta: string;
+      resetCta: string;
+    };
+  };
+  location: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    addressLabel: string;
+    landmarkLabel: string;
+    postalLabel: string;
+    scheduleLabel: string;
+    phoneLabel: string;
+    emailLabel: string;
+    directionsCta: string;
+    whatsappLocationCta: string;
+    mapTitle: string;
+    mapOverlayBadge: string;
+    mapLandmarkHint: string;
+  };
+  footer: {
+    description: string;
+    quickLinksHeading: string;
+    coreServicesHeading: string;
+    officialRegistrationHeading: string;
+    legalEntityLabel: string;
+    taxRegistrationLabel: string;
+    rightsReserved: string;
+  };
+  mobileDock: {
+    call: string;
+    whatsapp: string;
+    book: string;
+  };
+}
