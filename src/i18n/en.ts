@@ -4,6 +4,10 @@ export const en: TranslationDictionary = {
   meta: {
     pageTitle: 'SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11',
     langSwitchLabel: 'Switch language to Arabic',
+    themeSwitchToLight: 'Switch to Light Mode',
+    themeSwitchToDark: 'Switch to Dark Mode',
+    lightModeLabel: 'Light Mode',
+    darkModeLabel: 'Dark Mode',
   },
   preloader: {
     bayTag: 'SHARJAH INDUSTRIAL AREA 11 • MULTI-BAY SHOWROOM',

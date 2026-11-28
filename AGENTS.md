@@ -94,6 +94,8 @@ The repository intentionally maintains **two distinct visual versions** across G
     │   ├── en.ts                     # Complete English dictionary
     │   ├── ar.ts                     # Complete Arabic dictionary (compile-time parity with en.ts)
     │   └── LanguageContext.tsx       # EN/AR state, localStorage ('syamz-garage-lang'), <html lang/dir> sync
+    ├── theme/
+    │   └── ThemeContext.tsx          # Light/Dark state, localStorage ('syamz-garage-theme'), <html class="dark"> sync
     └── components/
         ├── SmoothScrollProvider.tsx  # Lenis inertia scroll lifecycle, anchor interception & modal scroll lock
         ├── ScrollProgressBar.tsx     # Fixed 2.5px crimson top scroll progress line (LTR/RTL origin-aware)
@@ -135,7 +137,9 @@ The site is a static Vite frontend with no backend database. Submitting the book
 ## 6. Design System, Bilingual (`EN` / `AR`) & RTL Rules
 
 ### Visual Tokens (`src/index.css`)
+- **Theme System:** Tailwind CSS v4 class-based dark mode (`@custom-variant dark (&:where(.dark, .dark *));`) managed by `src/theme/ThemeContext.tsx` (`localStorage` key `'syamz-garage-theme'`, pre-hydration inline script in `index.html` to prevent flash).
 - **Dark Surfaces:** Obsidian `#07080A`, Shutter `#090A0D`, Charcoal `#111317`, Graphite `#181B22`
+- **Light Surfaces (Readability Mode):** Alabaster `#F8F9FA`, Pure White `#FFFFFF`, Brushed Aluminum Shutter `#F1F5F9`, Obsidian Ink `#0B0C0E`, Slate-600/700 body text
 - **Accent:** Brand Crimson `#E11D2A` / hover `#DC2626`
 - **Typography:**
   - `html[lang="en"]`: **Plus Jakarta Sans**

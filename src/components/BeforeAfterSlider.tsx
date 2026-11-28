@@ -59,9 +59,9 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
   return (
     <section
       id="transformations"
-      className="relative overflow-hidden bg-[#07080A] py-18 sm:py-24 text-white border-t border-white/10"
+      className="relative overflow-hidden bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white py-18 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
     >
-      <div className="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 h-[340px] w-[620px] rounded-full bg-[#E11D2A]/10 blur-[130px]" />
+      <div className="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 h-[340px] w-[620px] rounded-full bg-[#E11D2A]/8 dark:bg-[#E11D2A]/10 blur-[130px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
@@ -71,10 +71,10 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
               <span className="h-[2px] w-6 bg-[#E11D2A]" />
               <span>{t.comparison.eyebrow}</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B0C0E] dark:text-white">
               {t.comparison.heading}
             </h2>
-            <p className="mt-3 text-base text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               {t.comparison.subheading}
             </p>
 
@@ -83,9 +83,9 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
               {t.comparison.highlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm text-slate-200"
+                  className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-200"
                 >
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/20 text-[#E11D2A]">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/12 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
                     <CheckIcon className="h-3 w-3" />
                   </span>
                   <span>{item}</span>
@@ -100,8 +100,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 onClick={() => setPosition(86)}
                 className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
                   position > 70
-                    ? 'bg-white text-[#07080A]'
-                    : 'border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white'
+                    ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
                 {t.comparison.presets.before}
@@ -111,8 +111,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 onClick={() => setPosition(50)}
                 className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
                   position >= 30 && position <= 70
-                    ? 'bg-white text-[#07080A]'
-                    : 'border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white'
+                    ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
                 {t.comparison.presets.split}
@@ -122,8 +122,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 onClick={() => setPosition(14)}
                 className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
                   position < 30
-                    ? 'bg-white text-[#07080A]'
-                    : 'border border-white/15 bg-white/[0.04] text-slate-300 hover:text-white'
+                    ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
                 }`}
               >
                 {t.comparison.presets.after}
@@ -150,7 +150,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
             transition={{ duration: 0.6 }}
             className="lg:col-span-7"
           >
-            <div className="rounded-3xl border border-white/12 bg-[#0F1218] p-2.5 sm:p-3 shadow-[0_28px_80px_rgba(0,0,0,0.8)]">
+            <div className="rounded-3xl border border-slate-200 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.12)] dark:border-white/12 dark:bg-[#0F1218] dark:shadow-[0_28px_80px_rgba(0,0,0,0.8)] p-2.5 sm:p-3">
               <div
                 ref={containerRef}
                 dir="ltr"
@@ -188,8 +188,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                   />
                 </div>
 
-                {/* Top Corner Labels (Left = Before, Right = After in physical viewport) */}
-                <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-xl border border-white/15 bg-black/70 backdrop-blur-md px-3 py-1.5 text-left">
+                {/* Top Corner Labels */}
+                <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-xl border border-white/15 bg-black/75 backdrop-blur-md px-3 py-1.5 text-left">
                   <p className="text-[10px] font-extrabold tracking-[0.18em] text-slate-300">
                     {t.comparison.beforeLabel}
                   </p>
@@ -198,8 +198,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                   </p>
                 </div>
 
-                <div className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-xl border border-[#E11D2A]/45 bg-black/70 backdrop-blur-md px-3 py-1.5 text-right">
-                  <p className="text-[10px] font-extrabold tracking-[0.18em] text-[#FF4A56]">
+                <div className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-xl border border-[#E11D2A]/45 bg-black/75 backdrop-blur-md px-3 py-1.5 text-right">
+                  <p className="text-[10px] font-extrabold tracking-[0.18em] text-[#FF5A65]">
                     {t.comparison.afterLabel}
                   </p>
                   <p className="text-[11px] font-semibold text-white">
@@ -225,9 +225,9 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 </div>
               </div>
 
-              <div className="mt-2.5 flex items-center justify-between px-2 text-[11px] font-semibold text-slate-400">
+              <div className="mt-2.5 flex items-center justify-between px-2 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                 <span>{t.comparison.dragHint}</span>
-                <span dir="ltr" className="tabular-nums text-slate-300">
+                <span dir="ltr" className="tabular-nums text-slate-700 dark:text-slate-300">
                   {Math.round(position)}% / {Math.round(100 - position)}%
                 </span>
               </div>

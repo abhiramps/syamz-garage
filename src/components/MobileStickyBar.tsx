@@ -9,11 +9,11 @@ export function MobileStickyBar() {
   const { t } = useLanguage();
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-white/15 bg-[#0B0C0E]/95 backdrop-blur-md px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(0,0,0,0.45)]">
+    <div className="fixed inset-x-0 bottom-0 z-40 md:hidden border-t border-slate-200 bg-white/95 text-[#0B0C0E] shadow-[0_-8px_24px_rgba(15,23,42,0.09)] dark:border-white/15 dark:bg-[#0B0C0E]/95 dark:text-white dark:shadow-[0_-8px_24px_rgba(0,0,0,0.45)] backdrop-blur-md px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] transition-colors duration-300">
       <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
         <a
           href={CONTACT_CONSTANTS.phoneHref}
-          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-2 text-xs font-bold text-white active:scale-[0.98]"
+          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.06] dark:text-white px-2 text-xs font-bold active:scale-[0.98]"
         >
           <PhoneIcon className="h-4 w-4 text-[#E11D2A] shrink-0" />
           <span className="truncate">{t.mobileDock.call}</span>
@@ -23,9 +23,9 @@ export function MobileStickyBar() {
           href={CONTACT_CONSTANTS.whatsappBaseUrl}
           target="_blank"
           rel="noreferrer"
-          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-[#25D366]/35 bg-[#25D366]/15 px-2 text-xs font-bold text-white active:scale-[0.98]"
+          className="flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-500/10 text-emerald-900 dark:border-[#25D366]/35 dark:bg-[#25D366]/15 dark:text-white px-2 text-xs font-bold active:scale-[0.98]"
         >
-          <WhatsAppIcon className="h-4 w-4 text-[#25D366] shrink-0" />
+          <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366] shrink-0" />
           <span className="truncate">{t.mobileDock.whatsapp}</span>
         </a>
 

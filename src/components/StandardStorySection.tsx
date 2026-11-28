@@ -46,11 +46,14 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
   };
 
   return (
-    <section id="the-standard" className="relative bg-[#07080A] text-white border-t border-white/10">
+    <section
+      id="the-standard"
+      className="relative bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
+    >
       {/* Desktop Pinned 100vh Split-Screen Scroll Storytelling (lg+) */}
       <div ref={trackRef} className="hidden lg:block relative h-[430vh]">
-        <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden bg-[#07080A]">
-          <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-45" />
+        <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden bg-[#F8F9FA] dark:bg-[#07080A] transition-colors duration-300">
+          <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-55 dark:opacity-45" />
 
           <div className="relative z-10 mx-auto grid h-full max-h-[820px] w-full max-w-7xl grid-cols-12 items-center gap-10 px-8 pt-16 pb-8">
             {/* Start Side: Narrative, Animated Step Counter & Interactive Progress Rail */}
@@ -60,7 +63,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                   <span className="h-[2px] w-6 bg-[#E11D2A]" />
                   <span>{t.story.eyebrow}</span>
                 </div>
-                <h2 className="mt-3 text-3xl xl:text-4xl font-extrabold tracking-tight text-white leading-tight">
+                <h2 className="mt-3 text-3xl xl:text-4xl font-extrabold tracking-tight text-[#0B0C0E] dark:text-white leading-tight">
                   {t.story.heading}
                 </h2>
               </div>
@@ -83,18 +86,18 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                         <span className="text-4xl text-[#E11D2A]">
                           0{activeIndex + 1}
                         </span>
-                        <span className="text-sm text-slate-500">/ 05</span>
+                        <span className="text-sm text-slate-400 dark:text-slate-500">/ 05</span>
                       </span>
-                      <span className="h-px flex-1 bg-white/10" />
-                      <span className="rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-bold text-slate-300">
+                      <span className="h-px flex-1 bg-slate-300 dark:bg-white/10" />
+                      <span className="rounded-full border border-slate-200 bg-white text-slate-700 shadow-2xs dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-300 px-3 py-1 text-[11px] font-bold">
                         {activeCopy.storyMetric}
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-2xl xl:text-3xl font-extrabold text-white">
+                    <h3 className="mt-4 text-2xl xl:text-3xl font-extrabold text-[#0B0C0E] dark:text-white">
                       {activeCopy.storyTitle}
                     </h3>
-                    <p className="mt-3 text-sm xl:text-base leading-relaxed text-slate-300">
+                    <p className="mt-3 text-sm xl:text-base leading-relaxed text-slate-600 dark:text-slate-300">
                       {activeCopy.storySubtitle}
                     </p>
 
@@ -102,9 +105,9 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                       {activeCopy.highlights.slice(0, 3).map((item) => (
                         <li
                           key={item}
-                          className="flex items-start gap-2.5 text-xs xl:text-sm text-slate-300"
+                          className="flex items-start gap-2.5 text-xs xl:text-sm text-slate-700 dark:text-slate-300"
                         >
-                          <span className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/20 text-[#E11D2A]">
+                          <span className="mt-1 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/12 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
                             <CheckIcon className="h-2.5 w-2.5" />
                           </span>
                           <span>{item}</span>
@@ -139,21 +142,23 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                         onClick={() => jumpToStep(i)}
                         className="group flex flex-col gap-1.5 text-start cursor-pointer py-1"
                       >
-                        <div className="h-1 w-full overflow-hidden rounded-full bg-white/10">
+                        <div className="h-1 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-white/10">
                           <div
                             className={`h-full rounded-full transition-all duration-300 ${
                               isCurrent
                                 ? 'w-full bg-[#E11D2A] shadow-[0_0_10px_#E11D2A]'
                                 : isPassed
-                                  ? 'w-full bg-white/55'
-                                  : 'w-0 group-hover:w-1/2 group-hover:bg-white/30'
+                                  ? 'w-full bg-slate-500 dark:bg-white/55'
+                                  : 'w-0 group-hover:w-1/2 group-hover:bg-slate-400 dark:group-hover:bg-white/30'
                             }`}
                           />
                         </div>
                         <span
                           dir="ltr"
                           className={`text-[10px] font-bold tabular-nums transition-colors ${
-                            isCurrent ? 'text-white' : 'text-slate-500 group-hover:text-slate-300'
+                            isCurrent
+                              ? 'text-[#0B0C0E] dark:text-white'
+                              : 'text-slate-400 dark:text-slate-500 group-hover:text-slate-700 dark:group-hover:text-slate-300'
                           }`}
                         >
                           0{i + 1}
@@ -169,7 +174,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
             </div>
 
             {/* End Side: High-Resolution Cross-Fading Photographic Stage */}
-            <div className="col-span-7 relative h-[72vh] max-h-[620px] w-full overflow-hidden rounded-3xl border border-white/12 bg-[#0E1015] shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+            <div className="col-span-7 relative h-[72vh] max-h-[620px] w-full overflow-hidden rounded-3xl border border-slate-300/80 dark:border-white/12 bg-[#0E1015] shadow-[0_24px_60px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
               {STORY_SEQUENCE.map((step, i) => {
                 const isCurrent = i === activeIndex;
                 return (
@@ -195,23 +200,23 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                 );
               })}
 
-              {/* Top-Right/End Floating Division Tag */}
+              {/* Top Floating Division Tag */}
               <div className="absolute top-5 start-5 end-5 z-20 flex items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/60 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold tracking-widest text-white">
+                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/65 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold tracking-widest text-white">
                   <span className="h-2 w-2 rounded-full bg-[#E11D2A]" />
                   <span>
                     {t.story.stepOfLabel} 0{activeIndex + 1} / 05
                   </span>
                 </span>
-                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/60 backdrop-blur-md text-white">
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-black/65 backdrop-blur-md text-white">
                   <PrimaryServiceIcon id={activeService.id} className="h-7 w-7" />
                 </div>
               </div>
 
               {/* Bottom Caption Bar inside Image Frame */}
-              <div className="absolute inset-x-5 bottom-5 z-20 flex items-end justify-between gap-4 rounded-2xl border border-white/12 bg-black/60 backdrop-blur-md px-5 py-4">
+              <div className="absolute inset-x-5 bottom-5 z-20 flex items-end justify-between gap-4 rounded-2xl border border-white/15 bg-black/65 backdrop-blur-md px-5 py-4">
                 <div className="text-start">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#E11D2A]">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF4A56]">
                     {activeCopy.badge}
                   </p>
                   <p className="mt-0.5 text-lg font-extrabold text-white">
@@ -220,7 +225,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                 </div>
                 <span
                   dir="ltr"
-                  className="text-3xl font-black text-white/25 tabular-nums select-none"
+                  className="text-3xl font-black text-white/30 tabular-nums select-none"
                 >
                   0{activeIndex + 1}
                 </span>
@@ -237,10 +242,10 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
             <span className="h-[2px] w-6 bg-[#E11D2A]" />
             <span>{t.story.eyebrow}</span>
           </div>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-white">
+          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] dark:text-white">
             {t.story.heading}
           </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {t.story.subheading}
           </p>
         </div>
@@ -255,7 +260,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden rounded-2xl border border-white/12 bg-[#101319] shadow-xl text-start"
+                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md dark:border-white/12 dark:bg-[#101319] dark:shadow-xl text-start"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden">
                   <img
@@ -264,7 +269,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     loading="lazy"
                     className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#101319] via-transparent to-black/30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 dark:from-[#101319] dark:to-black/30" />
                   <span
                     dir="ltr"
                     className="absolute top-3.5 start-3.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1 text-xs font-extrabold text-white tabular-nums"
@@ -277,10 +282,10 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#E11D2A]">
                     {copy.storyMetric}
                   </p>
-                  <h3 className="mt-1.5 text-xl font-extrabold text-white">
+                  <h3 className="mt-1.5 text-xl font-extrabold text-[#0B0C0E] dark:text-white">
                     {copy.storyTitle}
                   </h3>
-                  <p className="mt-2 text-sm text-slate-300 leading-relaxed">
+                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                     {copy.storySubtitle}
                   </p>
                   <button

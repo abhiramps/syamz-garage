@@ -65,6 +65,10 @@ export interface TranslationDictionary {
   meta: {
     pageTitle: string;
     langSwitchLabel: string;
+    themeSwitchToLight: string;
+    themeSwitchToDark: string;
+    lightModeLabel: string;
+    darkModeLabel: string;
   };
   preloader: {
     bayTag: string;

@@ -15,6 +15,7 @@ import { StandardStorySection } from './components/StandardStorySection';
 import { VisualServicesShowcase } from './components/VisualServicesShowcase';
 import { LanguageProvider } from './i18n/LanguageContext';
 import type { PrimaryServiceId, SelectableServiceId } from './i18n/types';
+import { ThemeProvider } from './theme/ThemeContext';
 
 function CinematicShowroomApp() {
   const { scrollToTarget } = useSmoothScroll();
@@ -61,7 +62,7 @@ function CinematicShowroomApp() {
   }, []);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#07080A] text-white">
+    <div className="min-h-dvh flex flex-col bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
       <ScrollProgressBar />
       <ShutterPreloader active={preloaderActive} onComplete={handlePreloaderDone} />
       <CinematicHeader />
@@ -90,11 +91,13 @@ function CinematicShowroomApp() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <SmoothScrollProvider>
-        <CinematicShowroomApp />
-      </SmoothScrollProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <SmoothScrollProvider>
+          <CinematicShowroomApp />
+        </SmoothScrollProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

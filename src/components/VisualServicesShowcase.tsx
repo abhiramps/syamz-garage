@@ -69,9 +69,9 @@ export function VisualServicesShowcase({
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-[#0B0D12] py-18 sm:py-24 text-white border-t border-white/10"
+      className="relative overflow-hidden bg-white text-[#0B0C0E] dark:bg-[#0B0D12] dark:text-white py-18 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
     >
-      <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-35" />
+      <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-45 dark:opacity-35" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* Heading */}
@@ -80,15 +80,15 @@ export function VisualServicesShowcase({
             <span className="h-[2px] w-6 bg-[#E11D2A]" />
             <span>{t.services.eyebrow}</span>
           </div>
-          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+          <h2 className="mt-3 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-[#0B0C0E] dark:text-white">
             {t.services.heading}
           </h2>
-          <p className="mt-3 text-base text-slate-300 leading-relaxed">
+          <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
             {t.services.subheading}
           </p>
         </div>
 
-        {/* Full-Width Category Filter Bar (Swipe-Scroll on Mobile, All Visible on Tablet/Desktop) */}
+        {/* Full-Width Category Filter Bar */}
         <div className="mt-7 -mx-4 px-4 sm:mx-0 sm:px-0">
           <div
             role="tablist"
@@ -106,8 +106,8 @@ export function VisualServicesShowcase({
                   onClick={() => setActiveCategory(cat)}
                   className={`snap-start shrink-0 min-h-[42px] rounded-full px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     isActive
-                      ? 'bg-[#E11D2A] text-white shadow-[0_0_18px_rgba(225,29,42,0.45)]'
-                      : 'border border-white/12 bg-white/[0.04] text-slate-300 hover:border-white/25 hover:text-white'
+                      ? 'bg-[#E11D2A] text-white shadow-[0_0_18px_rgba(225,29,42,0.4)]'
+                      : 'border border-slate-200 bg-[#F8F9FA] text-slate-700 hover:border-slate-300 hover:text-[#0B0C0E] dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white'
                   }`}
                 >
                   {t.services.filters[cat]}
@@ -138,10 +138,10 @@ export function VisualServicesShowcase({
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.48, delay: idx * 0.05 }}
                 onClick={() => setInspectedService(service)}
-                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 ${spanClass} ${
+                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 shadow-lg dark:shadow-none ${spanClass} ${
                   isSelected
-                    ? 'border-[#E11D2A] ring-1 ring-[#E11D2A]/50'
-                    : 'border-white/12 hover:border-[#E11D2A]/70'
+                    ? 'border-[#E11D2A] ring-2 ring-[#E11D2A]/45'
+                    : 'border-slate-200 dark:border-white/12 hover:border-[#E11D2A]/75'
                 }`}
               >
                 {/* Full-bleed Hover-Zoom Image */}
@@ -152,25 +152,25 @@ export function VisualServicesShowcase({
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
 
-                {/* Moody Dark Readability Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/65 to-[#07080A]/25 transition-opacity duration-300 group-hover:via-[#07080A]/55" />
+                {/* Strong High-Contrast Dark Overlay for Legible Typography over Photography */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/70 to-[#07080A]/25 transition-opacity duration-300 group-hover:via-[#07080A]/60" />
 
                 {/* Signature Diagonal Crimson Accent Slash */}
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute top-0 end-0 h-28 w-28 overflow-hidden rtl:-scale-x-100"
                 >
-                  <div className="absolute -top-6 -right-10 h-4 w-40 rotate-45 bg-[#E11D2A]/85 shadow-[0_0_20px_rgba(225,29,42,0.8)] transition-transform duration-300 group-hover:scale-110" />
+                  <div className="absolute -top-6 -right-10 h-4 w-40 rotate-45 bg-[#E11D2A]/90 shadow-[0_0_20px_rgba(225,29,42,0.8)] transition-transform duration-300 group-hover:scale-110" />
                 </div>
 
                 {/* Top Badge & Icon */}
                 <div className="relative z-10 flex items-start justify-between p-5 sm:p-6">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/55 backdrop-blur-md text-white transition-colors group-hover:border-[#E11D2A]">
+                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/60 backdrop-blur-md text-white transition-colors group-hover:border-[#E11D2A]">
                     <PrimaryServiceIcon id={service.id} className="h-8 w-8" />
                   </div>
                   <span
                     dir="ltr"
-                    className="rounded-full border border-white/15 bg-black/60 backdrop-blur-md px-3 py-1 text-xs font-extrabold tracking-widest text-white tabular-nums"
+                    className="rounded-full border border-white/15 bg-black/65 backdrop-blur-md px-3 py-1 text-xs font-extrabold tracking-widest text-white tabular-nums"
                   >
                     {service.code}
                   </span>
@@ -178,13 +178,13 @@ export function VisualServicesShowcase({
 
                 {/* Bottom Editorial Overlay Content */}
                 <div className="relative z-10 p-5 sm:p-6">
-                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF4A56]">
+                  <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A65]">
                     {copy.badge}
                   </p>
                   <h3 className="mt-1.5 text-2xl font-extrabold text-white">
                     {copy.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-300 leading-relaxed">
+                  <p className="mt-2 line-clamp-2 text-sm text-slate-200 leading-relaxed">
                     {copy.summary}
                   </p>
 
@@ -195,7 +195,7 @@ export function VisualServicesShowcase({
                         e.stopPropagation();
                         setInspectedService(service);
                       }}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/12 backdrop-blur-md border border-white/15 px-4 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#07080A] cursor-pointer"
+                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-4 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#07080A] cursor-pointer"
                     >
                       <span>{t.services.inspectCta}</span>
                       <ArrowIcon className="h-3.5 w-3.5" />
@@ -210,7 +210,7 @@ export function VisualServicesShowcase({
                       className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-[#E11D2A] text-white shadow-[0_0_16px_rgba(225,29,42,0.55)]'
-                          : 'border border-white/15 bg-black/50 text-slate-200 hover:border-[#E11D2A] hover:text-white'
+                          : 'border border-white/20 bg-black/55 text-slate-100 hover:border-[#E11D2A] hover:text-white'
                       }`}
                     >
                       {isSelected && <CheckIcon className="h-3.5 w-3.5" />}
@@ -228,22 +228,22 @@ export function VisualServicesShowcase({
         </div>
 
         {/* 9 Specialized Technical Stations Grid */}
-        <div className="mt-14 rounded-3xl border border-white/10 bg-[#11141C]/90 p-6 sm:p-8 backdrop-blur-md">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-white/10 pb-5">
+        <div className="mt-14 rounded-3xl border border-slate-200 bg-[#F8F9FA] dark:border-white/10 dark:bg-[#11141C]/90 p-6 sm:p-8 backdrop-blur-md shadow-sm dark:shadow-none">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200 dark:border-white/10 pb-5">
             <div className="text-start">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
                 {t.services.secondaryEyebrow}
               </p>
-              <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-white">
+              <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-[#0B0C0E] dark:text-white">
                 {t.services.secondaryHeading}
               </h3>
-              <p className="mt-1 text-sm text-slate-400">
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 {t.services.secondarySubheading}
               </p>
             </div>
             <a
               href="#booking"
-              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#FF4A56] hover:text-white transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#E11D2A] dark:text-[#FF4A56] hover:underline shrink-0"
             >
               <span>{t.nav.bookService}</span>
               <ArrowIcon className="h-4 w-4" />
@@ -263,8 +263,8 @@ export function VisualServicesShowcase({
                   aria-pressed={isSelected}
                   className={`group flex min-h-[68px] items-center justify-between gap-3 rounded-2xl border p-3.5 text-start transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? 'border-[#E11D2A] bg-[#E11D2A]/12 ring-1 ring-[#E11D2A]/35'
-                      : 'border-white/[0.08] bg-white/[0.025] hover:border-white/20 hover:bg-white/[0.05]'
+                      ? 'border-[#E11D2A] bg-[#E11D2A]/[0.06] dark:bg-[#E11D2A]/12 ring-1 ring-[#E11D2A]/35'
+                      : 'border-slate-200 bg-white hover:border-slate-300 dark:border-white/[0.08] dark:bg-white/[0.025] dark:hover:border-white/20 dark:hover:bg-white/[0.05]'
                   }`}
                 >
                   <div className="flex items-center gap-3.5 min-w-0">
@@ -272,16 +272,16 @@ export function VisualServicesShowcase({
                       className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-colors ${
                         isSelected
                           ? 'border-[#E11D2A] bg-[#E11D2A] text-white'
-                          : 'border-white/10 bg-black/45 text-white group-hover:border-[#E11D2A]/60'
+                          : 'border-slate-200 bg-[#F8F9FA] text-[#0B0C0E] dark:border-white/10 dark:bg-black/45 dark:text-white group-hover:border-[#E11D2A]/60'
                       }`}
                     >
                       <SecondaryCapabilityIcon id={cap.id} className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-bold text-white">
+                      <p className="truncate text-sm font-bold text-[#0B0C0E] dark:text-white">
                         {copy.title}
                       </p>
-                      <p className="truncate text-xs text-slate-400 mt-0.5">
+                      <p className="truncate text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {copy.subtitle}
                       </p>
                     </div>
@@ -291,7 +291,7 @@ export function VisualServicesShowcase({
                     className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
                       isSelected
                         ? 'border-[#E11D2A] bg-[#E11D2A] text-white'
-                        : 'border-white/20 bg-transparent text-transparent group-hover:border-[#E11D2A]'
+                        : 'border-slate-300 dark:border-white/20 bg-transparent text-transparent group-hover:border-[#E11D2A]'
                     }`}
                     title={t.services.addCapabilityHint}
                   >
@@ -313,7 +313,7 @@ export function VisualServicesShowcase({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setInspectedService(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
           >
             <motion.div
               role="dialog"
@@ -325,7 +325,7 @@ export function VisualServicesShowcase({
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-[#0E1118] text-start text-white shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-[#0E1118] dark:text-white text-start shadow-[0_32px_90px_rgba(0,0,0,0.5)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
             >
               {/* Modal Image Header */}
               <div className="relative h-56 sm:h-64 w-full overflow-hidden">
@@ -334,13 +334,13 @@ export function VisualServicesShowcase({
                   alt={t.services.primaryItems[inspectedService.id].title}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0E1118] via-[#0E1118]/35 to-black/30" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/90 via-[#0B0C0E]/35 to-black/25 dark:from-[#0E1118]" />
 
                 <button
                   type="button"
                   onClick={() => setInspectedService(null)}
                   aria-label={t.services.modal.closeLabel}
-                  className="absolute top-4 end-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/65 backdrop-blur-md text-white transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] cursor-pointer"
+                  className="absolute top-4 end-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 backdrop-blur-md text-white transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] cursor-pointer"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6 6 18" />
@@ -349,7 +349,7 @@ export function VisualServicesShowcase({
 
                 <div className="absolute bottom-4 start-6 end-6 flex items-end justify-between gap-3">
                   <div>
-                    <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF4A56]">
+                    <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF5A65]">
                       {t.services.modal.eyebrow} • {inspectedService.code}
                     </p>
                     <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
@@ -361,20 +361,20 @@ export function VisualServicesShowcase({
 
               {/* Modal Body */}
               <div className="p-6 sm:p-7">
-                <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+                <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   {t.services.primaryItems[inspectedService.id].summary}
                 </p>
 
-                <h4 className="mt-6 text-xs font-extrabold uppercase tracking-wider text-slate-400">
+                <h4 className="mt-6 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {t.services.modal.deliverablesHeading}
                 </h4>
                 <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                   {t.services.primaryItems[inspectedService.id].highlights.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-xs sm:text-sm text-slate-200"
+                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-slate-800 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-200 p-3 text-xs sm:text-sm"
                     >
-                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/20 text-[#E11D2A]">
+                      <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/15 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
                         <CheckIcon className="h-2.5 w-2.5" />
                       </span>
                       <span>{pt}</span>
@@ -399,9 +399,9 @@ export function VisualServicesShowcase({
                     )}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-5 text-sm font-bold text-white transition-colors hover:bg-white/12"
+                    className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-5 text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                   >
-                    <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                    <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
                     <span>{t.services.modal.whatsappInquiryCta}</span>
                   </a>
                 </div>

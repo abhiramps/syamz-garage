@@ -2,12 +2,14 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { CONTACT_CONSTANTS } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../theme/ThemeContext';
 import { BrandLogo } from './BrandLogo';
-import { PhoneIcon, WhatsAppIcon } from './ServiceIcons';
+import { MoonIcon, PhoneIcon, SunIcon, WhatsAppIcon } from './ServiceIcons';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 export function CinematicHeader() {
   const { language, setLanguage, isRTL, t } = useLanguage();
+  const { isDark, toggleTheme } = useTheme();
   const { setLocked } = useSmoothScroll();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -42,15 +44,24 @@ export function CinematicHeader() {
     { href: '#location', label: t.nav.location },
   ];
 
+  const themeToggleLabel = isDark
+    ? t.meta.themeSwitchToLight
+    : t.meta.themeSwitchToDark;
+
+  const headerSurfaceClass =
+    scrolled || mobileOpen
+      ? isDark
+        ? 'bg-[#07080A]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.55)]'
+        : 'bg-white/95 backdrop-blur-xl border-b border-slate-200/90 shadow-[0_8px_28px_rgba(15,23,42,0.08)]'
+      : isDark
+        ? 'bg-gradient-to-b from-[#07080A]/85 via-[#07080A]/45 to-transparent border-b border-transparent'
+        : 'bg-gradient-to-b from-white/90 via-white/55 to-transparent border-b border-transparent';
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled || mobileOpen
-          ? 'bg-[#07080A]/90 backdrop-blur-xl border-b border-white/10 shadow-[0_12px_32px_rgba(0,0,0,0.55)]'
-          : 'bg-gradient-to-b from-[#07080A]/85 via-[#07080A]/45 to-transparent border-b border-transparent'
-      }`}
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerSurfaceClass}`}
     >
-      <div className="mx-auto flex h-[74px] sm:h-[82px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[74px] sm:h-[82px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
           href="#"
@@ -58,7 +69,11 @@ export function CinematicHeader() {
           className="shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
           aria-label={t.brand.name}
         >
-          <BrandLogo theme="dark" variant="horizontal" showArabicBadge={isRTL} />
+          <BrandLogo
+            theme={isDark ? 'dark' : 'light'}
+            variant="horizontal"
+            showArabicBadge={isRTL}
+          />
         </a>
 
         {/* Desktop Nav */}
@@ -70,19 +85,35 @@ export function CinematicHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="relative py-2 text-xs xl:text-sm font-semibold tracking-wide text-slate-300 transition-colors duration-200 hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-[#E11D2A] after:transition-transform after:duration-200 hover:after:scale-x-100"
+              className="relative py-2 text-xs xl:text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-300 transition-colors duration-200 hover:text-[#0B0C0E] dark:hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-[#E11D2A] after:transition-transform after:duration-200 hover:after:scale-x-100"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Controls: Language Toggle + Phone + Glowing Crimson CTA + Hamburger */}
-        <div className="flex items-center gap-1.5 sm:gap-3 shrink-0">
+        {/* Controls: Theme Toggle + Language Toggle + Phone + CTA + Hamburger */}
+        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          {/* Light / Dark Mode Toggle */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={themeToggleLabel}
+            title={themeToggleLabel}
+            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-black/55 dark:text-amber-300 backdrop-blur-md transition-all duration-200 hover:border-[#E11D2A] hover:text-[#E11D2A] dark:hover:border-[#E11D2A] dark:hover:text-white cursor-pointer"
+          >
+            {isDark ? (
+              <SunIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            ) : (
+              <MoonIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+            )}
+          </button>
+
+          {/* Language Switcher */}
           <div
             role="group"
             aria-label={t.meta.langSwitchLabel}
-            className="inline-flex items-center rounded-full border border-white/15 bg-black/55 backdrop-blur-md p-0.5"
+            className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 dark:border-white/15 dark:bg-black/55 backdrop-blur-md p-0.5"
           >
             <button
               type="button"
@@ -90,8 +121,8 @@ export function CinematicHeader() {
               aria-pressed={language === 'en'}
               className={`min-h-[32px] sm:min-h-[36px] px-2 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer ${
                 language === 'en'
-                  ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.55)]'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.45)]'
+                  : 'text-slate-700 hover:text-[#0B0C0E] dark:text-slate-300 dark:hover:text-white'
               }`}
               style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}
             >
@@ -103,8 +134,8 @@ export function CinematicHeader() {
               aria-pressed={language === 'ar'}
               className={`min-h-[32px] sm:min-h-[36px] px-2 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold transition-all duration-200 cursor-pointer ${
                 language === 'ar'
-                  ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.55)]'
-                  : 'text-slate-300 hover:text-white'
+                  ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.45)]'
+                  : 'text-slate-700 hover:text-[#0B0C0E] dark:text-slate-300 dark:hover:text-white'
               }`}
               style={{ fontFamily: '"IBM Plex Sans Arabic", "Cairo", sans-serif' }}
             >
@@ -115,7 +146,7 @@ export function CinematicHeader() {
           <a
             href={CONTACT_CONSTANTS.phoneHref}
             dir="ltr"
-            className="hidden xl:inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 text-xs font-semibold text-slate-200 tabular-nums transition-colors hover:border-white/25 hover:bg-white/[0.08]"
+            className="hidden xl:inline-flex min-h-[40px] items-center gap-2 rounded-full border border-slate-200 bg-slate-100/80 text-slate-800 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 px-3.5 text-xs font-semibold tabular-nums transition-colors hover:border-slate-300 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-[#E11D2A]" />
             <span>{t.brand.phoneDisplayLocal}</span>
@@ -133,7 +164,7 @@ export function CinematicHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
-            className="inline-flex lg:hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-slate-100 transition-colors hover:bg-white/15 cursor-pointer"
+            className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 transition-colors hover:bg-slate-200 dark:hover:bg-white/15 cursor-pointer"
           >
             {mobileOpen ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
@@ -156,7 +187,7 @@ export function CinematicHeader() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden border-t border-white/10 bg-[#090A0E]/98 backdrop-blur-xl"
+            className="lg:hidden overflow-hidden border-t border-slate-200 bg-white/98 dark:border-white/10 dark:bg-[#090A0E]/98 backdrop-blur-xl"
           >
             <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 sm:px-6">
               {navLinks.map((item) => (
@@ -164,14 +195,33 @@ export function CinematicHeader() {
                   key={item.href}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-bold text-slate-100 transition-colors hover:bg-white/[0.06]"
+                  className="flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-bold text-[#0B0C0E] dark:text-slate-100 transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06]"
                 >
                   <span>{item.label}</span>
                   <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2A]" />
                 </a>
               ))}
 
-              <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-white/10">
+              {/* Labeled Theme Switch Row inside Mobile Drawer */}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-slate-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 cursor-pointer"
+              >
+                <span className="inline-flex items-center gap-2.5">
+                  {isDark ? (
+                    <SunIcon className="h-4 w-4 text-amber-400" />
+                  ) : (
+                    <MoonIcon className="h-4 w-4 text-[#E11D2A]" />
+                  )}
+                  <span>{themeToggleLabel}</span>
+                </span>
+                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  {isDark ? t.meta.darkModeLabel : t.meta.lightModeLabel}
+                </span>
+              </button>
+
+              <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-200 dark:border-white/10">
                 <a
                   href="#booking"
                   onClick={() => setMobileOpen(false)}
@@ -184,16 +234,16 @@ export function CinematicHeader() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-white"
+                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-sm font-semibold"
                 >
-                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                  <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
                   <span>{t.nav.whatsappUs}</span>
                 </a>
                 <a
                   href={CONTACT_CONSTANTS.phoneHref}
                   dir="ltr"
                   onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 text-sm font-semibold text-slate-200 tabular-nums"
+                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-slate-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 px-4 text-sm font-semibold tabular-nums"
                 >
                   <PhoneIcon className="h-4 w-4 text-[#E11D2A]" />
                   <span>{t.brand.phoneDisplayIntl}</span>

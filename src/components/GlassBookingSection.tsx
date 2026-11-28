@@ -191,10 +191,10 @@ export function GlassBookingSection({
   return (
     <section
       id="booking"
-      className="relative overflow-hidden bg-[#0B0D12] py-18 sm:py-24 text-white border-t border-white/10"
+      className="relative overflow-hidden bg-white text-[#0B0C0E] dark:bg-[#0B0D12] dark:text-white py-18 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
     >
-      <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-35" />
-      <div className="pointer-events-none absolute bottom-0 end-0 h-[380px] w-[480px] rounded-full bg-[#E11D2A]/10 blur-[140px]" />
+      <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-45 dark:opacity-35" />
+      <div className="pointer-events-none absolute bottom-0 end-0 h-[380px] w-[480px] rounded-full bg-[#E11D2A]/6 dark:bg-[#E11D2A]/10 blur-[140px]" />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
@@ -204,10 +204,10 @@ export function GlassBookingSection({
               <span className="h-[2px] w-6 bg-[#E11D2A]" />
               <span>{t.booking.eyebrow}</span>
             </div>
-            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-white">
+            <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold tracking-tight text-[#0B0C0E] dark:text-white">
               {t.booking.heading}
             </h2>
-            <p className="mt-3 text-base text-slate-300 leading-relaxed">
+            <p className="mt-3 text-base text-slate-600 dark:text-slate-300 leading-relaxed">
               {t.booking.subheading}
             </p>
 
@@ -215,9 +215,9 @@ export function GlassBookingSection({
               {t.booking.sideHighlights.map((item) => (
                 <li
                   key={item}
-                  className="flex items-start gap-3 text-sm text-slate-300"
+                  className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300"
                 >
-                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/20 text-[#E11D2A]">
+                  <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/12 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
                     <CheckIcon className="h-3 w-3" />
                   </span>
                   <span>{item}</span>
@@ -225,15 +225,15 @@ export function GlassBookingSection({
               ))}
             </ul>
 
-            <div className="mt-8 rounded-2xl border border-white/12 bg-white/[0.04] backdrop-blur-xl p-6">
-              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF4A56]">
+            <div className="mt-8 rounded-2xl border border-slate-200 bg-[#F8F9FA] dark:border-white/12 dark:bg-white/[0.04] backdrop-blur-xl p-6 shadow-xs dark:shadow-none">
+              <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#E11D2A] dark:text-[#FF4A56]">
                 <ShieldCheckIcon className="h-4 w-4" />
                 <span>{t.brand.name}</span>
               </div>
-              <h3 className="mt-2 text-lg font-bold text-white">
+              <h3 className="mt-2 text-lg font-bold text-[#0B0C0E] dark:text-white">
                 {t.booking.directAssistanceTitle}
               </h3>
-              <p className="mt-1.5 text-sm text-slate-300 leading-relaxed">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
                 {t.booking.directAssistanceText}
               </p>
 
@@ -249,7 +249,7 @@ export function GlassBookingSection({
                 </a>
                 <a
                   href={CONTACT_CONSTANTS.phoneHref}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-4 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-white/12"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-xs sm:text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                 >
                   <PhoneIcon className="h-4 w-4 text-[#E11D2A]" />
                   <span dir="ltr" className="tabular-nums">
@@ -262,8 +262,7 @@ export function GlassBookingSection({
 
           {/* End Column: Glassmorphic Animated Multi-Step Booking Card */}
           <div className="lg:col-span-7">
-            <div className="relative overflow-hidden rounded-3xl border border-white/15 bg-[#12161F]/80 backdrop-blur-xl p-5 sm:p-8 shadow-[0_28px_80px_rgba(0,0,0,0.65)] text-start">
-              {/* Top crimson precision accent */}
+            <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-[#F8F9FA]/95 shadow-[0_20px_50px_rgba(15,23,42,0.08)] dark:border-white/15 dark:bg-[#12161F]/80 dark:shadow-[0_28px_80px_rgba(0,0,0,0.65)] backdrop-blur-xl p-5 sm:p-8 text-start">
               <div className="absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#E11D2A] via-[#FF5B66] to-transparent rtl:bg-gradient-to-l" />
 
               {submitted ? (
@@ -273,21 +272,21 @@ export function GlassBookingSection({
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.35 }}
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-3.5 py-1 text-xs font-extrabold text-emerald-300">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-emerald-600/30 bg-emerald-500/12 text-emerald-800 dark:border-emerald-500/35 dark:bg-emerald-500/15 dark:text-emerald-300 px-3.5 py-1 text-xs font-extrabold">
                     <CheckIcon className="h-3.5 w-3.5" />
                     <span>{t.booking.confirmation.badge}</span>
                   </div>
 
-                  <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold text-white">
+                  <h3 className="mt-4 text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] dark:text-white">
                     {t.booking.confirmation.heading}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-base text-slate-300 leading-relaxed">
+                  <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                     {t.booking.confirmation.message}
                   </p>
 
-                  <dl className="mt-6 divide-y divide-white/10 rounded-2xl border border-white/10 bg-black/45 p-5">
+                  <dl className="mt-6 divide-y divide-slate-200 dark:divide-white/10 rounded-2xl border border-slate-200 bg-white dark:border-white/10 dark:bg-black/45 p-5">
                     <div className="flex flex-wrap items-center justify-between gap-2 pb-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {t.booking.confirmation.referenceLabel}
                       </dt>
                       <dd
@@ -299,10 +298,10 @@ export function GlassBookingSection({
                     </div>
 
                     <div className="py-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {t.booking.confirmation.vehicleLabel}
                       </dt>
-                      <dd className="mt-1 text-sm sm:text-base font-bold text-white">
+                      <dd className="mt-1 text-sm sm:text-base font-bold text-[#0B0C0E] dark:text-white">
                         {submitted.vehicleMake} {submitted.vehicleModel} (
                         <span dir="ltr" className="tabular-nums">
                           {submitted.vehicleYear}
@@ -312,14 +311,14 @@ export function GlassBookingSection({
                     </div>
 
                     <div className="py-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {t.booking.confirmation.servicesLabel}
                       </dt>
                       <dd className="mt-2 flex flex-wrap gap-1.5">
                         {submitted.selectedServices.map((id) => (
                           <span
                             key={id}
-                            className="inline-flex items-center rounded-full border border-[#E11D2A]/40 bg-[#E11D2A]/15 px-3 py-1 text-xs font-bold text-white"
+                            className="inline-flex items-center rounded-full border border-[#E11D2A]/30 bg-[#E11D2A]/10 text-[#B91C1C] dark:border-[#E11D2A]/40 dark:bg-[#E11D2A]/15 dark:text-white px-3 py-1 text-xs font-bold"
                           >
                             {getServiceLabel(id)}
                           </span>
@@ -328,10 +327,10 @@ export function GlassBookingSection({
                     </div>
 
                     <div className="py-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {t.booking.confirmation.slotLabel}
                       </dt>
-                      <dd className="mt-1 text-sm font-semibold text-slate-200">
+                      <dd className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
                         <span dir="ltr" className="tabular-nums">
                           {submitted.preferredDate}
                         </span>{' '}
@@ -340,17 +339,17 @@ export function GlassBookingSection({
                     </div>
 
                     <div className="pt-3">
-                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                      <dt className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                         {t.booking.confirmation.customerLabel}
                       </dt>
-                      <dd className="mt-1 text-sm font-semibold text-slate-200">
+                      <dd className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
                         {submitted.customerName} •{' '}
                         <span dir="ltr" className="tabular-nums">
                           {submitted.phone}
                         </span>
                       </dd>
                       {submitted.notes && (
-                        <dd className="mt-2 rounded-xl border border-white/10 bg-white/[0.04] p-3 text-xs text-slate-300">
+                        <dd className="mt-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 p-3 text-xs">
                           {submitted.notes}
                         </dd>
                       )}
@@ -373,7 +372,7 @@ export function GlassBookingSection({
                       href={`${CONTACT_CONSTANTS.emailHref}?subject=${encodeURIComponent(
                         `SyamZ Garage Booking ${submitted.referenceCode} - ${submitted.vehicleMake} ${submitted.vehicleModel}`,
                       )}&body=${encodeURIComponent(buildDispatchSummary(submitted))}`}
-                      className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-5 text-sm font-bold text-white transition-colors hover:bg-white/12"
+                      className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.06] dark:text-white px-5 text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                     >
                       <MailIcon className="h-4 w-4 text-[#E11D2A]" />
                       <span>{t.booking.confirmation.emailSendCta}</span>
@@ -383,7 +382,7 @@ export function GlassBookingSection({
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="mt-4 w-full min-h-[44px] text-xs sm:text-sm font-semibold text-slate-400 hover:text-white transition-colors cursor-pointer"
+                    className="mt-4 w-full min-h-[44px] text-xs sm:text-sm font-semibold text-slate-500 hover:text-[#0B0C0E] dark:text-slate-400 dark:hover:text-white transition-colors cursor-pointer"
                   >
                     {t.booking.confirmation.resetCta}
                   </button>
@@ -397,8 +396,8 @@ export function GlassBookingSection({
                       onClick={() => setStep(1)}
                       className={`flex items-center gap-3 rounded-2xl border p-3 text-start transition-all cursor-pointer ${
                         step === 1
-                          ? 'border-[#E11D2A] bg-[#E11D2A]/12 text-white'
-                          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+                          ? 'border-[#E11D2A] bg-[#E11D2A]/[0.08] dark:bg-[#E11D2A]/12 text-[#0B0C0E] dark:text-white'
+                          : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B0C0E] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:hover:text-white'
                       }`}
                     >
                       <span
@@ -406,7 +405,7 @@ export function GlassBookingSection({
                         className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
                           step === 1
                             ? 'bg-[#E11D2A] text-white'
-                            : 'bg-emerald-500/20 text-emerald-300'
+                            : 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
                         }`}
                       >
                         {step === 2 ? '✓' : '01'}
@@ -421,14 +420,16 @@ export function GlassBookingSection({
                       onClick={handleNextStep}
                       className={`flex items-center gap-3 rounded-2xl border p-3 text-start transition-all cursor-pointer ${
                         step === 2
-                          ? 'border-[#E11D2A] bg-[#E11D2A]/12 text-white'
-                          : 'border-white/10 bg-white/[0.03] text-slate-400 hover:text-white'
+                          ? 'border-[#E11D2A] bg-[#E11D2A]/[0.08] dark:bg-[#E11D2A]/12 text-[#0B0C0E] dark:text-white'
+                          : 'border-slate-200 bg-white text-slate-600 hover:text-[#0B0C0E] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:hover:text-white'
                       }`}
                     >
                       <span
                         dir="ltr"
                         className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-extrabold tabular-nums ${
-                          step === 2 ? 'bg-[#E11D2A] text-white' : 'bg-white/10 text-slate-300'
+                          step === 2
+                            ? 'bg-[#E11D2A] text-white'
+                            : 'bg-slate-200 text-slate-700 dark:bg-white/10 dark:text-slate-300'
                         }`}
                       >
                         02
@@ -451,14 +452,14 @@ export function GlassBookingSection({
                       >
                         {/* Vehicle Details */}
                         <div>
-                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-300">
+                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-300">
                             {t.booking.fields.vehicleSection}
                           </h3>
                           <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <div>
                               <label
                                 htmlFor="vehicle-make"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.vehicleMake} *
                               </label>
@@ -472,12 +473,14 @@ export function GlassBookingSection({
                                     setErrors((prev) => ({ ...prev, vehicleMake: undefined }));
                                 }}
                                 placeholder={t.booking.fields.vehicleMakePlaceholder}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.vehicleMake ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 px-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.vehicleMake
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.vehicleMake && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.vehicleMake}
                                 </p>
                               )}
@@ -486,7 +489,7 @@ export function GlassBookingSection({
                             <div>
                               <label
                                 htmlFor="vehicle-model"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.vehicleModel} *
                               </label>
@@ -500,12 +503,14 @@ export function GlassBookingSection({
                                     setErrors((prev) => ({ ...prev, vehicleModel: undefined }));
                                 }}
                                 placeholder={t.booking.fields.vehicleModelPlaceholder}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.vehicleModel ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 px-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.vehicleModel
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.vehicleModel && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.vehicleModel}
                                 </p>
                               )}
@@ -514,7 +519,7 @@ export function GlassBookingSection({
                             <div>
                               <label
                                 htmlFor="vehicle-year"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.vehicleYear} *
                               </label>
@@ -531,12 +536,14 @@ export function GlassBookingSection({
                                     setErrors((prev) => ({ ...prev, vehicleYear: undefined }));
                                 }}
                                 placeholder={t.booking.fields.vehicleYearPlaceholder}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white text-start placeholder:text-slate-500 tabular-nums focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.vehicleYear ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 px-3.5 text-base sm:text-sm text-start tabular-nums focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.vehicleYear
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.vehicleYear && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.vehicleYear}
                                 </p>
                               )}
@@ -545,20 +552,20 @@ export function GlassBookingSection({
                         </div>
 
                         {/* Service Multi-Select Chips */}
-                        <div className="border-t border-white/10 pt-5">
+                        <div className="border-t border-slate-200 dark:border-white/10 pt-5">
                           <div className="flex flex-wrap items-center justify-between gap-2">
-                            <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-300">
+                            <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-300">
                               {t.booking.fields.servicesSection} *
                             </h3>
                             <span className="rounded-full bg-[#E11D2A] px-2.5 py-0.5 text-xs font-bold text-white">
                               {selectedServices.length} {t.booking.selectedCountLabel}
                             </span>
                           </div>
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                             {t.booking.fields.servicesHint}
                           </p>
 
-                          <p className="mt-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          <p className="mt-3.5 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             {t.booking.fields.primaryGroupLabel}
                           </p>
                           <div className="mt-2 flex flex-wrap gap-2">
@@ -579,8 +586,8 @@ export function GlassBookingSection({
                                   }}
                                   className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full border px-3.5 py-2 text-xs font-bold transition-all cursor-pointer ${
                                     active
-                                      ? 'border-[#E11D2A] bg-[#E11D2A] text-white shadow-[0_0_14px_rgba(225,29,42,0.45)]'
-                                      : 'border-white/15 bg-white/[0.04] text-slate-200 hover:border-white/30'
+                                      ? 'border-[#E11D2A] bg-[#E11D2A] text-white shadow-[0_0_14px_rgba(225,29,42,0.4)]'
+                                      : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-white/30'
                                   }`}
                                 >
                                   {active && <CheckIcon className="h-3.5 w-3.5 shrink-0" />}
@@ -590,7 +597,7 @@ export function GlassBookingSection({
                             })}
                           </div>
 
-                          <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+                          <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             {t.booking.fields.specializedGroupLabel}
                           </p>
                           <div className="mt-2 flex flex-wrap gap-2">
@@ -611,8 +618,8 @@ export function GlassBookingSection({
                                   }}
                                   className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-semibold transition-all cursor-pointer ${
                                     active
-                                      ? 'border-white bg-white text-[#07080A]'
-                                      : 'border-white/10 bg-white/[0.03] text-slate-300 hover:border-white/25 hover:text-white'
+                                      ? 'border-[#0B0C0E] bg-[#0B0C0E] text-white dark:border-white dark:bg-white dark:text-[#07080A]'
+                                      : 'border-slate-200 bg-white text-slate-600 hover:border-slate-300 hover:text-[#0B0C0E] dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white'
                                   }`}
                                 >
                                   {active && <CheckIcon className="h-3 w-3 shrink-0 text-[#E11D2A]" />}
@@ -623,7 +630,7 @@ export function GlassBookingSection({
                           </div>
 
                           {errors.selectedServices && (
-                            <p className="mt-2 text-xs font-semibold text-[#FF4A56]">
+                            <p className="mt-2 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                               {errors.selectedServices}
                             </p>
                           )}
@@ -649,14 +656,14 @@ export function GlassBookingSection({
                       >
                         {/* Date & Time Window */}
                         <div>
-                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-300">
+                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-300">
                             {t.booking.fields.scheduleSection}
                           </h3>
                           <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                               <label
                                 htmlFor="preferred-date"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.preferredDate} *
                               </label>
@@ -674,12 +681,14 @@ export function GlassBookingSection({
                                       preferredDate: undefined,
                                     }));
                                 }}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white text-start [color-scheme:dark] focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.preferredDate ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] dark:bg-black/50 dark:text-white dark:[color-scheme:dark] px-3.5 text-base sm:text-sm text-start focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.preferredDate
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.preferredDate && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.preferredDate}
                                 </p>
                               )}
@@ -688,7 +697,7 @@ export function GlassBookingSection({
                             <div>
                               <label
                                 htmlFor="preferred-time"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.preferredTime}
                               </label>
@@ -698,7 +707,7 @@ export function GlassBookingSection({
                                 onChange={(e) =>
                                   setPreferredTime(e.target.value as TimeSlotId)
                                 }
-                                className="w-full min-h-[46px] rounded-xl border border-white/15 bg-[#0A0C11] px-3.5 text-base sm:text-sm text-white focus:outline-none focus:ring-2 focus:ring-[#E11D2A]"
+                                className="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-[#0A0C11] dark:text-white px-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D2A]"
                               >
                                 {timeSlotIds.map((slot) => (
                                   <option key={slot} value={slot}>
@@ -711,15 +720,15 @@ export function GlassBookingSection({
                         </div>
 
                         {/* Contact Details */}
-                        <div className="border-t border-white/10 pt-5">
-                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-300">
+                        <div className="border-t border-slate-200 dark:border-white/10 pt-5">
+                          <h3 className="text-xs font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-300">
                             {t.booking.fields.contactSection}
                           </h3>
                           <div className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
                               <label
                                 htmlFor="customer-name"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.customerName} *
                               </label>
@@ -737,12 +746,14 @@ export function GlassBookingSection({
                                     }));
                                 }}
                                 placeholder={t.booking.fields.customerNamePlaceholder}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.customerName ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 px-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.customerName
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.customerName && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.customerName}
                                 </p>
                               )}
@@ -751,7 +762,7 @@ export function GlassBookingSection({
                             <div>
                               <label
                                 htmlFor="customer-phone"
-                                className="block text-xs font-bold text-slate-300 mb-1.5"
+                                className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                               >
                                 {t.booking.fields.phone} *
                               </label>
@@ -767,12 +778,14 @@ export function GlassBookingSection({
                                     setErrors((prev) => ({ ...prev, phone: undefined }));
                                 }}
                                 placeholder={t.booking.fields.phonePlaceholder}
-                                className={`w-full min-h-[46px] rounded-xl border bg-black/50 px-3.5 text-base sm:text-sm text-white text-start placeholder:text-slate-500 tabular-nums focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
-                                  errors.phone ? 'border-[#E11D2A]' : 'border-white/15'
+                                className={`w-full min-h-[46px] rounded-xl border bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 px-3.5 text-base sm:text-sm text-start tabular-nums focus:outline-none focus:ring-2 focus:ring-[#E11D2A] ${
+                                  errors.phone
+                                    ? 'border-[#E11D2A]'
+                                    : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
                               {errors.phone && (
-                                <p className="mt-1 text-xs font-semibold text-[#FF4A56]">
+                                <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.phone}
                                 </p>
                               )}
@@ -782,7 +795,7 @@ export function GlassBookingSection({
                           <div className="mt-4">
                             <label
                               htmlFor="booking-notes"
-                              className="block text-xs font-bold text-slate-300 mb-1.5"
+                              className="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1.5"
                             >
                               {t.booking.fields.notes}
                             </label>
@@ -792,7 +805,7 @@ export function GlassBookingSection({
                               value={notes}
                               onChange={(e) => setNotes(e.target.value)}
                               placeholder={t.booking.fields.notesPlaceholder}
-                              className="w-full rounded-xl border border-white/15 bg-black/50 p-3.5 text-base sm:text-sm text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#E11D2A]"
+                              className="w-full rounded-xl border border-slate-300 bg-white text-[#0B0C0E] placeholder:text-slate-400 dark:border-white/15 dark:bg-black/50 dark:text-white dark:placeholder:text-slate-500 p-3.5 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#E11D2A]"
                             />
                           </div>
                         </div>
@@ -801,7 +814,7 @@ export function GlassBookingSection({
                           <button
                             type="button"
                             onClick={() => setStep(1)}
-                            className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 text-xs sm:text-sm font-bold text-slate-200 transition-colors hover:bg-white/12 cursor-pointer"
+                            className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/12 px-5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
                           >
                             {t.booking.steps.backCta}
                           </button>

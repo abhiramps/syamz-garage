@@ -4,6 +4,10 @@ export const ar: TranslationDictionary = {
   meta: {
     pageTitle: 'سيامز مرآب | SyamZ Garage® — عناية متكاملة بالسيارات في الشارقة',
     langSwitchLabel: 'التبديل إلى اللغة الإنجليزية',
+    themeSwitchToLight: 'التبديل إلى الوضع النهاري',
+    themeSwitchToDark: 'التبديل إلى الوضع الداكن',
+    lightModeLabel: 'الوضع النهاري',
+    darkModeLabel: 'الوضع الداكن',
   },
   preloader: {
     bayTag: 'المنطقة الصناعية 11، الشارقة • مركز متعدد المسارات',
