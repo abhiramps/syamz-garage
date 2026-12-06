@@ -127,7 +127,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
                     },
                   }
             }
-            className={`relative z-30 flex h-14 sm:h-16 w-full items-center justify-between border-b px-3 sm:px-6 ${
+            className={`relative z-30 flex min-h-14 sm:min-h-16 w-full items-center justify-between border-b pt-[env(safe-area-inset-top)] ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 ${
               isDark
                 ? 'border-black bg-gradient-to-b from-[#252C38] via-[#151922] to-[#0A0C11] text-white shadow-[0_10px_28px_rgba(0,0,0,0.85)]'
                 : 'border-slate-500 bg-gradient-to-b from-[#F8FAFC] via-[#DCE4EE] to-[#B8C4D4] text-[#0B0C0E] shadow-[0_10px_24px_rgba(15,23,42,0.28)]'
@@ -250,7 +250,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
             {/* Upper Micro-Perforated Vision Slat Strip (authentic commercial shop shutter detail) */}
             <div
               aria-hidden="true"
-              className="mx-3 sm:mx-5 mt-[44px] h-[88px] border-y border-black/40 dark:border-black/70 relative overflow-hidden opacity-75"
+              className="mx-3 sm:mx-5 mt-3 sm:mt-[44px] h-10 sm:h-[88px] border-y border-black/40 dark:border-black/70 relative overflow-hidden opacity-75"
             >
               <div
                 className={`absolute inset-0 ${
@@ -262,12 +262,12 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
             </div>
 
             {/* Center Bolted Workshop Sign Plate mounted onto the metal slats */}
-            <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center px-6 my-auto">
+            <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col items-center px-5 sm:px-6 my-auto">
               <motion.div
                 initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.3 }}
-                className={`relative w-full rounded-2xl border px-6 py-6 sm:px-9 sm:py-7 ${
+                className={`relative w-full rounded-2xl border px-4 py-5 sm:px-9 sm:py-7 ${
                   isDark
                     ? 'border-white/15 bg-[#0B0E14]/92 shadow-[0_18px_40px_rgba(0,0,0,0.75),inset_0_1px_0_rgba(255,255,255,0.08)]'
                     : 'border-slate-400/90 bg-white/94 shadow-[0_16px_36px_rgba(15,23,42,0.18),inset_0_1px_0_rgba(255,255,255,0.9)]'
@@ -295,7 +295,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
                   <BrandLogo
                     theme={isDark ? 'dark' : 'light'}
                     variant="bilingual"
-                    className="w-[220px] sm:w-[280px] h-auto"
+                    className="w-[180px] min-[375px]:w-[215px] sm:w-[280px] h-auto"
                   />
                   {isRTL && (
                     <p className="mt-2 text-xs font-bold tracking-wide text-slate-600 dark:text-slate-300">
@@ -497,7 +497,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
               </div>
 
               {/* Bottom Black EPDM Rubber Floor Weatherstrip Gasket */}
-              <div className="h-2.5 w-full bg-gradient-to-b from-[#0A0B0E] to-[#020304] border-t border-black" />
+              <div className="min-h-[0.625rem] pb-[env(safe-area-inset-bottom)] w-full bg-gradient-to-b from-[#0A0B0E] to-[#020304] border-t border-black" />
             </div>
           </motion.div>
         </motion.div>

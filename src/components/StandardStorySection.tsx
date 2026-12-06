@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { STORY_SEQUENCE } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import type { PrimaryServiceId } from '../i18n/types';
@@ -10,7 +10,7 @@ interface StandardStorySectionProps {
   onSelectDivision: (id: PrimaryServiceId) => void;
 }
 
-export function StandardStorySection({ onSelectDivision }: StandardStorySectionProps) {
+function DesktopStoryTrack({ onSelectDivision }: StandardStorySectionProps) {
   const { t } = useLanguage();
   const { scrollToTarget } = useSmoothScroll();
   const trackRef = useRef<HTMLDivElement>(null);
@@ -46,12 +46,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
   };
 
   return (
-    <section
-      id="the-standard"
-      className="relative bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
-    >
-      {/* Desktop Pinned 100vh Split-Screen Scroll Storytelling (lg+) */}
-      <div ref={trackRef} className="hidden lg:block relative h-[430vh]">
+    <div ref={trackRef} className="relative h-[430vh]">
         <div className="sticky top-0 flex h-screen w-full items-center overflow-hidden bg-[#F8F9FA] dark:bg-[#07080A] transition-colors duration-300">
           <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-55 dark:opacity-45" />
 
@@ -186,13 +181,15 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                       scale: isCurrent ? 1.0 : 1.07,
                     }}
                     transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-                    className={`absolute inset-0 ${
+                    className={`absolute inset-0 will-change-transform ${
                       isCurrent ? 'pointer-events-auto z-10' : 'pointer-events-none z-0'
                     }`}
                   >
                     <img
                       src={step.image}
                       alt={t.services.primaryItems[step.id].storyTitle}
+                      loading="lazy"
+                      decoding="async"
                       className="h-full w-full object-cover"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/72 via-[#07080A]/10 via-45% to-transparent" />
@@ -234,74 +231,116 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
           </div>
         </div>
       </div>
+  );
+}
 
-      {/* Mobile & Tablet Smooth Scroll-Triggered Editorial Cards (< lg) */}
-      <div className="lg:hidden mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <div className="text-start">
-          <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
-            <span className="h-[2px] w-6 bg-[#E11D2A]" />
-            <span>{t.story.eyebrow}</span>
+export function StandardStorySection({ onSelectDivision }: StandardStorySectionProps) {
+  const { t } = useLanguage();
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(min-width: 1024px)');
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  return (
+    <section
+      id="the-standard"
+      className="relative bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
+    >
+      {/* Desktop Pinned 100vh Split-Screen Scroll Storytelling (mounted only on lg+) */}
+      {isDesktop ? (
+        <DesktopStoryTrack onSelectDivision={onSelectDivision} />
+      ) : (
+        /* Mobile & Tablet Smooth Scroll-Triggered Editorial Cards (< lg) */
+        <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+          <div className="text-start">
+            <div className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
+              <span className="h-[2px] w-6 bg-[#E11D2A]" />
+              <span>{t.story.eyebrow}</span>
+            </div>
+            <h2 className="mt-2.5 text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] dark:text-white leading-tight">
+              {t.story.heading}
+            </h2>
+            <p className="mt-2 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              {t.story.subheading}
+            </p>
           </div>
-          <h2 className="mt-3 text-2xl sm:text-3xl font-extrabold text-[#0B0C0E] dark:text-white">
-            {t.story.heading}
-          </h2>
-          <p className="mt-2.5 text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-            {t.story.subheading}
-          </p>
-        </div>
 
-        <div className="mt-8 space-y-6">
-          {STORY_SEQUENCE.map((step, i) => {
-            const copy = t.services.primaryItems[step.id];
-            return (
-              <motion.article
-                key={step.id}
-                initial={{ opacity: 0, y: 26 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md dark:border-white/12 dark:bg-[#101319] dark:shadow-xl text-start"
-              >
-                <div className="relative aspect-[16/10] w-full overflow-hidden">
-                  <img
-                    src={step.image}
-                    alt={copy.storyTitle}
-                    loading="lazy"
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 dark:from-[#101319]/75 dark:via-transparent dark:to-black/10" />
-                  <span
-                    dir="ltr"
-                    className="absolute top-3.5 start-3.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1 text-xs font-extrabold text-white tabular-nums"
-                  >
-                    0{i + 1} / 05
-                  </span>
-                </div>
+          <div className="mt-7 space-y-5 sm:space-y-6">
+            {STORY_SEQUENCE.map((step, i) => {
+              const copy = t.services.primaryItems[step.id];
+              return (
+                <motion.article
+                  key={step.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.12 }}
+                  transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                  className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md dark:border-white/12 dark:bg-[#101319] dark:shadow-xl text-start"
+                >
+                  <div className="relative aspect-[16/10] w-full overflow-hidden">
+                    <img
+                      src={step.image}
+                      alt={copy.storyTitle}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/15 dark:from-[#101319]/75 dark:via-transparent dark:to-black/15" />
+                    <span
+                      dir="ltr"
+                      className="absolute top-3 start-3 rounded-full bg-black/75 border border-white/15 px-3 py-1 text-xs font-extrabold text-white tabular-nums"
+                    >
+                      0{i + 1} / 05
+                    </span>
+                    <div className="absolute top-3 end-3 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/15 bg-black/75 text-white">
+                      <PrimaryServiceIcon id={step.id} className="h-6 w-6" />
+                    </div>
+                  </div>
 
-                <div className="p-5 sm:p-6">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#E11D2A]">
-                    {copy.storyMetric}
-                  </p>
-                  <h3 className="mt-1.5 text-xl font-extrabold text-[#0B0C0E] dark:text-white">
-                    {copy.storyTitle}
-                  </h3>
-                  <p className="mt-2 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    {copy.storySubtitle}
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onSelectDivision(step.id)}
-                    className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#E11D2A] px-5 text-xs font-bold text-white cursor-pointer"
-                  >
-                    <span>{t.story.bookBayCta}</span>
-                    <ArrowIcon className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </motion.article>
-            );
-          })}
+                  <div className="p-4 sm:p-6">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#E11D2A]">
+                      {copy.storyMetric}
+                    </p>
+                    <h3 className="mt-1 text-lg sm:text-xl font-extrabold text-[#0B0C0E] dark:text-white">
+                      {copy.storyTitle}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                      {copy.storySubtitle}
+                    </p>
+                    <ul className="mt-3.5 space-y-1.5">
+                      {copy.highlights.slice(0, 3).map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300"
+                        >
+                          <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/12 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
+                            <CheckIcon className="h-2.5 w-2.5" />
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <button
+                      type="button"
+                      onClick={() => onSelectDivision(step.id)}
+                      className="mt-4 inline-flex w-full sm:w-auto min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#E11D2A] px-5 text-xs sm:text-sm font-bold text-white transition-transform active:scale-[0.98] cursor-pointer"
+                    >
+                      <span>{t.story.bookBayCta}</span>
+                      <ArrowIcon className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                </motion.article>
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
     </section>
   );
 }

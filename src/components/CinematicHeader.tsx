@@ -11,12 +11,20 @@ export function CinematicHeader() {
   const { language, setLanguage, isRTL, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const { setLocked } = useSmoothScroll();
-  const [scrolled, setScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(
+    () => typeof window !== 'undefined' && window.scrollY > 28,
+  );
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 28);
-    onScroll();
+    let lastScrolled = window.scrollY > 28;
+    const onScroll = () => {
+      const next = window.scrollY > 28;
+      if (next !== lastScrolled) {
+        lastScrolled = next;
+        setScrolled(next);
+      }
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -56,14 +64,14 @@ export function CinematicHeader() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerSurfaceClass}`}
+      className={`fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-200 ${headerSurfaceClass}`}
     >
-      <div className="mx-auto flex h-[74px] sm:h-[82px] max-w-7xl items-center justify-between gap-2 sm:gap-4 px-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-[64px] sm:h-[78px] max-w-7xl items-center justify-between gap-2 sm:gap-4 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <a
           href="#"
           onClick={() => setMobileOpen(false)}
-          className="shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
+          className="min-w-0 shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
           aria-label={t.brand.name}
         >
           <BrandLogo
@@ -90,33 +98,49 @@ export function CinematicHeader() {
         </nav>
 
         {/* Controls: Theme Toggle + Language Toggle + Phone + CTA + Hamburger */}
-        <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-2.5 shrink-0">
           {/* Light / Dark Mode Toggle */}
           <button
             type="button"
             onClick={toggleTheme}
             aria-label={themeToggleLabel}
             title={themeToggleLabel}
-            className="inline-flex h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-black/55 dark:text-amber-300 backdrop-blur-md transition-all duration-200 hover:border-[#E11D2A] hover:text-[#E11D2A] dark:hover:border-[#E11D2A] dark:hover:text-white cursor-pointer"
+            className="inline-flex h-10 w-10 min-[360px]:h-11 min-[360px]:w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-black/55 dark:text-amber-300 backdrop-blur-md transition-all duration-200 hover:border-[#E11D2A] hover:text-[#E11D2A] dark:hover:border-[#E11D2A] dark:hover:text-white active:scale-95 cursor-pointer"
           >
             {isDark ? (
-              <SunIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+              <SunIcon className="h-[18px] w-[18px]" />
             ) : (
-              <MoonIcon className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+              <MoonIcon className="h-[18px] w-[18px]" />
             )}
           </button>
 
-          {/* Language Switcher */}
+          {/* Compact 1-Tap Mobile Language Toggle (< sm) — preserves room on 320px-430px screens with >= 44px hit target */}
+          <button
+            type="button"
+            onClick={() => setLanguage(language === 'en' ? 'ar' : 'en')}
+            aria-label={t.meta.langSwitchLabel}
+            className="inline-flex sm:hidden min-h-[40px] min-[360px]:min-h-[44px] min-w-[40px] min-[360px]:min-w-[44px] shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 px-2.5 min-[360px]:px-3 text-[11px] min-[360px]:text-xs font-bold text-[#0B0C0E] dark:border-white/15 dark:bg-black/55 dark:text-white backdrop-blur-md transition-all duration-200 hover:border-[#E11D2A] active:scale-95 cursor-pointer"
+            style={{
+              fontFamily:
+                language === 'en'
+                  ? '"IBM Plex Sans Arabic", "Cairo", sans-serif'
+                  : '"Plus Jakarta Sans", sans-serif',
+            }}
+          >
+            {language === 'en' ? 'العربية' : 'EN'}
+          </button>
+
+          {/* Segmented Language Switcher (sm+) */}
           <div
             role="group"
             aria-label={t.meta.langSwitchLabel}
-            className="inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 dark:border-white/15 dark:bg-black/55 backdrop-blur-md p-0.5"
+            className="hidden sm:inline-flex items-center rounded-full border border-slate-200 bg-slate-100/90 dark:border-white/15 dark:bg-black/55 backdrop-blur-md p-0.5"
           >
             <button
               type="button"
               onClick={() => setLanguage('en')}
               aria-pressed={language === 'en'}
-              className={`min-h-[32px] sm:min-h-[36px] px-2 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer ${
+              className={`min-h-[36px] px-3 rounded-full text-xs font-bold tracking-wide transition-all duration-200 cursor-pointer ${
                 language === 'en'
                   ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.45)]'
                   : 'text-slate-700 hover:text-[#0B0C0E] dark:text-slate-300 dark:hover:text-white'
@@ -129,7 +153,7 @@ export function CinematicHeader() {
               type="button"
               onClick={() => setLanguage('ar')}
               aria-pressed={language === 'ar'}
-              className={`min-h-[32px] sm:min-h-[36px] px-2 sm:px-3 rounded-full text-[11px] sm:text-xs font-bold transition-all duration-200 cursor-pointer ${
+              className={`min-h-[36px] px-3 rounded-full text-xs font-bold transition-all duration-200 cursor-pointer ${
                 language === 'ar'
                   ? 'bg-[#E11D2A] text-white shadow-[0_0_12px_rgba(225,29,42,0.45)]'
                   : 'text-slate-700 hover:text-[#0B0C0E] dark:text-slate-300 dark:hover:text-white'
@@ -161,7 +185,7 @@ export function CinematicHeader() {
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.menuClose : t.nav.menuOpen}
-            className="inline-flex lg:hidden h-9 w-9 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 transition-colors hover:bg-slate-200 dark:hover:bg-white/15 cursor-pointer"
+            className="inline-flex lg:hidden h-10 w-10 min-[360px]:h-11 min-[360px]:w-11 sm:h-10 sm:w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-100/90 text-slate-800 dark:border-white/15 dark:bg-white/[0.06] dark:text-slate-100 transition-colors hover:bg-slate-200 dark:hover:bg-white/15 active:scale-95 cursor-pointer"
           >
             {mobileOpen ? (
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
@@ -179,75 +203,88 @@ export function CinematicHeader() {
       {/* Animated Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden border-t border-slate-200 bg-white/98 dark:border-white/10 dark:bg-[#090A0E]/98 backdrop-blur-xl"
-          >
-            <div className="mx-auto max-w-7xl space-y-2 px-4 py-5 sm:px-6">
-              {navLinks.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-bold text-[#0B0C0E] dark:text-slate-100 transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06]"
-                >
-                  <span>{item.label}</span>
-                  <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2A]" />
-                </a>
-              ))}
+          <>
+            {/* Tap-outside backdrop scrim */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileOpen(false)}
+              aria-hidden="true"
+              className="fixed inset-x-0 top-[calc(64px+env(safe-area-inset-top))] sm:top-[calc(78px+env(safe-area-inset-top))] bottom-0 z-40 lg:hidden bg-black/50 backdrop-blur-xs"
+            />
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              data-lenis-prevent
+              className="relative z-50 lg:hidden max-h-[calc(100dvh-64px-env(safe-area-inset-top))] sm:max-h-[calc(100dvh-78px-env(safe-area-inset-top))] overflow-y-auto overscroll-contain border-t border-slate-200 bg-white/98 dark:border-white/10 dark:bg-[#090A0E]/98 backdrop-blur-xl shadow-2xl"
+            >
+              <div className="mx-auto max-w-7xl space-y-2 px-4 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6">
+                {navLinks.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-bold text-[#0B0C0E] dark:text-slate-100 transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06] active:bg-slate-200/80 dark:active:bg-white/10"
+                  >
+                    <span>{item.label}</span>
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2A]" />
+                  </a>
+                ))}
 
-              {/* Labeled Theme Switch Row inside Mobile Drawer */}
-              <button
-                type="button"
-                onClick={toggleTheme}
-                className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-slate-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 cursor-pointer"
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  {isDark ? (
-                    <SunIcon className="h-4 w-4 text-amber-400" />
-                  ) : (
-                    <MoonIcon className="h-4 w-4 text-[#E11D2A]" />
-                  )}
-                  <span>{themeToggleLabel}</span>
-                </span>
-                <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                  {isDark ? t.meta.darkModeLabel : t.meta.lightModeLabel}
-                </span>
-              </button>
+                {/* Labeled Theme Switch Row inside Mobile Drawer */}
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  className="flex min-h-[48px] w-full items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-4 text-sm font-bold text-slate-800 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-100 cursor-pointer"
+                >
+                  <span className="inline-flex items-center gap-2.5">
+                    {isDark ? (
+                      <SunIcon className="h-4 w-4 text-amber-400" />
+                    ) : (
+                      <MoonIcon className="h-4 w-4 text-[#E11D2A]" />
+                    )}
+                    <span>{themeToggleLabel}</span>
+                  </span>
+                  <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                    {isDark ? t.meta.darkModeLabel : t.meta.lightModeLabel}
+                  </span>
+                </button>
 
-              <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-200 dark:border-white/10">
-                <a
-                  href="#booking"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#E11D2A] px-4 text-sm font-bold text-white crimson-glow"
-                >
-                  {t.nav.bookService}
-                </a>
-                <a
-                  href={CONTACT_CONSTANTS.whatsappBaseUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-sm font-semibold"
-                >
-                  <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
-                  <span>{t.nav.whatsappUs}</span>
-                </a>
-                <a
-                  href={CONTACT_CONSTANTS.phoneHref}
-                  dir="ltr"
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-slate-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 px-4 text-sm font-semibold tabular-nums"
-                >
-                  <PhoneIcon className="h-4 w-4 text-[#E11D2A]" />
-                  <span>{t.brand.phoneDisplayIntl}</span>
-                </a>
+                <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-200 dark:border-white/10">
+                  <a
+                    href="#booking"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#E11D2A] px-4 text-sm font-bold text-white crimson-glow"
+                  >
+                    {t.nav.bookService}
+                  </a>
+                  <a
+                    href={CONTACT_CONSTANTS.whatsappBaseUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-sm font-semibold"
+                  >
+                    <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
+                    <span>{t.nav.whatsappUs}</span>
+                  </a>
+                  <a
+                    href={CONTACT_CONSTANTS.phoneHref}
+                    dir="ltr"
+                    onClick={() => setMobileOpen(false)}
+                    className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-slate-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 px-4 text-sm font-semibold tabular-nums"
+                  >
+                    <PhoneIcon className="h-4 w-4 text-[#E11D2A]" />
+                    <span>{t.brand.phoneDisplayIntl}</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
     </header>
