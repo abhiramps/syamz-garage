@@ -138,7 +138,7 @@ export function VisualServicesShowcase({
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.48, delay: idx * 0.05 }}
                 onClick={() => setInspectedService(service)}
-                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 shadow-lg dark:shadow-none ${spanClass} ${
+                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 shadow-lg dark:shadow-none dark:ring-1 dark:ring-inset dark:ring-white/10 ${spanClass} ${
                   isSelected
                     ? 'border-[#E11D2A] ring-2 ring-[#E11D2A]/45'
                     : 'border-slate-200 dark:border-white/12 hover:border-[#E11D2A]/75'
@@ -149,11 +149,11 @@ export function VisualServicesShowcase({
                   src={service.image}
                   alt={copy.title}
                   loading="lazy"
-                  className="absolute inset-0 h-full w-full object-cover brightness-[1.2] contrast-[1.04] transition-transform duration-700 ease-out group-hover:scale-108"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
 
-                {/* Strong High-Contrast Dark Overlay for Legible Typography over Photography */}
-                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A] via-[#07080A]/58 to-[#07080A]/10 transition-opacity duration-300 group-hover:via-[#07080A]/48" />
+                {/* Localized Bottom Scrim for Legible Typography while Keeping Upper Subject Vivid */}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/92 via-[#07080A]/38 via-50% to-transparent transition-opacity duration-300 group-hover:via-[#07080A]/26" />
 
                 {/* Signature Diagonal Crimson Accent Slash */}
                 <div
@@ -332,9 +332,9 @@ export function VisualServicesShowcase({
                 <img
                   src={inspectedService.image}
                   alt={t.services.primaryItems[inspectedService.id].title}
-                  className="h-full w-full object-cover brightness-[1.18] contrast-[1.04]"
+                  className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/82 via-[#0B0C0E]/22 to-black/10 dark:from-[#0E1118]/88 dark:via-[#0E1118]/15" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/80 via-[#0B0C0E]/18 via-45% to-transparent dark:from-[#0E1118]/85 dark:via-[#0E1118]/15 dark:to-transparent" />
 
                 <button
                   type="button"

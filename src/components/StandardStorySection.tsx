@@ -174,7 +174,7 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
             </div>
 
             {/* End Side: High-Resolution Cross-Fading Photographic Stage */}
-            <div className="col-span-7 relative h-[72vh] max-h-[620px] w-full overflow-hidden rounded-3xl border border-slate-300/80 dark:border-white/12 bg-[#0E1015] shadow-[0_24px_60px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
+            <div className="col-span-7 relative h-[72vh] max-h-[620px] w-full overflow-hidden rounded-3xl border border-slate-300/80 dark:border-white/15 ring-1 ring-inset ring-black/5 dark:ring-white/15 bg-[#0E1015] shadow-[0_24px_60px_rgba(15,23,42,0.16)] dark:shadow-[0_24px_80px_rgba(0,0,0,0.75)]">
               {STORY_SEQUENCE.map((step, i) => {
                 const isCurrent = i === activeIndex;
                 return (
@@ -193,9 +193,9 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     <img
                       src={step.image}
                       alt={t.services.primaryItems[step.id].storyTitle}
-                      className="h-full w-full object-cover brightness-[1.2] contrast-[1.04]"
+                      className="h-full w-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/82 via-transparent to-[#07080A]/12" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/72 via-[#07080A]/10 via-45% to-transparent" />
                   </motion.div>
                 );
               })}
@@ -267,9 +267,9 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     src={step.image}
                     alt={copy.storyTitle}
                     loading="lazy"
-                    className="h-full w-full object-cover brightness-[1.2] contrast-[1.04]"
+                    className="h-full w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 dark:from-[#101319]/90 dark:to-black/15" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/10 dark:from-[#101319]/75 dark:via-transparent dark:to-black/10" />
                   <span
                     dir="ltr"
                     className="absolute top-3.5 start-3.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1 text-xs font-extrabold text-white tabular-nums"

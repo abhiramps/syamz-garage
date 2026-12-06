@@ -165,14 +165,14 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
                 onKeyDown={handleKeyDown}
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-black select-none touch-none cursor-ew-resize focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
+                className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-black select-none touch-none cursor-ew-resize dark:ring-1 dark:ring-inset dark:ring-white/12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
               >
                 {/* Base Layer: AFTER (Mirror Ceramic Gloss) */}
                 <img
                   src={SHOWROOM_MEDIA.compareAfter}
                   alt={`${t.comparison.afterLabel} — ${t.comparison.afterSublabel}`}
                   draggable={false}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover brightness-[1.28] contrast-[1.05]"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
 
                 {/* Top Clipped Layer: BEFORE (Swirls & Oxidation) */}
@@ -184,7 +184,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                     src={SHOWROOM_MEDIA.compareBefore}
                     alt={`${t.comparison.beforeLabel} — ${t.comparison.beforeSublabel}`}
                     draggable={false}
-                    className="h-full w-full object-cover brightness-[1.16] contrast-[1.08]"
+                    className="h-full w-full object-cover"
                   />
                 </div>
 
