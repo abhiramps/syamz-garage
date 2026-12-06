@@ -56,6 +56,30 @@ export const en: TranslationDictionary = {
     whatsappCta: 'WhatsApp +971 555 41 66 55',
     callCta: 'Call 055 541 6655',
     scrollCue: 'SCROLL TO EXPLORE',
+    carousel: {
+      regionLabel: 'Workshop showcase carousel',
+      prevSlide: 'Previous workshop photo',
+      nextSlide: 'Next workshop photo',
+      goToSlidePrefix: 'Show workshop slide',
+      slides: {
+        showroom: {
+          label: 'Multi-Bay Showroom',
+          alt: 'SyamZ Garage multi-bay luxury automotive showroom in Sharjah Industrial Area 11',
+        },
+        mechanical: {
+          label: 'Mechanical & Lift Bay',
+          alt: 'Technician servicing a vehicle engine beside a hydraulic lift inside a modern automotive repair bay',
+        },
+        detailing: {
+          label: 'Detailing & Protection Bay',
+          alt: 'Automotive detailing specialist applying clear paint protection film in a studio workshop bay',
+        },
+        electrical: {
+          label: 'Electrical & Diagnostics',
+          alt: 'Workshop technician inspecting an automotive fuse and relay box with an LED inspection light',
+        },
+      },
+    },
     statsPill: {
       location: 'Sharjah Industrial Area 11',
       facility: 'Multi-Bay Facility',

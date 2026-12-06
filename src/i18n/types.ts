@@ -40,6 +40,8 @@ export interface BookingValidationErrors {
   phone?: string;
 }
 
+export type HeroSlideId = 'showroom' | 'mechanical' | 'detailing' | 'electrical';
+
 export interface PrimaryServiceTranslation {
   title: string;
   badge: string;
@@ -116,6 +118,19 @@ export interface TranslationDictionary {
     whatsappCta: string;
     callCta: string;
     scrollCue: string;
+    carousel: {
+      regionLabel: string;
+      prevSlide: string;
+      nextSlide: string;
+      goToSlidePrefix: string;
+      slides: Record<
+        HeroSlideId,
+        {
+          label: string;
+          alt: string;
+        }
+      >;
+    };
     statsPill: {
       location: string;
       facility: string;

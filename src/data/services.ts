@@ -1,4 +1,5 @@
 import type {
+  HeroSlideId,
   PrimaryServiceId,
   SecondaryCapabilityId,
   ServiceCategory,
@@ -88,6 +89,30 @@ export const SECONDARY_CAPABILITIES: SecondaryCapabilityConfig[] = [
   { id: 'tyres', parentCategory: 'maintenance' },
   { id: 'brakes', parentCategory: 'mechanical' },
   { id: 'alignment', parentCategory: 'maintenance' },
+];
+
+export interface HeroSlideConfig {
+  id: HeroSlideId;
+  image: string;
+}
+
+export const HERO_CAROUSEL_SLIDES: HeroSlideConfig[] = [
+  {
+    id: 'mechanical',
+    image: '/images/showroom/hero-workshop-mechanical.jpg',
+  },
+  {
+    id: 'showroom',
+    image: '/images/showroom/hero-showroom.jpg',
+  },
+  {
+    id: 'detailing',
+    image: '/images/showroom/hero-workshop-detailing.jpg',
+  },
+  {
+    id: 'electrical',
+    image: '/images/showroom/hero-workshop-electrical.jpg',
+  },
 ];
 
 export const SHOWROOM_MEDIA = {
