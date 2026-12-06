@@ -193,9 +193,9 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     <img
                       src={step.image}
                       alt={t.services.primaryItems[step.id].storyTitle}
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover brightness-[1.2] contrast-[1.04]"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/90 via-transparent to-[#07080A]/25" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#07080A]/82 via-transparent to-[#07080A]/12" />
                   </motion.div>
                 );
               })}
@@ -267,9 +267,9 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     src={step.image}
                     alt={copy.storyTitle}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover brightness-[1.2] contrast-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/20 dark:from-[#101319] dark:to-black/30" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10 dark:from-[#101319]/90 dark:to-black/15" />
                   <span
                     dir="ltr"
                     className="absolute top-3.5 start-3.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 px-3 py-1 text-xs font-extrabold text-white tabular-nums"

@@ -54,7 +54,7 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
           initial={{ scale: 1.15 }}
           animate={{ scale: introDone ? 1.0 : 1.15 }}
           transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-center brightness-[1.22] contrast-[1.04]"
         />
 
         {/* Light Mode: Crisp Daylight Editorial Readability Scrim (AAA text legibility + dramatic coupe visible on end side) */}
@@ -62,8 +62,8 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
         <div className="dark:hidden absolute inset-0 bg-gradient-to-r from-[#F8F9FA] via-[#F8F9FA]/92 to-[#F8F9FA]/25 rtl:bg-gradient-to-l" />
 
         {/* Dark Mode: Moody Motorsport Vignette */}
-        <div className="hidden dark:block absolute inset-0 bg-gradient-to-b from-[#07080A]/80 via-[#07080A]/45 to-[#07080A]" />
-        <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#07080A]/88 via-[#07080A]/35 to-transparent rtl:bg-gradient-to-l" />
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-b from-[#07080A]/65 via-[#07080A]/32 to-[#07080A]/90" />
+        <div className="hidden dark:block absolute inset-0 bg-gradient-to-r from-[#07080A]/76 via-[#07080A]/24 to-transparent rtl:bg-gradient-to-l" />
       </motion.div>
 
       {/* Subtle diagonal crimson motorsport architectural slash */}

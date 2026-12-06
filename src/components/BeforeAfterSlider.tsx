@@ -172,7 +172,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                   src={SHOWROOM_MEDIA.compareAfter}
                   alt={`${t.comparison.afterLabel} — ${t.comparison.afterSublabel}`}
                   draggable={false}
-                  className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+                  className="pointer-events-none absolute inset-0 h-full w-full object-cover brightness-[1.28] contrast-[1.05]"
                 />
 
                 {/* Top Clipped Layer: BEFORE (Swirls & Oxidation) */}
@@ -184,7 +184,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                     src={SHOWROOM_MEDIA.compareBefore}
                     alt={`${t.comparison.beforeLabel} — ${t.comparison.beforeSublabel}`}
                     draggable={false}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover brightness-[1.16] contrast-[1.08]"
                   />
                 </div>
 
