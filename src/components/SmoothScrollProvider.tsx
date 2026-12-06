@@ -55,13 +55,17 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       const href = anchor.getAttribute('href');
       if (!href || href === '#') {
         e.preventDefault();
-        lenis.scrollTo(0, { duration: 1.1 });
+        lenis.start();
+        document.body.style.overflow = '';
+        lenis.scrollTo(0, { duration: 1.1, force: true });
         return;
       }
       const el = document.querySelector(href);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        lenis.scrollTo(el, { offset: -72, duration: 1.15 });
+        lenis.start();
+        document.body.style.overflow = '';
+        lenis.scrollTo(el, { offset: -72, duration: 1.15, force: true });
       }
     };
 
@@ -78,7 +82,13 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const scrollToTarget = useCallback((target: string | number | HTMLElement) => {
     const lenis = lenisRef.current;
     if (lenis) {
-      lenis.scrollTo(target, { offset: typeof target === 'number' ? 0 : -72, duration: 1.15 });
+      lenis.start();
+      document.body.style.overflow = '';
+      lenis.scrollTo(target, {
+        offset: typeof target === 'number' ? 0 : -72,
+        duration: 1.15,
+        force: true,
+      });
       return;
     }
     if (typeof target === 'number') {
