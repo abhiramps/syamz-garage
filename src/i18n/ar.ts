@@ -3,6 +3,8 @@ import type { TranslationDictionary } from './types';
 export const ar: TranslationDictionary = {
   meta: {
     pageTitle: 'سيامز مرآب | SyamZ Garage® — عناية متكاملة بالسيارات في الشارقة',
+    metaDescription:
+      'سيامز مرآب (طريق الفخر لصيانة السيارات ذ.م.م | Tareeq Al Fakhr Auto Maintenance L.L.C.) — إصلاح السيارات، الصبغ والسمكرة، التلميع، الغسيل بالبخار والصيانة الدورية في المنطقة الصناعية 11، الشارقة، الإمارات. اتصل أو واتساب 055 541 6655.',
     langSwitchLabel: 'التبديل إلى اللغة الإنجليزية',
     themeSwitchToLight: 'التبديل إلى الوضع النهاري',
     themeSwitchToDark: 'التبديل إلى الوضع الداكن',

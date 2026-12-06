@@ -51,12 +51,18 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     root.lang = language;
     root.dir = dir;
     document.title = t.meta.pageTitle;
+    const descriptionMeta = document.querySelector<HTMLMetaElement>(
+      'meta[name="description"]',
+    );
+    if (descriptionMeta) {
+      descriptionMeta.content = t.meta.metaDescription;
+    }
     try {
       window.localStorage.setItem(STORAGE_KEY, language);
     } catch {
       // Ignore storage access errors
     }
-  }, [language, dir, t.meta.pageTitle]);
+  }, [language, dir, t.meta.pageTitle, t.meta.metaDescription]);
 
   const value = useMemo<LanguageContextValue>(
     () => ({

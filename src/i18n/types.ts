@@ -66,6 +66,7 @@ export interface PillarTranslation {
 export interface TranslationDictionary {
   meta: {
     pageTitle: string;
+    metaDescription: string;
     langSwitchLabel: string;
     themeSwitchToLight: string;
     themeSwitchToDark: string;
