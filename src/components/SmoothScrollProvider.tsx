@@ -23,30 +23,38 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
-    const prefersReduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof window === 'undefined') return;
 
-    if (prefersReduced) {
-      return;
-    }
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    const isCoarsePointer = window.matchMedia('(pointer: coarse)').matches;
 
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 0.95,
-      touchMultiplier: 1.4,
-    });
+    const getHeaderOffset = () => (window.innerWidth < 640 ? 64 : 78);
 
-    lenisRef.current = lenis;
+    // Only run Lenis smooth-wheel on desktop fine-pointer devices.
+    // Mobile touch devices use native OS hardware-accelerated momentum scrolling
+    // with zero continuous requestAnimationFrame overhead.
+    let lenis: Lenis | null = null;
     let rafId = 0;
 
-    function raf(time: number) {
-      lenis.raf(time);
+    if (!prefersReduced && !isCoarsePointer) {
+      lenis = new Lenis({
+        lerp: 0.12,
+        smoothWheel: true,
+        wheelMultiplier: 1,
+        syncTouch: false,
+      });
+
+      lenisRef.current = lenis;
+
+      const raf = (time: number) => {
+        lenis?.raf(time);
+        rafId = window.requestAnimationFrame(raf);
+      };
+
       rafId = window.requestAnimationFrame(raf);
     }
-
-    rafId = window.requestAnimationFrame(raf);
 
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
@@ -55,17 +63,40 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
       const href = anchor.getAttribute('href');
       if (!href || href === '#') {
         e.preventDefault();
-        lenis.start();
-        document.body.style.overflow = '';
-        lenis.scrollTo(0, { duration: 1.1, force: true });
+        document.body.style.overflowY = '';
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(0, { duration: 0.9, force: true });
+        } else {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReduced ? 'auto' : 'smooth',
+          });
+        }
         return;
       }
       const el = document.querySelector(href);
       if (el instanceof HTMLElement) {
         e.preventDefault();
-        lenis.start();
-        document.body.style.overflow = '';
-        lenis.scrollTo(el, { offset: -72, duration: 1.15, force: true });
+        document.body.style.overflowY = '';
+        const offset = getHeaderOffset();
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(el, {
+            offset: -offset,
+            duration: 0.95,
+            force: true,
+          });
+        } else {
+          const top = Math.max(
+            0,
+            el.getBoundingClientRect().top + window.scrollY - offset,
+          );
+          window.scrollTo({
+            top,
+            behavior: prefersReduced ? 'auto' : 'smooth',
+          });
+        }
       }
     };
 
@@ -73,33 +104,44 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
 
     return () => {
       document.removeEventListener('click', handleAnchorClick);
-      window.cancelAnimationFrame(rafId);
-      lenis.destroy();
-      lenisRef.current = null;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (lenis) {
+        lenis.destroy();
+        lenisRef.current = null;
+      }
     };
   }, []);
 
   const scrollToTarget = useCallback((target: string | number | HTMLElement) => {
     const lenis = lenisRef.current;
+    const offset =
+      typeof window !== 'undefined' && window.innerWidth < 640 ? 64 : 78;
+    document.body.style.overflowY = '';
     if (lenis) {
       lenis.start();
-      document.body.style.overflow = '';
       lenis.scrollTo(target, {
-        offset: typeof target === 'number' ? 0 : -72,
-        duration: 1.15,
+        offset: typeof target === 'number' ? 0 : -offset,
+        duration: 0.95,
         force: true,
       });
       return;
     }
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = prefersReduced ? 'auto' : 'smooth';
     if (typeof target === 'number') {
-      window.scrollTo({ top: target, behavior: 'smooth' });
-    } else if (typeof target === 'string') {
-      const el = document.querySelector(target);
-      if (el instanceof HTMLElement) {
-        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      window.scrollTo({ top: target, behavior });
     } else {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const el =
+        typeof target === 'string' ? document.querySelector(target) : target;
+      if (el instanceof HTMLElement) {
+        const top = Math.max(
+          0,
+          el.getBoundingClientRect().top + window.scrollY - offset,
+        );
+        window.scrollTo({ top, behavior });
+      }
     }
   }, []);
 
@@ -107,9 +149,9 @@ export function SmoothScrollProvider({ children }: { children: ReactNode }) {
     const lenis = lenisRef.current;
     if (locked) {
       lenis?.stop();
-      document.body.style.overflow = 'hidden';
+      document.body.style.overflowY = 'hidden';
     } else {
-      document.body.style.overflow = '';
+      document.body.style.overflowY = '';
       lenis?.start();
     }
   }, []);

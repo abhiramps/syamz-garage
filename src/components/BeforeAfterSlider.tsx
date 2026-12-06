@@ -59,9 +59,12 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
   return (
     <section
       id="transformations"
-      className="relative overflow-hidden bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white py-18 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
+      className="relative overflow-hidden bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white py-12 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
     >
-      <div className="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 h-[340px] w-[620px] rounded-full bg-[#E11D2A]/8 dark:bg-[#E11D2A]/10 blur-[130px]" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-24 start-1/2 -translate-x-1/2 h-[380px] w-[720px] rounded-full bg-[radial-gradient(ellipse_at_center,rgba(225,29,42,0.1)_0%,transparent_70%)] dark:bg-[radial-gradient(ellipse_at_center,rgba(225,29,42,0.14)_0%,transparent_70%)]"
+      />
 
       <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
@@ -94,11 +97,11 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
             </ul>
 
             {/* Quick Split Preset Buttons */}
-            <div className="mt-7 flex flex-wrap gap-2">
+            <div className="mt-6 sm:mt-7 grid grid-cols-3 sm:flex sm:flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => setPosition(86)}
-                className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[44px] rounded-full px-3 sm:px-4 text-xs font-bold transition-all cursor-pointer ${
                   position > 70
                     ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
                     : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
@@ -109,7 +112,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
               <button
                 type="button"
                 onClick={() => setPosition(50)}
-                className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[44px] rounded-full px-3 sm:px-4 text-xs font-bold transition-all cursor-pointer ${
                   position >= 30 && position <= 70
                     ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
                     : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
@@ -120,7 +123,7 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
               <button
                 type="button"
                 onClick={() => setPosition(14)}
-                className={`min-h-[40px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                className={`min-h-[44px] rounded-full px-3 sm:px-4 text-xs font-bold transition-all cursor-pointer ${
                   position < 30
                     ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
                     : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
@@ -130,11 +133,11 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
               </button>
             </div>
 
-            <div className="mt-7">
+            <div className="mt-5 sm:mt-7">
               <button
                 type="button"
                 onClick={onBookDetailing}
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full bg-[#E11D2A] px-6 text-sm font-extrabold text-white crimson-glow transition-all hover:bg-[#DC2626] cursor-pointer"
+                className="inline-flex w-full sm:w-auto min-h-[48px] items-center justify-center gap-2.5 rounded-full bg-[#E11D2A] px-6 text-sm font-extrabold text-white crimson-glow transition-all hover:bg-[#DC2626] cursor-pointer"
               >
                 <span>{t.comparison.bookDetailingCta}</span>
                 <ArrowIcon className="h-4 w-4" />
@@ -165,12 +168,14 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 onPointerUp={handlePointerUp}
                 onPointerCancel={handlePointerUp}
                 onKeyDown={handleKeyDown}
-                className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl bg-black select-none touch-none cursor-ew-resize dark:ring-1 dark:ring-inset dark:ring-white/12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
+                className="relative aspect-[4/3] sm:aspect-[16/10] w-full overflow-hidden rounded-2xl bg-black select-none touch-none cursor-ew-resize dark:ring-1 dark:ring-inset dark:ring-white/12 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
               >
                 {/* Base Layer: AFTER (Mirror Ceramic Gloss) */}
                 <img
                   src={SHOWROOM_MEDIA.compareAfter}
                   alt={`${t.comparison.afterLabel} — ${t.comparison.afterSublabel}`}
+                  loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="pointer-events-none absolute inset-0 h-full w-full object-cover"
                 />
@@ -183,26 +188,28 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                   <img
                     src={SHOWROOM_MEDIA.compareBefore}
                     alt={`${t.comparison.beforeLabel} — ${t.comparison.beforeSublabel}`}
+                    loading="lazy"
+                    decoding="async"
                     draggable={false}
                     className="h-full w-full object-cover"
                   />
                 </div>
 
                 {/* Top Corner Labels */}
-                <div className="pointer-events-none absolute top-3.5 left-3.5 z-10 rounded-xl border border-white/15 bg-black/75 backdrop-blur-md px-3 py-1.5 text-left">
-                  <p className="text-[10px] font-extrabold tracking-[0.18em] text-slate-300">
+                <div className="pointer-events-none absolute top-2.5 left-2.5 sm:top-3.5 sm:left-3.5 z-10 max-w-[44%] rounded-lg sm:rounded-xl border border-white/15 bg-black/75 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 text-left">
+                  <p className="text-[10px] font-extrabold tracking-[0.14em] sm:tracking-[0.18em] text-slate-300 truncate">
                     {t.comparison.beforeLabel}
                   </p>
-                  <p className="text-[11px] font-semibold text-white">
+                  <p className="hidden min-[420px]:block text-[11px] font-semibold text-white truncate">
                     {t.comparison.beforeSublabel}
                   </p>
                 </div>
 
-                <div className="pointer-events-none absolute top-3.5 right-3.5 z-10 rounded-xl border border-[#E11D2A]/45 bg-black/75 backdrop-blur-md px-3 py-1.5 text-right">
-                  <p className="text-[10px] font-extrabold tracking-[0.18em] text-[#FF5A65]">
+                <div className="pointer-events-none absolute top-2.5 right-2.5 sm:top-3.5 sm:right-3.5 z-10 max-w-[44%] rounded-lg sm:rounded-xl border border-[#E11D2A]/45 bg-black/75 backdrop-blur-md px-2.5 py-1 sm:px-3 sm:py-1.5 text-right">
+                  <p className="text-[10px] font-extrabold tracking-[0.14em] sm:tracking-[0.18em] text-[#FF5A65] truncate">
                     {t.comparison.afterLabel}
                   </p>
-                  <p className="text-[11px] font-semibold text-white">
+                  <p className="hidden min-[420px]:block text-[11px] font-semibold text-white truncate">
                     {t.comparison.afterSublabel}
                   </p>
                 </div>

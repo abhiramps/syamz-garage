@@ -42,19 +42,19 @@ export function BrandLogo({
   return (
     <div
       dir="ltr"
-      className={`inline-flex items-center gap-2 sm:gap-3 select-none ${className}`}
+      className={`inline-flex items-center gap-1.5 min-[375px]:gap-2 sm:gap-3 select-none ${className}`}
     >
       <img
         src={markSrc}
         alt=""
         aria-hidden="true"
-        className="h-7 sm:h-10 w-auto shrink-0 object-contain"
+        className="h-[22px] min-[360px]:h-6 min-[375px]:h-7 sm:h-10 w-auto shrink-0 object-contain"
         draggable={false}
       />
       <div className="flex flex-col justify-center leading-none">
         <div className="flex items-start">
           <span
-            className={`font-extrabold italic tracking-tight text-[15px] min-[400px]:text-[17px] sm:text-xl lg:text-[22px] whitespace-nowrap ${
+            className={`font-extrabold italic tracking-tight text-[13px] min-[360px]:text-[15px] min-[400px]:text-[17px] sm:text-xl lg:text-[22px] whitespace-nowrap ${
               isDark ? 'text-white' : 'text-[#0B0C0E]'
             }`}
             style={{ fontFamily: '"Plus Jakarta Sans", sans-serif' }}

@@ -66,7 +66,7 @@ export function VisualServicesShowcase({
   return (
     <section
       id="services"
-      className="relative overflow-hidden bg-white text-[#0B0C0E] dark:bg-[#0B0D12] dark:text-white py-18 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
+      className="relative overflow-hidden bg-white text-[#0B0C0E] dark:bg-[#0B0D12] dark:text-white py-12 sm:py-24 border-t border-slate-200 dark:border-white/10 transition-colors duration-300"
     >
       <div className="pointer-events-none absolute inset-0 bg-motorsport-grid opacity-45 dark:opacity-35" />
 
@@ -101,7 +101,7 @@ export function VisualServicesShowcase({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveCategory(cat)}
-                  className={`snap-start shrink-0 min-h-[42px] rounded-full px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
+                  className={`snap-start shrink-0 min-h-[44px] rounded-full px-4 sm:px-5 text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                     isActive
                       ? 'bg-[#E11D2A] text-white shadow-[0_0_18px_rgba(225,29,42,0.4)]'
                       : 'border border-slate-200 bg-[#F8F9FA] text-slate-700 hover:border-slate-300 hover:text-[#0B0C0E] dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-white/25 dark:hover:text-white'
@@ -115,7 +115,7 @@ export function VisualServicesShowcase({
         </div>
 
         {/* Full-Bleed Visual Image Cards with Hover Zoom & Diagonal Crimson Slashes */}
-        <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
+        <div className="mt-7 sm:mt-10 grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-6">
           {filteredPrimary.map((service, idx) => {
             const copy = t.services.primaryItems[service.id];
             const isSelected = selectedServices.includes(service.id);
@@ -129,13 +129,12 @@ export function VisualServicesShowcase({
             return (
               <motion.article
                 key={service.id}
-                layout
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.48, delay: idx * 0.05 }}
+                viewport={{ once: true, amount: 0.12 }}
+                transition={{ duration: 0.42, delay: idx * 0.04 }}
                 onClick={() => setInspectedService(service)}
-                className={`group relative flex min-h-[380px] sm:min-h-[420px] flex-col justify-between overflow-hidden rounded-3xl border cursor-pointer text-start transition-all duration-300 shadow-lg dark:shadow-none dark:ring-1 dark:ring-inset dark:ring-white/10 ${spanClass} ${
+                className={`group relative flex min-h-[300px] sm:min-h-[380px] lg:min-h-[420px] flex-col justify-between overflow-hidden rounded-2xl sm:rounded-3xl border cursor-pointer text-start transition-colors duration-300 shadow-lg dark:shadow-none dark:ring-1 dark:ring-inset dark:ring-white/10 ${spanClass} ${
                   isSelected
                     ? 'border-[#E11D2A] ring-2 ring-[#E11D2A]/45'
                     : 'border-slate-200 dark:border-white/12 hover:border-[#E11D2A]/75'
@@ -146,6 +145,7 @@ export function VisualServicesShowcase({
                   src={service.image}
                   alt={copy.title}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
 
@@ -161,41 +161,41 @@ export function VisualServicesShowcase({
                 </div>
 
                 {/* Top Badge & Icon */}
-                <div className="relative z-10 flex items-start justify-between p-5 sm:p-6">
-                  <div className="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/60 backdrop-blur-md text-white transition-colors group-hover:border-[#E11D2A]">
-                    <PrimaryServiceIcon id={service.id} className="h-8 w-8" />
+                <div className="relative z-10 flex items-start justify-between p-4 sm:p-6">
+                  <div className="inline-flex h-11 w-11 sm:h-12 sm:w-12 items-center justify-center rounded-2xl border border-white/15 bg-black/75 sm:backdrop-blur-sm text-white transition-colors group-hover:border-[#E11D2A]">
+                    <PrimaryServiceIcon id={service.id} className="h-7 w-7 sm:h-8 sm:w-8" />
                   </div>
                   <span
                     dir="ltr"
-                    className="rounded-full border border-white/15 bg-black/65 backdrop-blur-md px-3 py-1 text-xs font-extrabold tracking-widest text-white tabular-nums"
+                    className="rounded-full border border-white/15 bg-black/75 sm:backdrop-blur-sm px-3 py-1 text-xs font-extrabold tracking-widest text-white tabular-nums"
                   >
                     {service.code}
                   </span>
                 </div>
 
                 {/* Bottom Editorial Overlay Content */}
-                <div className="relative z-10 p-5 sm:p-6">
+                <div className="relative z-10 p-4 sm:p-6">
                   <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#FF5A65]">
                     {copy.badge}
                   </p>
-                  <h3 className="mt-1.5 text-2xl font-extrabold text-white">
+                  <h3 className="mt-1 text-xl sm:text-2xl font-extrabold text-white">
                     {copy.title}
                   </h3>
-                  <p className="mt-2 line-clamp-2 text-sm text-slate-200 leading-relaxed">
+                  <p className="mt-1.5 sm:mt-2 line-clamp-2 text-xs sm:text-sm text-slate-200 leading-relaxed">
                     {copy.summary}
                   </p>
 
-                  <div className="mt-5 flex flex-wrap items-center gap-2.5">
+                  <div className="mt-4 sm:mt-5 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 sm:gap-2.5">
                     <button
                       type="button"
                       onClick={(e) => {
                         e.stopPropagation();
                         setInspectedService(service);
                       }}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-white/15 backdrop-blur-md border border-white/20 px-4 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#07080A] cursor-pointer"
+                      className="inline-flex min-h-[44px] items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-black/65 sm:bg-white/15 sm:backdrop-blur-sm border border-white/25 px-3 sm:px-4 text-xs font-bold text-white transition-colors hover:bg-white hover:text-[#07080A] cursor-pointer"
                     >
-                      <span>{t.services.inspectCta}</span>
-                      <ArrowIcon className="h-3.5 w-3.5" />
+                      <span className="truncate">{t.services.inspectCta}</span>
+                      <ArrowIcon className="h-3.5 w-3.5 shrink-0" />
                     </button>
 
                     <button
@@ -204,14 +204,14 @@ export function VisualServicesShowcase({
                         e.stopPropagation();
                         onToggleService(service.id, false);
                       }}
-                      className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                      className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full px-3 sm:px-4 text-xs font-bold transition-all cursor-pointer ${
                         isSelected
                           ? 'bg-[#E11D2A] text-white shadow-[0_0_16px_rgba(225,29,42,0.55)]'
                           : 'border border-white/20 bg-black/55 text-slate-100 hover:border-[#E11D2A] hover:text-white'
                       }`}
                     >
-                      {isSelected && <CheckIcon className="h-3.5 w-3.5" />}
-                      <span>
+                      {isSelected && <CheckIcon className="h-3.5 w-3.5 shrink-0" />}
+                      <span className="truncate">
                         {isSelected
                           ? t.services.selectedServiceCta
                           : t.services.selectServiceCta}
@@ -225,7 +225,7 @@ export function VisualServicesShowcase({
         </div>
 
         {/* 9 Specialized Technical Stations Grid */}
-        <div className="mt-14 rounded-3xl border border-slate-200 bg-[#F8F9FA] dark:border-white/10 dark:bg-[#11141C]/90 p-6 sm:p-8 backdrop-blur-md shadow-sm dark:shadow-none">
+        <div className="mt-10 sm:mt-14 rounded-2xl sm:rounded-3xl border border-slate-200 bg-[#F8F9FA] dark:border-white/10 dark:bg-[#11141C] p-4 sm:p-8 shadow-sm dark:shadow-none">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between border-b border-slate-200 dark:border-white/10 pb-5">
             <div className="text-start">
               <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-[#E11D2A]">
@@ -301,7 +301,7 @@ export function VisualServicesShowcase({
         </div>
       </div>
 
-      {/* Glassmorphic Service Inspection Modal */}
+      {/* Glassmorphic Service Inspection Modal (Bottom Sheet on mobile, centered modal on sm+) */}
       <AnimatePresence>
         {inspectedService && (
           <motion.div
@@ -310,66 +310,72 @@ export function VisualServicesShowcase({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={() => setInspectedService(null)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 backdrop-blur-md p-4 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-[90] flex items-end sm:items-center justify-center bg-black/75 backdrop-blur-md p-0 sm:p-6"
           >
             <motion.div
               role="dialog"
               aria-modal="true"
               aria-label={t.services.primaryItems[inspectedService.id].title}
-              initial={{ opacity: 0, scale: 0.94, y: 24 }}
+              initial={{ opacity: 0, scale: 0.96, y: 36 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.96, y: 16 }}
+              exit={{ opacity: 0, scale: 0.96, y: 24 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
               onClick={(e) => e.stopPropagation()}
               data-lenis-prevent
-              className="relative my-auto w-full max-w-2xl overflow-hidden rounded-3xl border border-slate-200 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-[#0E1118] dark:text-white text-start shadow-[0_32px_90px_rgba(0,0,0,0.5)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
+              className="relative flex max-h-[90dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-3xl sm:rounded-3xl border-t sm:border border-slate-200 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-[#0E1118] dark:text-white text-start shadow-[0_32px_90px_rgba(0,0,0,0.5)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.85)]"
             >
-              {/* Modal Image Header */}
-              <div className="relative h-56 sm:h-64 w-full overflow-hidden">
+              {/* Mobile Sheet Grab Indicator */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-2.5 left-1/2 -translate-x-1/2 z-30 h-1.5 w-11 rounded-full bg-white/55 sm:hidden"
+              />
+
+              {/* Modal Image Header (Fixed at top of sheet) */}
+              <div className="relative h-44 sm:h-60 w-full shrink-0 overflow-hidden">
                 <img
                   src={inspectedService.image}
                   alt={t.services.primaryItems[inspectedService.id].title}
                   className="h-full w-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/80 via-[#0B0C0E]/18 via-45% to-transparent dark:from-[#0E1118]/85 dark:via-[#0E1118]/15 dark:to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/85 via-[#0B0C0E]/20 via-45% to-black/25 dark:from-[#0E1118]/90 dark:via-[#0E1118]/20 dark:to-black/25" />
 
                 <button
                   type="button"
                   onClick={() => setInspectedService(null)}
                   aria-label={t.services.modal.closeLabel}
-                  className="absolute top-4 end-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-black/65 backdrop-blur-md text-white transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] cursor-pointer"
+                  className="absolute top-3.5 end-3.5 sm:top-4 sm:end-4 inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/25 bg-black/65 backdrop-blur-md text-white transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] cursor-pointer"
                 >
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-5 w-5">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6 6 18" />
                   </svg>
                 </button>
 
-                <div className="absolute bottom-4 start-6 end-6 flex items-end justify-between gap-3">
+                <div className="absolute bottom-3.5 start-4 end-4 sm:bottom-4 sm:start-6 sm:end-6 flex items-end justify-between gap-3">
                   <div>
                     <p className="text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#FF5A65]">
                       {t.services.modal.eyebrow} • {inspectedService.code}
                     </p>
-                    <h3 className="mt-1 text-2xl sm:text-3xl font-extrabold text-white">
+                    <h3 className="mt-0.5 sm:mt-1 text-xl sm:text-3xl font-extrabold text-white">
                       {t.services.primaryItems[inspectedService.id].title}
                     </h3>
                   </div>
                 </div>
               </div>
 
-              {/* Modal Body */}
-              <div className="p-6 sm:p-7">
+              {/* Scrollable Modal Body */}
+              <div className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-7">
                 <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
                   {t.services.primaryItems[inspectedService.id].summary}
                 </p>
 
-                <h4 className="mt-6 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                <h4 className="mt-5 sm:mt-6 text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                   {t.services.modal.deliverablesHeading}
                 </h4>
-                <ul className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <ul className="mt-3 grid grid-cols-1 gap-2 sm:gap-2.5 sm:grid-cols-2">
                   {t.services.primaryItems[inspectedService.id].highlights.map((pt) => (
                     <li
                       key={pt}
-                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-slate-800 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-200 p-3 text-xs sm:text-sm"
+                      className="flex items-start gap-2.5 rounded-xl border border-slate-200 bg-[#F8F9FA] text-slate-800 dark:border-white/[0.07] dark:bg-white/[0.03] dark:text-slate-200 p-2.5 sm:p-3 text-xs sm:text-sm"
                     >
                       <span className="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#E11D2A]/15 dark:bg-[#E11D2A]/20 text-[#E11D2A]">
                         <CheckIcon className="h-2.5 w-2.5" />
@@ -378,9 +384,11 @@ export function VisualServicesShowcase({
                     </li>
                   ))}
                 </ul>
+              </div>
 
-                {/* Instant "Book This Service" Pre-fill + WhatsApp Inquiry */}
-                <div className="mt-7 flex flex-col sm:flex-row gap-3">
+              {/* Sticky Bottom Action Bar with Safe-Area Support */}
+              <div className="shrink-0 border-t border-slate-200 bg-white/95 dark:border-white/10 dark:bg-[#0E1118]/95 backdrop-blur-md px-4 pt-3.5 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:px-7 sm:py-5">
+                <div className="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => handleBookFromModal(inspectedService.id)}
