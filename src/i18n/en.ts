@@ -3,6 +3,8 @@ import type { TranslationDictionary } from './types';
 export const en: TranslationDictionary = {
   meta: {
     pageTitle: 'SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11',
+    metaDescription:
+      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp 055 541 6655.',
     langSwitchLabel: 'Switch language to Arabic',
     themeSwitchToLight: 'Switch to Light Mode',
     themeSwitchToDark: 'Switch to Dark Mode',
