@@ -30,18 +30,6 @@ export type SelectableServiceId = PrimaryServiceId | SecondaryCapabilityId;
 
 export type TimeSlotId = 'morning' | 'midday' | 'afternoon';
 
-export interface BookingFormState {
-  vehicleMake: string;
-  vehicleModel: string;
-  vehicleYear: string;
-  selectedServices: SelectableServiceId[];
-  preferredDate: string;
-  preferredTime: TimeSlotId;
-  customerName: string;
-  phone: string;
-  notes: string;
-}
-
 export interface BookingValidationErrors {
   vehicleMake?: string;
   vehicleModel?: string;
@@ -52,10 +40,15 @@ export interface BookingValidationErrors {
   phone?: string;
 }
 
+export type HeroSlideId = 'showroom' | 'mechanical' | 'detailing' | 'electrical';
+
 export interface PrimaryServiceTranslation {
   title: string;
   badge: string;
   summary: string;
+  storyTitle: string;
+  storySubtitle: string;
+  storyMetric: string;
   highlights: [string, string, string, string];
 }
 
@@ -74,6 +67,17 @@ export interface TranslationDictionary {
   meta: {
     pageTitle: string;
     langSwitchLabel: string;
+    themeSwitchToLight: string;
+    themeSwitchToDark: string;
+    lightModeLabel: string;
+    darkModeLabel: string;
+  };
+  preloader: {
+    bayTag: string;
+    telemetryLabel: string;
+    skipButton: string;
+    replayButton: string;
+    openingStatus: string;
   };
   brand: {
     name: string;
@@ -95,8 +99,9 @@ export interface TranslationDictionary {
     scheduleDetail: string;
   };
   nav: {
+    standard: string;
     services: string;
-    whySyamz: string;
+    transformations: string;
     location: string;
     bookService: string;
     callWorkshop: string;
@@ -106,35 +111,56 @@ export interface TranslationDictionary {
   };
   hero: {
     eyebrow: string;
-    headlineMain: string;
-    headlineAccent: string;
+    headlineTop: string;
+    headlineBottom: string;
     description: string;
     primaryCta: string;
     whatsappCta: string;
     callCta: string;
-    trustItems: {
-      trnTitle: string;
-      trnValue: string;
-      facilityTitle: string;
-      facilityValue: string;
-      coverageTitle: string;
-      coverageValue: string;
+    scrollCue: string;
+    carousel: {
+      regionLabel: string;
+      prevSlide: string;
+      nextSlide: string;
+      goToSlidePrefix: string;
+      slides: Record<
+        HeroSlideId,
+        {
+          label: string;
+          alt: string;
+        }
+      >;
     };
-    showcase: {
-      panelLabel: string;
-      bayStatus: string;
-      pillarsHeading: string;
-      locationBadge: string;
-      scheduleBadge: string;
+    statsPill: {
+      location: string;
+      facility: string;
+      trn: string;
+      schedule: string;
     };
+  };
+  story: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    stepOfLabel: string;
+    bookBayCta: string;
+    scrollHint: string;
   };
   services: {
     eyebrow: string;
     heading: string;
     subheading: string;
     filters: Record<ServiceCategory, string>;
+    inspectCta: string;
     selectServiceCta: string;
     selectedServiceCta: string;
+    modal: {
+      eyebrow: string;
+      deliverablesHeading: string;
+      bookThisServiceCta: string;
+      closeLabel: string;
+      whatsappInquiryCta: string;
+    };
     primaryItems: Record<PrimaryServiceId, PrimaryServiceTranslation>;
     secondaryEyebrow: string;
     secondaryHeading: string;
@@ -142,19 +168,39 @@ export interface TranslationDictionary {
     addCapabilityHint: string;
     secondaryItems: Record<SecondaryCapabilityId, SecondaryCapabilityTranslation>;
   };
+  comparison: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    beforeLabel: string;
+    beforeSublabel: string;
+    afterLabel: string;
+    afterSublabel: string;
+    dragHint: string;
+    presets: {
+      before: string;
+      split: string;
+      after: string;
+    };
+    bookDetailingCta: string;
+    highlights: [string, string, string];
+  };
   whyChoose: {
     eyebrow: string;
     heading: string;
     subheading: string;
     pillars: [PillarTranslation, PillarTranslation, PillarTranslation, PillarTranslation];
-    bannerTitle: string;
-    bannerSubtitle: string;
-    bannerCta: string;
   };
   booking: {
     eyebrow: string;
     heading: string;
     subheading: string;
+    steps: {
+      step1: string;
+      step2: string;
+      nextCta: string;
+      backCta: string;
+    };
     sideHighlights: [string, string, string];
     directAssistanceTitle: string;
     directAssistanceText: string;
@@ -227,7 +273,6 @@ export interface TranslationDictionary {
     description: string;
     quickLinksHeading: string;
     coreServicesHeading: string;
-    officialRegistrationHeading: string;
     legalEntityLabel: string;
     taxRegistrationLabel: string;
     rightsReserved: string;

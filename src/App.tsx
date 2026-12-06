@@ -1,16 +1,25 @@
 import { useCallback, useState } from 'react';
-import { BookingSection } from './components/BookingSection';
-import { Footer } from './components/Footer';
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { LocationSection } from './components/LocationSection';
+import { BeforeAfterSlider } from './components/BeforeAfterSlider';
+import { CinematicHeader } from './components/CinematicHeader';
+import { CinematicLocationFooter } from './components/CinematicLocationFooter';
+import { GlassBookingSection } from './components/GlassBookingSection';
 import { MobileStickyBar } from './components/MobileStickyBar';
-import { ServicesSection } from './components/ServicesSection';
-import { WhyChooseSection } from './components/WhyChooseSection';
+import { ParallaxHero } from './components/ParallaxHero';
+import { ScrollProgressBar } from './components/ScrollProgressBar';
+import { ShutterPreloader } from './components/ShutterPreloader';
+import {
+  SmoothScrollProvider,
+  useSmoothScroll,
+} from './components/SmoothScrollProvider';
+import { StandardStorySection } from './components/StandardStorySection';
+import { VisualServicesShowcase } from './components/VisualServicesShowcase';
 import { LanguageProvider } from './i18n/LanguageContext';
 import type { PrimaryServiceId, SelectableServiceId } from './i18n/types';
+import { ThemeProvider } from './theme/ThemeContext';
 
-function SyamzGarageContent() {
+function CinematicShowroomApp() {
+  const { scrollToTarget } = useSmoothScroll();
+  const [preloaderActive, setPreloaderActive] = useState(true);
   const [selectedServices, setSelectedServices] = useState<SelectableServiceId[]>([
     'mechanical',
   ]);
@@ -20,39 +29,61 @@ function SyamzGarageContent() {
       setSelectedServices((prev) =>
         prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id],
       );
-
       if (scrollToBooking) {
-        const el = document.getElementById('booking');
-        if (el) {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
+        scrollToTarget('#booking');
       }
     },
-    [],
+    [scrollToTarget],
   );
 
-  const handleQuickSelectPrimary = useCallback((id: PrimaryServiceId) => {
-    setSelectedServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  const handleBookSpecificService = useCallback(
+    (id: SelectableServiceId) => {
+      setSelectedServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      scrollToTarget('#booking');
+    },
+    [scrollToTarget],
+  );
+
+  const handleSelectStoryDivision = useCallback(
+    (id: PrimaryServiceId) => {
+      setSelectedServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
+      scrollToTarget('#booking');
+    },
+    [scrollToTarget],
+  );
+
+  const handleReplayIntro = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    setPreloaderActive(true);
+  }, []);
+
+  const handlePreloaderDone = useCallback(() => {
+    setPreloaderActive(false);
   }, []);
 
   return (
-    <div className="min-h-dvh flex flex-col bg-[#0B0C0E]">
-      <Header />
+    <div className="min-h-dvh flex flex-col bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
+      <ScrollProgressBar />
+      <ShutterPreloader active={preloaderActive} onComplete={handlePreloaderDone} />
+      <CinematicHeader />
       <main className="flex-1">
-        <Hero onQuickSelectService={handleQuickSelectPrimary} />
-        <ServicesSection
+        <ParallaxHero introDone={!preloaderActive} />
+        <StandardStorySection onSelectDivision={handleSelectStoryDivision} />
+        <VisualServicesShowcase
           selectedServices={selectedServices}
           onToggleService={handleToggleService}
+          onBookSpecificService={handleBookSpecificService}
         />
-        <WhyChooseSection />
-        <BookingSection
+        <BeforeAfterSlider
+          onBookDetailing={() => handleBookSpecificService('detailing')}
+        />
+        <GlassBookingSection
           selectedServices={selectedServices}
           onToggleService={handleToggleService}
           onSetServices={setSelectedServices}
         />
-        <LocationSection />
+        <CinematicLocationFooter onReplayIntro={handleReplayIntro} />
       </main>
-      <Footer />
       <MobileStickyBar />
     </div>
   );
@@ -60,9 +91,13 @@ function SyamzGarageContent() {
 
 export function App() {
   return (
-    <LanguageProvider>
-      <SyamzGarageContent />
-    </LanguageProvider>
+    <ThemeProvider>
+      <LanguageProvider>
+        <SmoothScrollProvider>
+          <CinematicShowroomApp />
+        </SmoothScrollProvider>
+      </LanguageProvider>
+    </ThemeProvider>
   );
 }
 

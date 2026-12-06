@@ -1,6 +1,6 @@
-# AGENTS.md — SyamZ Garage® Project Context (`main`)
+# AGENTS.md — SyamZ Garage® Project Context
 
-This file provides authoritative project context, non-negotiable business data, architectural rules, and verification steps for AI coding agents and contributors working on the **SyamZ Garage®** web application on the **`main`** branch.
+This file provides authoritative project context, non-negotiable business data, architectural rules, and verification steps for AI coding agents and contributors working on the **SyamZ Garage®** web application.
 
 ---
 
@@ -12,10 +12,10 @@ The repository intentionally maintains **two distinct visual versions** across G
 
 | Branch | Version | Aesthetic & Stack |
 | :--- | :--- | :--- |
-| `main` *(active)* | **V1 — Executive Light/Dark Editorial** | Alternating obsidian (`#0B0C0E`) and alabaster/white (`#F8F9FA` / `#FFFFFF`) surfaces, bespoke 2-tone SVG brand iconography, interactive category filtering & service pre-selection, single-page booking/estimate form with instant confirmation, embedded Sharjah map, and pure CSS transitions (no heavy animation/scroll dependencies). |
-| `v2-cinematic-dark` | **V2 — Cinematic Motorsport Showroom** | Full-dark obsidian showroom (`#07080A`), studio automotive photography (`public/images/showroom/`), **Lenis** inertia scrolling, **Framer Motion** choreography, Rolling Workshop Shutter preloader, 5-step pinned `100vh` storytelling, Before/After slider, and 2-step dark glass booking. |
+| `main` | **V1 — Executive Light/Dark Editorial** | Clean alternating obsidian (`#0B0C0E`) and alabaster (`#F8F9FA`) surfaces, custom SVG icons, interactive service pre-selection, single-page booking form, embedded Sharjah map. |
+| `v2-cinematic-dark` *(active)* | **V2 — Cinematic Motorsport Showroom** | Dark obsidian showroom (`#07080A`), studio automotive photography, **Lenis** inertia scrolling, **Framer Motion** scroll-triggered choreography, **Rolling Workshop Shutter** preloader, 5-step pinned `100vh` storytelling, visual service cards + inspection modal, draggable **Before/After** paint correction slider, and animated 2-step dark glass booking. |
 
-> **Important:** Confirm the current branch (`git branch --show-current`) before making edits. Keep `main` lightweight and aligned with the V1 Executive Light/Dark Editorial design unless explicitly asked to merge or change visual direction.
+> **Important:** When making edits, confirm which branch you are on (`git branch --show-current`) before modifying components. Do not overwrite `main` unless explicitly requested.
 
 ---
 
@@ -41,13 +41,13 @@ The repository intentionally maintains **two distinct visual versions** across G
 
 ---
 
-## 3. Tech Stack & Toolchain Constraints (`main`)
+## 3. Tech Stack & Toolchain Constraints
 
 - **Framework:** React `^19.3.1` + React DOM `^19.3.1`
 - **Build Tool:** Vite `^8.4.0` with `@vitejs/plugin-react` + `babel-plugin-react-compiler` (`@rolldown/plugin-babel`)
 - **Language:** TypeScript `~6.0.3` (strict config in `tsconfig.app.json`: `verbatimModuleSyntax: true`, `noUnusedLocals: true`, `noUnusedParameters: true`, `erasableSyntaxOnly: true`)
-- **Styling:** Tailwind CSS `^4.3.5` wired through `@tailwindcss/postcss` + `postcss.config.js` (chosen for clean compatibility with Vite 8)
-- **Motion & Scrolling:** Lightweight native CSS smooth scrolling (`scroll-behavior: smooth` + `scroll-padding-top: 5.5rem`) and GPU-friendly CSS transitions (`prefers-reduced-motion` compliant). Zero third-party animation/scroll packages on `main`.
+- **Styling:** Tailwind CSS `^4.3.5` wired through `@tailwindcss/postcss` + `postcss.config.js` (used instead of `@tailwindcss/vite` to remain cleanly compatible with Vite 8)
+- **Animation & Scroll (V2):** `framer-motion ^14.14.0` and `lenis ^1.3.29`
 - **Linting:** ESLint `^10.15.0` with `eslint-plugin-react-hooks ^7.1.1` (includes React Compiler purity rules) and `typescript-eslint`
 
 ### React Compiler & TypeScript Gotchas
@@ -56,7 +56,7 @@ The repository intentionally maintains **two distinct visual versions** across G
 
 ---
 
-## 4. Directory & File Architecture (`main`)
+## 4. Directory & File Architecture (`v2-cinematic-dark`)
 
 ```text
 ├── AGENTS.md                         # AI project context (this file)
@@ -70,29 +70,43 @@ The repository intentionally maintains **two distinct visual versions** across G
 │   ├── android-chrome-512x512.png    # PWA icon (512px)
 │   ├── og-image.png                  # 1200x630 branded social preview card
 │   ├── site.webmanifest              # Web app manifest
-│   └── brand/                        # Lossless vector SVGs & high-res transparent PNGs
-│       ├── logo-horizontal-{dark,light}.{svg,png}
-│       ├── logo-bilingual-{dark,light}.{svg,png}
-│       └── logo-mark.svg, logo-mark-light.svg, logo-mark-1024.png
+│   ├── brand/                        # Lossless vector SVGs & high-res transparent PNGs
+│   │   ├── logo-horizontal-{dark,light}.{svg,png}
+│   │   ├── logo-bilingual-{dark,light}.{svg,png}
+│   │   └── logo-mark.svg, logo-mark-light.svg, logo-mark-1024.png
+│   └── images/showroom/              # Bespoke studio-lit dark motorsport photography (V2)
+│       ├── hero-showroom.jpg
+│       ├── story-mechanical.jpg
+│       ├── story-painting.jpg
+│       ├── story-detailing.jpg
+│       ├── story-steam-wash.jpg
+│       ├── story-maintenance.jpg
+│       ├── compare-before.jpg        # Pixel-aligned swirl/oxidation state for slider
+│       └── compare-after.jpg         # Pixel-aligned ceramic mirror-gloss state for slider
 └── src/
-    ├── index.css                     # Tailwind v4 @theme tokens, EN/AR font switching, motorsport grid & utilities
+    ├── index.css                     # Tailwind v4 @theme tokens, font switching, shutter texture, Lenis CSS
     ├── main.tsx                      # React entry point
-    ├── App.tsx                       # Root composition & shared service pre-selection state
+    ├── App.tsx                       # Root composition, preloader state & shared service selection state
     ├── data/
-    │   └── services.ts               # 5 Primary Services, 9 Specialized Capabilities, Contact & Sharjah Map constants
+    │   └── services.ts               # 5 Primary Divisions, 5-Step Story Sequence, 9 Capabilities, Contact/Map constants
     ├── i18n/
     │   ├── types.ts                  # Strict TranslationDictionary & domain ID union types
     │   ├── en.ts                     # Complete English dictionary
     │   ├── ar.ts                     # Complete Arabic dictionary (compile-time parity with en.ts)
     │   └── LanguageContext.tsx       # EN/AR state, localStorage ('syamz-garage-lang'), <html lang/dir> sync
+    ├── theme/
+    │   └── ThemeContext.tsx          # Light/Dark state, localStorage ('syamz-garage-theme'), <html class="dark"> sync
     └── components/
-        ├── Header.tsx                # Sticky obsidian glass header, EN|العربية toggle, phone chip, Book CTA, mobile drawer
-        ├── Hero.tsx                  # Obsidian hero, diagonal ribbons, bilingual emblem showcase card, 5-division quick select
-        ├── ServicesSection.tsx       # Alabaster section, scroll-snap category tabs, 5 pillar cards, 9 specialized stations
-        ├── WhyChooseSection.tsx      # Obsidian 4-pillar executive strip + direct reception Call/WhatsApp banner
-        ├── BookingSection.tsx        # Single-page 4-part booking/estimate form + instant confirmation & WhatsApp/Email dispatch
-        ├── LocationSection.tsx       # Address/landmark/schedule/contact card + embedded Sharjah Google Map & vector underlayer
-        ├── Footer.tsx                # Letterhead-inspired obsidian footer with dual EN/AR legal entity & TRN badge
+        ├── SmoothScrollProvider.tsx  # Lenis inertia scroll lifecycle, anchor interception & modal scroll lock
+        ├── ScrollProgressBar.tsx     # Fixed 2.5px crimson top scroll progress line (LTR/RTL origin-aware)
+        ├── ShutterPreloader.tsx      # Corrugated industrial shutter + speeding car telemetry bar + Skip/Replay
+        ├── CinematicHeader.tsx       # Floating glass header, EN|العربية toggle, phone chip, mobile drawer
+        ├── ParallaxHero.tsx          # 100svh zoom-out hero, kinetic split headline, floating glass stats pill
+        ├── StandardStorySection.tsx  # Sticky 100vh 5-step pinned scroll-storytelling (desktop) + mobile cards
+        ├── VisualServicesShowcase.tsx# Full-bleed image service cards, diagonal slashes, inspection modal, 9 stations
+        ├── BeforeAfterSlider.tsx     # Draggable pointer/touch/keyboard split-image paint correction slider
+        ├── GlassBookingSection.tsx   # Animated 2-step dark glass booking form + WhatsApp/Email dispatch
+        ├── CinematicLocationFooter.tsx # 4-pillar strip, Sharjah Google Map + landmark card, legal/TRN footer, Replay Intro
         ├── MobileStickyBar.tsx       # Fixed md:hidden bottom thumb dock (Call | WhatsApp | Book) with safe-area padding
         ├── BrandLogo.tsx             # Live typography + extracted SVG emblem lockup (horizontal | bilingual | mark)
         └── ServiceIcons.tsx          # Bespoke 2-tone automotive workshop icons & UI icons
@@ -110,20 +124,22 @@ All service IDs are strongly typed in `src/i18n/types.ts` and configured in `src
   3. `auto-painting` — Auto Painting & Denting (panel beating, computerized OEM color matching, oven refinishing)
   4. `detailing` — Detailing & Polish (multi-stage paint correction, swirl removal, UV/ceramic gloss protection)
   5. `maintenance` — Maintenance & Oil Change (synthetic oil & filters, AC service, tyres, 3D wheel alignment & balancing)
+- **5-Step Pinned Storytelling Order (`STORY_SEQUENCE`):**
+  `mechanical` → `auto-painting` → `detailing` → `car-wash` → `maintenance`
 - **9 Specialized Technical Stations (`SecondaryCapabilityId`):**
   `oil-change`, `steam-wash`, `denting`, `ac-service`, `electrical`, `diagnostics`, `tyres`, `brakes`, `alignment`
 
-### Interactive Service-to-Booking Sync
-- Clicking any division in `Hero.tsx`, clicking `"Select for Estimate"` on a primary card in `ServicesSection.tsx`, or toggling any of the 9 specialized capability cards updates shared `selectedServices` state in `App.tsx`, keeping `BookingSection.tsx` pre-populated in real time.
-- The site is a static Vite frontend with no backend database. Submitting the booking form validates all fields, displays a localized confirmation card with a reference code (`SYZ-XXXX`), and provides one-tap **WhatsApp** (`https://wa.me/971555416655?text=...`) and **Email** (`mailto:tagarageshj@gmail.com?...`) links pre-filled in the active language.
+### Booking Flow Behavior
+The site is a static Vite frontend with no backend database. Submitting the booking form validates all required fields, produces a localized confirmation summary with a reference code (`SYZ-XXXX`), and provides one-tap **WhatsApp** (`https://wa.me/971555416655?text=...`) and **Email** (`mailto:tagarageshj@gmail.com?...`) links pre-filled in the active language.
 
 ---
 
 ## 6. Design System, Bilingual (`EN` / `AR`) & RTL Rules
 
 ### Visual Tokens (`src/index.css`)
-- **Dark Surfaces:** Obsidian `#0B0C0E`, Charcoal `#111317`, Graphite `#181B22`
-- **Light Surfaces:** Pure White `#FFFFFF`, Alabaster `#F8F9FA`
+- **Theme System:** Tailwind CSS v4 class-based dark mode (`@custom-variant dark (&:where(.dark, .dark *));`) managed by `src/theme/ThemeContext.tsx` (`localStorage` key `'syamz-garage-theme'`, pre-hydration inline script in `index.html` to prevent flash).
+- **Dark Surfaces:** Obsidian `#07080A`, Shutter `#090A0D`, Charcoal `#111317`, Graphite `#181B22`
+- **Light Surfaces (Readability Mode):** Alabaster `#F8F9FA`, Pure White `#FFFFFF`, Brushed Aluminum Shutter `#F1F5F9`, Obsidian Ink `#0B0C0E`, Slate-600/700 body text
 - **Accent:** Brand Crimson `#E11D2A` / hover `#DC2626`
 - **Typography:**
   - `html[lang="en"]`: **Plus Jakarta Sans**
@@ -133,18 +149,20 @@ All service IDs are strongly typed in `src/i18n/types.ts` and configured in `src
 1. **Zero Hardcoded UI Copy:** Every user-facing label, placeholder, error, aria-label, and CTA must live in `src/i18n/types.ts` and be implemented in both `src/i18n/en.ts` and `src/i18n/ar.ts`.
 2. **Logical Tailwind Utilities:** Prefer `ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`, and `rtl:bg-gradient-to-l` over physical `left`/`right` properties. Mirror directional icons and diagonal corner accents with `rtl:-scale-x-100`.
 3. **Protect Numeric / LTR Data in Arabic Mode:** Always wrap phone numbers (`+971 555 41 66 55`, `055 541 6655`), `TRN: 104839620200003`, emails, booking codes (`SYZ-XXXX`), and `tel`/numeric/date inputs in `dir="ltr"` with `tabular-nums` so RTL never reverses digits.
-4. **Zero Horizontal Overflow Invariant:** `document.documentElement.scrollWidth <= document.documentElement.clientWidth` must hold across **375px (mobile)**, **768px (tablet)**, and **1440px (desktop)** in both `LTR` and `RTL`. Keep `overflow-x: clip` on `html` and `body`.
-5. **Logo & Imagery Policy:** Do not invent unverified client photos on `main`. Use `<BrandLogo />`, the lossless assets in `public/brand/`, and bespoke SVGs in `ServiceIcons.tsx`. Keep `BrandLogo` horizontal lockup `dir="ltr"` so the trademark geometry stays intact while showing the `سيامز مرآب` subtitle in Arabic mode.
+4. **Zero Horizontal Overflow Invariant:** `document.documentElement.scrollWidth <= document.documentElement.clientWidth` must hold across **375px (mobile)**, **768px (tablet)**, and **1440px (desktop)** in both `LTR` and `RTL`. Use `overflow-x: clip` (not `overflow-x: hidden`, which breaks `position: sticky` in `StandardStorySection`!).
+5. **Logo Asset Clarity:** Never embed raster JPEGs for the logo. Use `<BrandLogo />` or the lossless vector/transparent files under `public/brand/`. Keep `BrandLogo` horizontal lockup `dir="ltr"` so the trademark wordmark geometry stays intact while showing the `سيامز مرآب` subtitle in Arabic mode.
 
 ---
 
-## 7. Mobile & Web Ergonomics Rules
+## 7. Motion, Preloader & Mobile Ergonomics Rules
 
-- **Touch Targets:** Maintain `>= 44px` minimum height on interactive buttons, nav links, filter pills, and form controls.
-- **iOS Auto-Zoom Prevention:** Use `text-base sm:text-sm` (`16px` on mobile) on `<input>`, `<select>`, and `<textarea>` fields.
-- **Sticky Mobile Bar Clearance:** Keep bottom padding (`pb-24 md:pb-10`) on `Footer.tsx` so `MobileStickyBar` never obscures legal/TRN text on mobile viewports.
-- **Mobile Drawer Scroll Lock:** `Header.tsx` locks `document.body.style.overflow = 'hidden'` when the mobile drawer is open and must always restore `''` on close, Escape key, or unmount.
-- **Instant Map Fallback:** `LocationSection.tsx` layers an instant inline SVG Sharjah Industrial Area 11 landmark map directly behind the embedded Google Maps `<iframe>` so the map frame renders meaningfully even while tiles stream in.
+- **Preloader Safety:** `ShutterPreloader` must remain brisk (~1.1s–1.4s), always expose a visible **Skip / تخطي** button, immediately bypass when `prefers-reduced-motion: reduce` is set, and cleanly release `useSmoothScroll().setLocked(false)` on unmount so scrolling is never trapped.
+- **Sticky & Lenis Compatibility:** Always keep `overflow-x: clip` (never `overflow: hidden`) on `html`/`body` and ancestor containers of `StandardStorySection` so the sticky `100vh` pinned split-screen stage functions properly.
+- **Touch & Mobile UX:**
+  - Maintain `>= 44px` minimum height on interactive buttons, nav links, and form controls.
+  - Use `text-base sm:text-sm` (`16px` on mobile) on `<input>`, `<select>`, and `<textarea>` fields to prevent unintended iOS Safari auto-zoom.
+  - Keep bottom padding (`pb-24 md:pb-10`) on the footer so `MobileStickyBar` never obscures legal/TRN text on mobile viewports.
+  - Keep `touch-none` on `BeforeAfterSlider` so horizontal finger dragging does not fight vertical page scrolling.
 
 ---
 
@@ -164,8 +182,8 @@ npm run lint
 npm run preview
 ```
 
-Before concluding any UI change on `main`:
+Before concluding any UI change:
 1. Run `npm run build && npm run lint`.
-2. Verify both **English (`dir="ltr"`)** and **Arabic (`dir="rtl"`)** via the header switcher.
+2. Verify both **English (`dir="ltr"`)** and **Arabic (`dir="rtl"`)** via the header toggle.
 3. Verify zero horizontal overflow at `375px`, `768px`, and `1440px`.
-4. Confirm the mobile navigation drawer unlocks body scroll upon dismissal.
+4. Confirm modals, drawers, and the preloader properly unlock page scroll upon dismissal.

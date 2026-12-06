@@ -7,7 +7,7 @@
     <title>SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11</title>
     <meta
       name="description"
-      content="SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — Complete Auto Care in Industrial Area 11, Sharjah, UAE. Mechanical Repair, Car & Steam Wash, Auto Painting, Detailing, and Scheduled Maintenance."
+      content="SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp 055 541 6655."
     />
 
     <!-- Favicon & App Icon Suite -->
@@ -23,7 +23,7 @@
     <meta property="og:title" content="SyamZ Garage® — Complete Auto Care | سيامز مرآب" />
     <meta
       property="og:description"
-      content="Mechanical Repair, Car & Steam Wash, Auto Painting, Detailing & Maintenance in Industrial Area 11, Sharjah (Opp. Industrial Area Police Station). Call +971 555 41 66 55."
+      content="Car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah (Opp. Industrial Area Police Station). Call or WhatsApp +971 555 41 66 55."
     />
     <meta property="og:image" content="/og-image.png" />
 
@@ -34,8 +34,21 @@
       href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap"
       rel="stylesheet"
     />
+    <!-- Prevent theme flash before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('syamz-garage-theme');
+          var theme = saved === 'light' ? 'light' : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.style.colorScheme = theme;
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
   </head>
-  <body class="bg-[#0B0C0E] text-slate-900 antialiased selection:bg-[#E11D2A] selection:text-white">
+  <body class="bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-slate-100 antialiased selection:bg-[#E11D2A] selection:text-white transition-colors duration-300">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
