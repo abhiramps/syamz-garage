@@ -36,10 +36,7 @@ export function VisualServicesShowcase({
     useState<PrimaryServiceConfig | null>(null);
 
   useEffect(() => {
-    if (!inspectedService) {
-      setLocked(false);
-      return;
-    }
+    if (!inspectedService) return;
     setLocked(true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setInspectedService(null);

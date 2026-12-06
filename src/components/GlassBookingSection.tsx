@@ -120,9 +120,15 @@ export function GlassBookingSection({
       handleNextStep();
       return;
     }
-    const allErrors = { ...validateStep1(), ...validateStep2() };
-    if (Object.keys(allErrors).length > 0) {
-      setErrors(allErrors);
+    const step1Errors = validateStep1();
+    const step2Errors = validateStep2();
+    if (Object.keys(step1Errors).length > 0) {
+      setErrors({ ...step1Errors, ...step2Errors });
+      setStep(1);
+      return;
+    }
+    if (Object.keys(step2Errors).length > 0) {
+      setErrors(step2Errors);
       return;
     }
     setErrors({});

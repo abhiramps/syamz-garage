@@ -22,10 +22,7 @@ export function CinematicHeader() {
   }, []);
 
   useEffect(() => {
-    if (!mobileOpen) {
-      setLocked(false);
-      return;
-    }
+    if (!mobileOpen) return;
     setLocked(true);
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setMobileOpen(false);
