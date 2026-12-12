@@ -4,7 +4,7 @@ export const en: TranslationDictionary = {
   meta: {
     pageTitle: 'SyamZ Garage® | Car Repair & Auto Services in Sharjah, UAE',
     metaDescription:
-      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp +971 55 541 6655.',
+      'SyamZ Garage® in Industrial Area 11, Sharjah — car repair, painting, detailing, steam wash, AC & oil change. Open daily 8 AM–9 PM. Call +971 55 541 6655.',
     langSwitchLabel: 'Switch language to Arabic',
     themeSwitchToLight: 'Switch to Light Mode',
     themeSwitchToDark: 'Switch to Dark Mode',
@@ -568,5 +568,26 @@ export const en: TranslationDictionary = {
     call: 'Call',
     whatsapp: 'WhatsApp',
     book: 'Book',
+  },
+  seoPages: {
+    homeLabel: 'Home',
+    servicesLabel: 'Services',
+    includedHeading: 'What’s Included at Our Sharjah Workshop',
+    faqHeading: 'Frequently Asked Questions',
+    relatedHeading: 'Other Auto Services in Sharjah',
+    bookServiceCta: 'Book This Service',
+    whatsappCta: 'WhatsApp for a Quote',
+    callCta: 'Call +971 55 541 6655',
+    backToHomeCta: 'Back to Home',
+    viewServicePageCta: 'Full Service Guide',
+    visitWorkshopHeading: 'Visit SyamZ Garage® in Sharjah',
+    visitWorkshopNote:
+      'Industrial Area 11, Opp. Industrial Area Police Station, Sharjah, U.A.E. Open Daily (7 Days) · 8:00 AM – 9:00 PM.',
+    notFoundBadge: 'HTTP 404 · PAGE NOT FOUND',
+    notFoundHeading: 'We couldn’t find that page.',
+    notFoundBody:
+      'The link may be outdated or mistyped. Explore our Sharjah auto care services below or contact our workshop directly.',
+    notFoundHomeCta: 'Go to Homepage',
+    notFoundServicesCta: 'Browse All Services',
   },
 };

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { CONTACT_CONSTANTS } from '../data/services';
 import { trackEvent } from '../utils/analytics';
 import { useLanguage } from '../i18n/LanguageContext';
@@ -44,10 +45,10 @@ export function CinematicHeader() {
   }, [mobileOpen, setLocked]);
 
   const navLinks = [
-    { href: '#the-standard', label: t.nav.standard },
-    { href: '#services', label: t.nav.services },
-    { href: '#transformations', label: t.nav.transformations },
-    { href: '#location', label: t.nav.location },
+    { href: '/#the-standard', label: t.nav.standard },
+    { href: '/#services', label: t.nav.services },
+    { href: '/#transformations', label: t.nav.transformations },
+    { href: '/#location', label: t.nav.location },
   ];
 
   const themeToggleLabel = isDark
@@ -69,8 +70,8 @@ export function CinematicHeader() {
     >
       <div className="mx-auto flex h-[64px] sm:h-[78px] max-w-7xl items-center justify-between gap-2 sm:gap-4 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 lg:px-8">
         {/* Brand Logo */}
-        <a
-          href="#"
+        <Link
+          to="/"
           onClick={() => setMobileOpen(false)}
           className="min-w-0 shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
           aria-label={t.brand.name}
@@ -80,7 +81,7 @@ export function CinematicHeader() {
             variant="horizontal"
             showArabicBadge={isRTL}
           />
-        </a>
+        </Link>
 
         {/* Desktop Nav */}
         <nav
@@ -88,13 +89,13 @@ export function CinematicHeader() {
           className="hidden lg:flex items-center gap-7 xl:gap-8"
         >
           {navLinks.map((item) => (
-            <a
+            <Link
               key={item.href}
-              href={item.href}
+              to={item.href}
               className="relative py-2 text-xs xl:text-sm font-semibold tracking-wide text-slate-700 dark:text-slate-300 transition-colors duration-200 hover:text-[#0B0C0E] dark:hover:text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:scale-x-0 after:bg-[#E11D2A] after:transition-transform after:duration-200 hover:after:scale-x-100"
             >
               {item.label}
-            </a>
+            </Link>
           ))}
         </nav>
 
@@ -175,12 +176,12 @@ export function CinematicHeader() {
             <span>{t.brand.phoneDisplayLocal}</span>
           </a>
 
-          <a
-            href="#booking"
+          <Link
+            to="/#booking"
             className="hidden md:inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#E11D2A] px-5 text-xs sm:text-sm font-bold text-white crimson-glow transition-all duration-200 hover:bg-[#DC2626] active:scale-[0.98]"
           >
             {t.nav.bookService}
-          </a>
+          </Link>
 
           <button
             type="button"
@@ -226,15 +227,15 @@ export function CinematicHeader() {
             >
               <div className="mx-auto max-w-7xl space-y-2 px-4 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom))] sm:px-6">
                 {navLinks.map((item) => (
-                  <a
+                  <Link
                     key={item.href}
-                    href={item.href}
+                    to={item.href}
                     onClick={() => setMobileOpen(false)}
                     className="flex min-h-[48px] items-center justify-between rounded-xl px-4 text-base font-bold text-[#0B0C0E] dark:text-slate-100 transition-colors hover:bg-slate-100 dark:hover:bg-white/[0.06] active:bg-slate-200/80 dark:active:bg-white/10"
                   >
                     <span>{item.label}</span>
                     <span className="h-1.5 w-1.5 rounded-full bg-[#E11D2A]" />
-                  </a>
+                  </Link>
                 ))}
 
                 {/* Labeled Theme Switch Row inside Mobile Drawer */}
@@ -257,13 +258,13 @@ export function CinematicHeader() {
                 </button>
 
                 <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-200 dark:border-white/10">
-                  <a
-                    href="#booking"
+                  <Link
+                    to="/#booking"
                     onClick={() => setMobileOpen(false)}
                     className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#E11D2A] px-4 text-sm font-bold text-white crimson-glow"
                   >
                     {t.nav.bookService}
-                  </a>
+                  </Link>
                   <a
                     href={CONTACT_CONSTANTS.whatsappBaseUrl}
                     target="_blank"

@@ -361,4 +361,23 @@ export interface TranslationDictionary {
     whatsapp: string;
     book: string;
   };
+  seoPages: {
+    homeLabel: string;
+    servicesLabel: string;
+    includedHeading: string;
+    faqHeading: string;
+    relatedHeading: string;
+    bookServiceCta: string;
+    whatsappCta: string;
+    callCta: string;
+    backToHomeCta: string;
+    viewServicePageCta: string;
+    visitWorkshopHeading: string;
+    visitWorkshopNote: string;
+    notFoundBadge: string;
+    notFoundHeading: string;
+    notFoundBody: string;
+    notFoundHomeCta: string;
+    notFoundServicesCta: string;
+  };
 }

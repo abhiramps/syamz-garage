@@ -40,7 +40,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
     let rafId = 0;
     let finishTimer: number | undefined;
     let initialized = false;
-    const durationMs = 1080;
+    const durationMs = 700;
     const start = performance.now();
 
     const tick = (now: number) => {
@@ -59,7 +59,7 @@ export function ShutterPreloader({ active, onComplete }: ShutterPreloaderProps) 
         // Brief pause after lock unlatches before motor engages upward roll
         finishTimer = window.setTimeout(() => {
           onComplete();
-        }, 140);
+        }, 100);
       }
     };
 

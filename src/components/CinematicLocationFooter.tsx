@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion';
-import { useState } from 'react';
-import { CONTACT_CONSTANTS, PRIMARY_SERVICES } from '../data/services';
+import { Link } from 'react-router-dom';
+import { PRIVACY_POLICY_PATH, SERVICE_PAGE_ROUTES } from '../data/seoRoutes';
+import { CONTACT_CONSTANTS } from '../data/services';
 import { getActiveSocialLinks, type SocialPlatformId } from '../data/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
 import { trackEvent } from '../utils/analytics';
 import { useTheme } from '../theme/ThemeContext';
 import { BrandLogo } from './BrandLogo';
-import { PrivacyNoticeModal } from './PrivacyNoticeModal';
 import {
   ArrowIcon,
   ClockIcon,
@@ -55,9 +55,8 @@ function SocialPlatformIcon({ id }: { id: SocialPlatformId }) {
 export function CinematicLocationFooter({
   onReplayIntro,
 }: CinematicLocationFooterProps) {
-  const { t, isRTL } = useLanguage();
+  const { language, t, isRTL } = useLanguage();
   const { isDark } = useTheme();
-  const [privacyOpen, setPrivacyOpen] = useState(false);
   const socialLinks = getActiveSocialLinks();
   const currentYear = 2026;
 
@@ -376,49 +375,52 @@ export function CinematicLocationFooter({
                 </h3>
                 <ul className="mt-3 sm:mt-4 space-y-1 text-sm text-slate-600 dark:text-slate-400">
                   <li>
-                    <a href="#the-standard" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#the-standard" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.standard}
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#services" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#services" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.services}
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#transformations" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#transformations" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.transformations}
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#booking" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#booking" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.bookService}
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#faq" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#faq" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.faq}
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#location" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to="/#location" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.location}
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
 
-              {/* Workshop Divisions */}
+              {/* Workshop Divisions — All Indexable Sharjah Service Pages */}
               <div className="lg:col-span-2 text-start">
                 <h3 className="text-xs font-extrabold uppercase tracking-widest text-[#0B0C0E] dark:text-white">
                   {t.footer.coreServicesHeading}
                 </h3>
                 <ul className="mt-3 sm:mt-4 space-y-1 text-sm text-slate-600 dark:text-slate-400">
-                  {PRIMARY_SERVICES.map((svc) => (
-                    <li key={svc.id}>
-                      <a href="#services" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
-                        {t.services.primaryItems[svc.id].title}
-                      </a>
+                  {SERVICE_PAGE_ROUTES.map((svcRoute) => (
+                    <li key={svcRoute.slug}>
+                      <Link
+                        to={svcRoute.path}
+                        className="inline-flex min-h-[34px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors"
+                      >
+                        {svcRoute.copy[language].shortTitle}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -511,13 +513,12 @@ export function CinematicLocationFooter({
               © {currentYear} {t.brand.name} — {t.brand.legalName}. {t.footer.rightsReserved}
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <button
-                type="button"
-                onClick={() => setPrivacyOpen(true)}
-                className="min-h-[36px] font-semibold text-slate-700 underline underline-offset-4 hover:text-[#E11D2A] dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer"
+              <Link
+                to={PRIVACY_POLICY_PATH}
+                className="inline-flex min-h-[36px] items-center font-semibold text-slate-700 underline underline-offset-4 hover:text-[#E11D2A] dark:text-slate-300 dark:hover:text-white transition-colors"
               >
                 {t.footer.privacyNoticeLink}
-              </button>
+              </Link>
               <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
                 •
               </span>
@@ -528,8 +529,6 @@ export function CinematicLocationFooter({
           </div>
         </div>
       </footer>
-
-      <PrivacyNoticeModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </div>
   );
 }
