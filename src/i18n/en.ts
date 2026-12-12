@@ -42,6 +42,7 @@ export const en: TranslationDictionary = {
     standard: 'How We Work',
     services: 'Services',
     transformations: 'Before & After',
+    faq: 'FAQs',
     location: 'Find Us',
     bookService: 'Book a Visit',
     callWorkshop: '+971 55 541 6655',
@@ -464,6 +465,48 @@ export const en: TranslationDictionary = {
       whatsappSendCta: 'Send on WhatsApp',
       emailSendCta: 'Send by Email',
       resetCta: 'Book Another Car',
+    },
+  },
+  faq: {
+    eyebrow: 'COMMON QUESTIONS',
+    heading: 'Frequently asked questions',
+    subheading:
+      'Quick answers about our hours, booking requests, estimates, and workshop location in Sharjah.',
+    ctaTitle: 'Still have a question?',
+    ctaSubtitle:
+      'Message or call our reception team directly and we will help you right away.',
+    ctaWhatsapp: 'Ask on WhatsApp',
+    items: {
+      'working-hours': {
+        question: 'What are your working days and hours?',
+        answer:
+          'SyamZ Garage® is open daily, 7 days a week, from 8:00 AM to 9:00 PM. You can call or WhatsApp +971 55 541 6655 before visiting to confirm immediate bay availability.',
+      },
+      'booking-confirmation': {
+        question: 'Is my appointment confirmed immediately when I submit the form?',
+        answer:
+          'Submitting the form creates an appointment request with a reference code that you send to us via WhatsApp or Email. Your time slot is confirmed once our workshop team replies to verify bay availability.',
+      },
+      'estimates-pricing': {
+        question: 'Will I receive a clear estimate before any work starts?',
+        answer:
+          'Yes. We inspect or scan your vehicle first and confirm the scope of work and cost with you before starting any repair, painting, or detailing job.',
+      },
+      'service-duration': {
+        question: 'How long does a typical service or repair take?',
+        answer:
+          'Routine jobs such as oil changes, car wash, steam cleaning, and computer diagnostics are usually completed the same day. Auto painting, bodywork, and major mechanical repairs depend on parts and curing time — we will give you a clear timeframe after inspection.',
+      },
+      'location-landmarks': {
+        question: 'Where is SyamZ Garage® located in Sharjah?',
+        answer:
+          'We are in Industrial Area 11, Sharjah, U.A.E., directly opposite the Industrial Area Police Station (P.O. Box: 20151). Tap “Get Directions” below or ask us on WhatsApp for our live location pin.',
+      },
+      'services-offered': {
+        question: 'What services do you provide under one roof?',
+        answer:
+          'We handle mechanical repairs, computer diagnostics, auto electrical and brake servicing, car wash and thermal steam cleaning, auto body repair and oven painting, multi-stage detailing and polishing, and periodic maintenance including oil changes and Car AC servicing.',
+      },
     },
   },
   location: {

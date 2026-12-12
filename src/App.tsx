@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { CinematicHeader } from './components/CinematicHeader';
 import { CinematicLocationFooter } from './components/CinematicLocationFooter';
+import { FaqSection } from './components/FaqSection';
 import { GlassBookingSection } from './components/GlassBookingSection';
 import { MobileStickyBar } from './components/MobileStickyBar';
 import { ParallaxHero } from './components/ParallaxHero';
@@ -88,6 +89,7 @@ function CinematicShowroomApp() {
           onToggleService={handleToggleService}
           onSetServices={setSelectedServices}
         />
+        <FaqSection />
         <CinematicLocationFooter onReplayIntro={handleReplayIntro} />
       </main>
       <MobileStickyBar />

@@ -104,6 +104,7 @@ export interface TranslationDictionary {
     standard: string;
     services: string;
     transformations: string;
+    faq: string;
     location: string;
     bookService: string;
     callWorkshop: string;
@@ -299,6 +300,26 @@ export interface TranslationDictionary {
       emailSendCta: string;
       resetCta: string;
     };
+  };
+  faq: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaWhatsapp: string;
+    items: Record<
+      | 'working-hours'
+      | 'booking-confirmation'
+      | 'estimates-pricing'
+      | 'service-duration'
+      | 'location-landmarks'
+      | 'services-offered',
+      {
+        question: string;
+        answer: string;
+      }
+    >;
   };
   location: {
     eyebrow: string;

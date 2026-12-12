@@ -396,6 +396,11 @@ export function CinematicLocationFooter({
                     </a>
                   </li>
                   <li>
+                    <a href="#faq" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                      {t.nav.faq}
+                    </a>
+                  </li>
+                  <li>
                     <a href="#location" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.location}
                     </a>
