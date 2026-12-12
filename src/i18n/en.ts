@@ -254,26 +254,109 @@ export const en: TranslationDictionary = {
     },
   },
   comparison: {
-    eyebrow: 'BEFORE & AFTER',
-    heading: 'Bring dull paint back to life',
+    eyebrow: 'BEFORE & AFTER · OUR WORK',
+    heading: 'See the difference we deliver',
     subheading:
-      'Drag the slider to see the difference. Same car, same paint: swirl marks and sun haze on one side, deep shine on the other.',
+      'Switch between completed jobs and drag the slider to compare. Sample previews are shown below and will be updated with approved customer projects.',
     beforeLabel: 'BEFORE',
     beforeSublabel: 'Swirl marks & faded paint',
     afterLabel: 'AFTER',
     afterSublabel: 'After our polish',
     dragHint: 'Drag to compare, or use the arrow keys',
+    sampleBadge: 'Sample Preview',
     presets: {
       before: 'Before',
       split: 'Half & half',
       after: 'After',
     },
     bookDetailingCta: 'Book a Polish',
+    bookSimilarCta: 'Book This Service',
     highlights: [
       'Swirl marks and light scratches polished out',
       'Colour looks deeper in strong sunlight',
       'Sealed to help it stay glossy',
     ],
+    pairs: {
+      'paint-correction': {
+        tabLabel: 'Paint Correction',
+        title: 'Multi-Stage Paint Correction & Gloss Seal',
+        beforeSublabel: 'Swirl marks & sun haze',
+        afterSublabel: 'Deep mirror-gloss finish',
+        highlights: [
+          'Swirl marks and light scratches polished out',
+          'Colour looks deeper in strong UAE sunlight',
+          'Sealed to help protect clear-coat gloss',
+        ],
+      },
+      'body-respray': {
+        tabLabel: 'Body & Paint',
+        title: 'Panel Repair & Oven Colour-Matched Respray',
+        beforeSublabel: 'Body panel prep & priming',
+        afterSublabel: 'OEM colour-matched finish',
+        highlights: [
+          'Panel denting and surface alignment before paint',
+          'Computerised OEM colour matching to paint code',
+          'Dust-controlled booth bake for smooth clear coat',
+        ],
+      },
+      'steam-restoration': {
+        tabLabel: 'Steam & Interior',
+        title: 'Deep Steam Wash & Cabin Detailing',
+        beforeSublabel: 'Dusty trims & engine bay',
+        afterSublabel: 'Sanitised cabin & dressed finish',
+        highlights: [
+          'High-temperature steam cleaning for seats and vents',
+          'Safe engine bay degrease and trim dressing',
+          'Hand-dried microfibre finish with zero swirl marks',
+        ],
+      },
+    },
+  },
+  gallery: {
+    eyebrow: 'WORKSHOP SHOWCASE',
+    heading: 'Photos & videos from the bays',
+    subheading:
+      'Explore sample photos and short clips of our detailing, painting, mechanical, and wash divisions. Real customer vehicles are shared only with consent and concealed plates.',
+    sampleBadge: 'Sample Preview',
+    photoBadge: 'Photo',
+    videoBadge: 'Video',
+    filters: {
+      all: 'All Work',
+      photo: 'Photos',
+      video: 'Videos',
+    },
+    playVideoHint: 'Play workshop clip',
+    viewPhotoHint: 'Inspect full photo',
+    bookSimilarCta: 'Book Similar Work',
+    closeLabel: 'Close gallery preview',
+    prevLabel: 'Previous item',
+    nextLabel: 'Next item',
+    items: {
+      'work-detailing-reel': {
+        title: 'Paint Correction & Polish Reel',
+        caption: 'Short before-to-after polish preview from our detailing bay.',
+      },
+      'work-paint-booth-reel': {
+        title: 'Spray Booth Refinishing Clip',
+        caption: 'Panel prep to oven-baked clear-coat gloss transition.',
+      },
+      'work-ceramic-gloss': {
+        title: 'Protective Film & Gloss Finish',
+        caption: 'Precision panel polishing and UV protection for Sharjah heat.',
+      },
+      'work-engine-overhaul': {
+        title: 'Mechanical Bay Inspection',
+        caption: 'Engine, suspension, and brake diagnostics on the hydraulic lift.',
+      },
+      'work-steam-sanitization': {
+        title: 'Thermal Steam Wash & Cabin Care',
+        caption: 'Snow-foam wash paired with interior steam sanitization.',
+      },
+      'work-body-panel-finish': {
+        title: 'Completed Bodywork Delivery',
+        caption: 'Final inspection under showroom lighting before handover.',
+      },
+    },
   },
   whyChoose: {
     eyebrow: 'WHY SYAMZ GARAGE®',
@@ -405,9 +488,38 @@ export const en: TranslationDictionary = {
       'Car repair, painting, polishing, car wash and servicing in Industrial Area 11, Sharjah, U.A.E.',
     quickLinksHeading: 'Quick Links',
     coreServicesHeading: 'Our Services',
+    followUsHeading: 'Follow Us',
     legalEntityLabel: 'Company',
     taxRegistrationLabel: 'Tax Registration (TRN)',
+    privacyNoticeLink: 'Privacy Notice',
     rightsReserved: 'All rights reserved.',
+  },
+  privacyModal: {
+    eyebrow: 'UAE PRIVACY NOTICE',
+    heading: 'How SyamZ Garage® handles your information',
+    closeLabel: 'Close privacy notice',
+    sections: [
+      {
+        title: '1. Who We Are',
+        body: 'This website is operated by Tareeq Al Fakhr Auto Maintenance L.L.C. (SyamZ Garage®), Industrial Area 11, Opp. Industrial Area Police Station, P.O. Box: 20151, Sharjah, U.A.E. (TRN: 104839620200003).',
+      },
+      {
+        title: '2. Appointment & Enquiry Information',
+        body: 'When you fill out the booking request form, your vehicle details, preferred date, name, and phone number are formatted on your device so you can send them directly to our team via WhatsApp or Email. We do not store your form submission on a third-party database.',
+      },
+      {
+        title: '3. Workshop Photos, Videos & Number Plates',
+        body: 'Real customer vehicle photos and videos are published in our gallery only with customer consent, and vehicle number plates are concealed to protect owner privacy.',
+      },
+      {
+        title: '4. Local Preferences & Analytics',
+        body: 'We use your browser’s local storage solely to remember your language (English/Arabic) and display theme (Light/Dark). Where enabled, anonymised Google Analytics 4 (GA4) events measure aggregated page views and contact button clicks.',
+      },
+      {
+        title: '5. Contact for Privacy Requests',
+        body: 'To request removal of a vehicle photo or ask questions about your information, email tagarageshj@gmail.com or call/WhatsApp +971 55 541 6655.',
+      },
+    ],
   },
   mobileDock: {
     call: 'Call',

@@ -82,9 +82,7 @@ function CinematicShowroomApp() {
           onToggleService={handleToggleService}
           onBookSpecificService={handleBookSpecificService}
         />
-        <BeforeAfterSlider
-          onBookDetailing={() => handleBookSpecificService('detailing')}
-        />
+        <BeforeAfterSlider onBookService={handleBookSpecificService} />
         <GlassBookingSection
           selectedServices={selectedServices}
           onToggleService={handleToggleService}
