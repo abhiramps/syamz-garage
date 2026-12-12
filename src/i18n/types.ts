@@ -49,7 +49,7 @@ export interface PrimaryServiceTranslation {
   storyTitle: string;
   storySubtitle: string;
   storyMetric: string;
-  highlights: [string, string, string, string];
+  highlights: string[];
 }
 
 export interface SecondaryCapabilityTranslation {
@@ -72,6 +72,7 @@ export interface TranslationDictionary {
     themeSwitchToDark: string;
     lightModeLabel: string;
     darkModeLabel: string;
+    skipToContent: string;
   };
   preloader: {
     bayTag: string;
@@ -103,6 +104,7 @@ export interface TranslationDictionary {
     standard: string;
     services: string;
     transformations: string;
+    faq: string;
     location: string;
     bookService: string;
     callWorkshop: string;
@@ -178,13 +180,56 @@ export interface TranslationDictionary {
     afterLabel: string;
     afterSublabel: string;
     dragHint: string;
+    sampleBadge: string;
     presets: {
       before: string;
       split: string;
       after: string;
     };
     bookDetailingCta: string;
+    bookSimilarCta: string;
     highlights: [string, string, string];
+    pairs: Record<
+      'paint-correction' | 'body-respray' | 'steam-restoration',
+      {
+        tabLabel: string;
+        title: string;
+        beforeSublabel: string;
+        afterSublabel: string;
+        highlights: [string, string, string];
+      }
+    >;
+  };
+  gallery: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    sampleBadge: string;
+    photoBadge: string;
+    videoBadge: string;
+    filters: {
+      all: string;
+      photo: string;
+      video: string;
+    };
+    playVideoHint: string;
+    viewPhotoHint: string;
+    bookSimilarCta: string;
+    closeLabel: string;
+    prevLabel: string;
+    nextLabel: string;
+    items: Record<
+      | 'work-ceramic-gloss'
+      | 'work-detailing-reel'
+      | 'work-paint-booth-reel'
+      | 'work-engine-overhaul'
+      | 'work-steam-sanitization'
+      | 'work-body-panel-finish',
+      {
+        title: string;
+        caption: string;
+      }
+    >;
   };
   whyChoose: {
     eyebrow: string;
@@ -230,6 +275,8 @@ export interface TranslationDictionary {
       notesPlaceholder: string;
     };
     submitButton: string;
+    requestNotice: string;
+    dateFormatHint: string;
     selectedCountLabel: string;
     errors: {
       requiredMake: string;
@@ -254,6 +301,26 @@ export interface TranslationDictionary {
       resetCta: string;
     };
   };
+  faq: {
+    eyebrow: string;
+    heading: string;
+    subheading: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaWhatsapp: string;
+    items: Record<
+      | 'working-hours'
+      | 'booking-confirmation'
+      | 'estimates-pricing'
+      | 'service-duration'
+      | 'location-landmarks'
+      | 'services-offered',
+      {
+        question: string;
+        answer: string;
+      }
+    >;
+  };
   location: {
     eyebrow: string;
     heading: string;
@@ -274,9 +341,20 @@ export interface TranslationDictionary {
     description: string;
     quickLinksHeading: string;
     coreServicesHeading: string;
+    followUsHeading: string;
     legalEntityLabel: string;
     taxRegistrationLabel: string;
+    privacyNoticeLink: string;
     rightsReserved: string;
+  };
+  privacyModal: {
+    eyebrow: string;
+    heading: string;
+    closeLabel: string;
+    sections: Array<{
+      title: string;
+      body: string;
+    }>;
   };
   mobileDock: {
     call: string;

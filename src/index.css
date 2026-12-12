@@ -72,6 +72,12 @@
     font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
     letter-spacing: 0 !important;
   }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #E11D2A;
+    outline-offset: 2px;
+  }
 }
 
 /* Realistic 3D interlocking steel roller-shutter slats (Dark Mode) */

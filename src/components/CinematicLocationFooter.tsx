@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion';
+import { useState } from 'react';
 import { CONTACT_CONSTANTS, PRIMARY_SERVICES } from '../data/services';
+import { getActiveSocialLinks, type SocialPlatformId } from '../data/siteConfig';
 import { useLanguage } from '../i18n/LanguageContext';
+import { trackEvent } from '../utils/analytics';
 import { useTheme } from '../theme/ThemeContext';
 import { BrandLogo } from './BrandLogo';
+import { PrivacyNoticeModal } from './PrivacyNoticeModal';
 import {
   ArrowIcon,
   ClockIcon,
@@ -17,11 +21,44 @@ interface CinematicLocationFooterProps {
   onReplayIntro: () => void;
 }
 
+function SocialPlatformIcon({ id }: { id: SocialPlatformId }) {
+  switch (id) {
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" className="h-4 w-4">
+          <rect x="3" y="3" width="18" height="18" rx="5" />
+          <circle cx="12" cy="12" r="4" />
+          <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+          <path d="M13.5 21v-8.2h2.7l.4-3.2h-3.1V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.4H7.5v3.2h2.7V21h3.3z" />
+        </svg>
+      );
+    case 'tiktok':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+          <path d="M16.6 5.8A4.2 4.2 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .6 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.2 7.2 0 0 0 4.2 1.3V7.3a4.2 4.2 0 0 1-3.1-1.5z" />
+        </svg>
+      );
+    case 'youtube':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4">
+          <path d="M21.6 7.2a2.8 2.8 0 0 0-2-2C17.8 4.7 12 4.7 12 4.7s-5.8 0-7.6.5a2.8 2.8 0 0 0-2 2A29.4 29.4 0 0 0 2 12a29.4 29.4 0 0 0 .4 4.8 2.8 2.8 0 0 0 2 2c1.8.5 7.6.5 7.6.5s5.8 0 7.6-.5a2.8 2.8 0 0 0 2-2A29.4 29.4 0 0 0 22 12a29.4 29.4 0 0 0-.4-4.8zM10 15.2V8.8l5.2 3.2-5.2 3.2z" />
+        </svg>
+      );
+  }
+}
+
 export function CinematicLocationFooter({
   onReplayIntro,
 }: CinematicLocationFooterProps) {
   const { t, isRTL } = useLanguage();
   const { isDark } = useTheme();
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const socialLinks = getActiveSocialLinks();
   const currentYear = 2026;
 
   return (
@@ -139,19 +176,20 @@ export function CinematicLocationFooter({
                     <a
                       href={CONTACT_CONSTANTS.phoneHref}
                       dir="ltr"
+                      onClick={() => trackEvent('click_call', { location: 'location_card' })}
                       className="text-base font-extrabold text-[#0B0C0E] dark:text-white hover:text-[#E11D2A] tabular-nums"
                     >
-                      {t.brand.phoneDisplayLocal}
+                      {t.brand.phoneDisplayIntl}
                     </a>
                     <span className="text-slate-300 dark:text-slate-600">|</span>
                     <a
                       href={CONTACT_CONSTANTS.whatsappBaseUrl}
                       target="_blank"
                       rel="noreferrer"
-                      dir="ltr"
-                      className="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-[#E11D2A] dark:hover:text-white tabular-nums"
+                      onClick={() => trackEvent('click_whatsapp', { location: 'location_card' })}
+                      className="text-sm font-bold text-[#16A34A] dark:text-[#25D366] hover:underline"
                     >
-                      {t.brand.phoneDisplayIntl}
+                      {t.nav.whatsappUs}
                     </a>
                   </div>
                 </div>
@@ -168,6 +206,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.emailHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_email', { location: 'location_card' })}
                     className="mt-0.5 block truncate text-sm sm:text-base font-bold text-[#0B0C0E] dark:text-white hover:text-[#E11D2A]"
                   >
                     {t.brand.email}
@@ -181,6 +220,7 @@ export function CinematicLocationFooter({
                 href={CONTACT_CONSTANTS.googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('click_directions', { location: 'location_card' })}
                 className="inline-flex flex-1 min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#E11D2A] px-4 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#DC2626]"
               >
                 <span>{t.location.directionsCta}</span>
@@ -193,6 +233,7 @@ export function CinematicLocationFooter({
                 )}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'location_pin' })}
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-[#0B0C0E] hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white/12 px-4 text-xs sm:text-sm font-bold transition-colors"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
@@ -355,6 +396,11 @@ export function CinematicLocationFooter({
                     </a>
                   </li>
                   <li>
+                    <a href="#faq" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                      {t.nav.faq}
+                    </a>
+                  </li>
+                  <li>
                     <a href="#location" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.location}
                     </a>
@@ -404,6 +450,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.phoneHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_call', { location: 'footer' })}
                     className="font-semibold text-[#0B0C0E] dark:text-slate-200 hover:text-[#E11D2A] dark:hover:text-white tabular-nums"
                   >
                     {t.brand.phoneDisplayIntl}
@@ -414,6 +461,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.emailHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_email', { location: 'footer' })}
                     className="truncate font-medium text-[#0B0C0E] dark:text-slate-200 hover:text-[#E11D2A] dark:hover:text-white"
                   >
                     {t.brand.email}
@@ -421,11 +469,34 @@ export function CinematicLocationFooter({
                 </li>
               </ul>
 
+              {/* Official Social Media Links */}
+              {socialLinks.length > 0 && (
+                <div className="mt-6">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    {t.footer.followUsHeading}
+                  </p>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    {socialLinks.map((social) => (
+                      <a
+                        key={social.id}
+                        href={social.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`${t.brand.name} — ${social.label}`}
+                        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-700 transition-colors hover:border-[#E11D2A] hover:bg-[#E11D2A] hover:text-white dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-200 dark:hover:border-[#E11D2A] dark:hover:bg-[#E11D2A] dark:hover:text-white"
+                      >
+                        <SocialPlatformIcon id={social.id} />
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* Subtle Replay Preloader Intro Trigger */}
               <button
                 type="button"
                 onClick={onReplayIntro}
-                className="mt-6 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 hover:border-[#E11D2A] hover:text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#E11D2A] dark:hover:text-white px-4 text-xs font-bold transition-colors cursor-pointer"
+                className="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-slate-700 hover:border-[#E11D2A] hover:text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-[#E11D2A] dark:hover:text-white px-4 text-xs font-bold transition-colors cursor-pointer"
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="h-3.5 w-3.5 text-[#E11D2A]">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5" />
@@ -439,12 +510,26 @@ export function CinematicLocationFooter({
             <p>
               © {currentYear} {t.brand.name} — {t.brand.legalName}. {t.footer.rightsReserved}
             </p>
-            <p dir="ltr" className="tabular-nums text-slate-600 dark:text-slate-400">
-              {t.brand.poBox} • TRN: {CONTACT_CONSTANTS.trn}
-            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <button
+                type="button"
+                onClick={() => setPrivacyOpen(true)}
+                className="min-h-[36px] font-semibold text-slate-700 underline underline-offset-4 hover:text-[#E11D2A] dark:text-slate-300 dark:hover:text-white transition-colors cursor-pointer"
+              >
+                {t.footer.privacyNoticeLink}
+              </button>
+              <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
+                •
+              </span>
+              <p dir="ltr" className="tabular-nums text-slate-600 dark:text-slate-400">
+                {t.brand.poBox} • TRN: {CONTACT_CONSTANTS.trn}
+              </p>
+            </div>
           </div>
         </div>
       </footer>
+
+      <PrivacyNoticeModal open={privacyOpen} onClose={() => setPrivacyOpen(false)} />
     </div>
   );
 }

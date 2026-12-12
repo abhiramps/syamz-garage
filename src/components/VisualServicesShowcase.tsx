@@ -8,6 +8,7 @@ import {
   type PrimaryServiceConfig,
 } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
+import { trackEvent } from '../utils/analytics';
 import type { SelectableServiceId, ServiceCategory } from '../i18n/types';
 import {
   ArrowIcon,
@@ -144,6 +145,8 @@ export function VisualServicesShowcase({
                 <img
                   src={service.image}
                   alt={copy.title}
+                  width={1200}
+                  height={670}
                   loading="lazy"
                   decoding="async"
                   className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
@@ -335,6 +338,10 @@ export function VisualServicesShowcase({
                 <img
                   src={inspectedService.image}
                   alt={t.services.primaryItems[inspectedService.id].title}
+                  width={1200}
+                  height={670}
+                  loading="lazy"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#0B0C0E]/85 via-[#0B0C0E]/20 via-45% to-black/25 dark:from-[#0E1118]/90 dark:via-[#0E1118]/20 dark:to-black/25" />
@@ -404,6 +411,12 @@ export function VisualServicesShowcase({
                     )}`}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() =>
+                      trackEvent('click_whatsapp', {
+                        location: 'service_modal',
+                        service_id: inspectedService.id,
+                      })
+                    }
                     className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-5 text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />

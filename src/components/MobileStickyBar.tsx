@@ -1,6 +1,7 @@
 import { CONTACT_CONSTANTS } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PhoneIcon, WhatsAppIcon } from './ServiceIcons';
+import { trackEvent } from '../utils/analytics';
 
 /**
  * Ergonomic thumb-zone mobile sticky bar (hidden on md+ desktop viewports)
@@ -16,6 +17,7 @@ export function MobileStickyBar() {
       <div className="mx-auto grid max-w-md grid-cols-3 gap-2">
         <a
           href={CONTACT_CONSTANTS.phoneHref}
+          onClick={() => trackEvent('click_call', { location: 'mobile_dock' })}
           className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-slate-300 bg-slate-50 text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.06] dark:text-white px-2 text-xs font-bold transition-transform active:scale-[0.97]"
         >
           <PhoneIcon className="h-4 w-4 text-[#E11D2A] shrink-0" />
@@ -26,6 +28,7 @@ export function MobileStickyBar() {
           href={CONTACT_CONSTANTS.whatsappBaseUrl}
           target="_blank"
           rel="noreferrer"
+          onClick={() => trackEvent('click_whatsapp', { location: 'mobile_dock' })}
           className="flex min-h-[46px] items-center justify-center gap-1.5 rounded-xl border border-emerald-600/30 bg-emerald-500/10 text-emerald-900 dark:border-[#25D366]/35 dark:bg-[#25D366]/15 dark:text-white px-2 text-xs font-bold transition-transform active:scale-[0.97]"
         >
           <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366] shrink-0" />

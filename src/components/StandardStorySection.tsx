@@ -188,6 +188,8 @@ function DesktopStoryTrack({ onSelectDivision }: StandardStorySectionProps) {
                     <img
                       src={step.image}
                       alt={t.services.primaryItems[step.id].storyTitle}
+                      width={1200}
+                      height={670}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover"
@@ -287,6 +289,8 @@ export function StandardStorySection({ onSelectDivision }: StandardStorySectionP
                     <img
                       src={step.image}
                       alt={copy.storyTitle}
+                      width={1200}
+                      height={670}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-cover"

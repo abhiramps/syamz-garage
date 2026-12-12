@@ -32,7 +32,7 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     id: 'mechanical',
     code: '01',
     category: 'mechanical',
-    image: '/images/showroom/story-mechanical.jpg',
+    image: '/images/showroom/story-mechanical.webp',
     relatedCapabilities: ['diagnostics', 'electrical', 'brakes'],
     featured: true,
   },
@@ -40,29 +40,35 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     id: 'car-wash',
     code: '02',
     category: 'wash-detailing',
-    image: '/images/showroom/story-steam-wash.jpg',
+    image: '/images/showroom/story-steam-wash.webp',
     relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'auto-painting',
     code: '03',
     category: 'body-paint',
-    image: '/images/showroom/story-painting.jpg',
+    image: '/images/showroom/story-painting.webp',
     relatedCapabilities: ['denting'],
   },
   {
     id: 'detailing',
     code: '04',
     category: 'wash-detailing',
-    image: '/images/showroom/story-detailing.jpg',
+    image: '/images/showroom/story-detailing.webp',
     relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'maintenance',
     code: '05',
     category: 'maintenance',
-    image: '/images/showroom/story-maintenance.jpg',
-    relatedCapabilities: ['oil-change', 'ac-service', 'tyres', 'alignment'],
+    image: '/images/showroom/story-maintenance.webp',
+    relatedCapabilities: [
+      'oil-change',
+      'ac-service',
+      // Temporarily disabled — coming soon:
+      // 'tyres',
+      // 'alignment',
+    ],
   },
 ];
 
@@ -86,9 +92,10 @@ export const SECONDARY_CAPABILITIES: SecondaryCapabilityConfig[] = [
   { id: 'ac-service', parentCategory: 'maintenance' },
   { id: 'electrical', parentCategory: 'mechanical' },
   { id: 'diagnostics', parentCategory: 'mechanical' },
-  { id: 'tyres', parentCategory: 'maintenance' },
+  // Temporarily disabled — coming soon:
+  // { id: 'tyres', parentCategory: 'maintenance' },
   { id: 'brakes', parentCategory: 'mechanical' },
-  { id: 'alignment', parentCategory: 'maintenance' },
+  // { id: 'alignment', parentCategory: 'maintenance' },
 ];
 
 export interface HeroSlideConfig {
@@ -99,26 +106,26 @@ export interface HeroSlideConfig {
 export const HERO_CAROUSEL_SLIDES: HeroSlideConfig[] = [
   {
     id: 'mechanical',
-    image: '/images/showroom/hero-workshop-mechanical.jpg',
+    image: '/images/showroom/hero-workshop-mechanical.webp',
   },
   {
     id: 'showroom',
-    image: '/images/showroom/hero-showroom.jpg',
+    image: '/images/showroom/hero-showroom.webp',
   },
   {
     id: 'detailing',
-    image: '/images/showroom/hero-workshop-detailing.jpg',
+    image: '/images/showroom/hero-workshop-detailing.webp',
   },
   {
     id: 'electrical',
-    image: '/images/showroom/hero-workshop-electrical.jpg',
+    image: '/images/showroom/hero-workshop-electrical.webp',
   },
 ];
 
 export const SHOWROOM_MEDIA = {
-  hero: '/images/showroom/hero-showroom.jpg',
-  compareBefore: '/images/showroom/compare-before.jpg',
-  compareAfter: '/images/showroom/compare-after.jpg',
+  hero: '/images/showroom/hero-showroom.webp',
+  compareBefore: '/images/showroom/compare-before.webp',
+  compareAfter: '/images/showroom/compare-after.webp',
 } as const;
 
 export const CONTACT_CONSTANTS = {

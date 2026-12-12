@@ -2,14 +2,15 @@ import type { TranslationDictionary } from './types';
 
 export const en: TranslationDictionary = {
   meta: {
-    pageTitle: 'SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11',
+    pageTitle: 'SyamZ Garage® | Car Repair & Auto Services in Sharjah, UAE',
     metaDescription:
-      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp 055 541 6655.',
+      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp +971 55 541 6655.',
     langSwitchLabel: 'Switch language to Arabic',
     themeSwitchToLight: 'Switch to Light Mode',
     themeSwitchToDark: 'Switch to Dark Mode',
     lightModeLabel: 'Light Mode',
     darkModeLabel: 'Dark Mode',
+    skipToContent: 'Skip to main content',
   },
   preloader: {
     bayTag: 'SHARJAH · INDUSTRIAL AREA 11',
@@ -29,21 +30,22 @@ export const en: TranslationDictionary = {
     addressLine1: 'Industrial Area 11, Sharjah, U.A.E.',
     landmark: 'Opp. Industrial Area Police Station',
     poBox: 'P.O. Box: 20151, Sharjah - U.A.E.',
-    phoneDisplayLocal: '055 541 6655',
-    phoneDisplayIntl: '+971 555 41 66 55',
+    phoneDisplayLocal: '+971 55 541 6655',
+    phoneDisplayIntl: '+971 55 541 6655',
     email: 'tagarageshj@gmail.com',
     trnLabel: 'TRN',
     trnNumber: '104839620200003',
-    scheduleSummary: 'Saturday – Thursday',
+    scheduleSummary: 'Open Daily (7 Days) · 8:00 AM – 9:00 PM',
     scheduleDetail: 'Call or WhatsApp to confirm immediate bay availability',
   },
   nav: {
     standard: 'How We Work',
     services: 'Services',
     transformations: 'Before & After',
+    faq: 'FAQs',
     location: 'Find Us',
     bookService: 'Book a Visit',
-    callWorkshop: '055 541 6655',
+    callWorkshop: '+971 55 541 6655',
     whatsappUs: 'WhatsApp',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
@@ -55,8 +57,8 @@ export const en: TranslationDictionary = {
     description:
       'Repairs, painting, polishing, washing and servicing, all in one place. Tell us what’s wrong, get a clear price before we start, and drive away happy. We’re opposite the Industrial Area Police Station.',
     primaryCta: 'Book a Visit',
-    whatsappCta: 'WhatsApp +971 555 41 66 55',
-    callCta: 'Call 055 541 6655',
+    whatsappCta: 'WhatsApp +971 55 541 6655',
+    callCta: 'Call +971 55 541 6655',
     scrollCue: 'SCROLL DOWN',
     carousel: {
       regionLabel: 'Photos of our workshop',
@@ -86,7 +88,7 @@ export const en: TranslationDictionary = {
       location: 'Industrial Area 11, Sharjah',
       facility: 'Mechanics, Paint & Detailing',
       trn: 'TRN: 104839620200003',
-      schedule: 'Open Sat – Thu',
+      schedule: 'Open Daily · 8 AM – 9 PM',
     },
   },
   story: {
@@ -108,7 +110,8 @@ export const en: TranslationDictionary = {
       mechanical: 'Repairs',
       'wash-detailing': 'Wash & Detailing',
       'body-paint': 'Paint & Dents',
-      maintenance: 'Servicing & Tyres',
+      // maintenance: 'Servicing & Tyres', // Temporarily updated while Tyres & Alignment are coming soon
+      maintenance: 'Servicing & AC',
     },
     inspectCta: 'See Details',
     selectServiceCta: 'Add to Booking',
@@ -122,7 +125,7 @@ export const en: TranslationDictionary = {
     },
     primaryItems: {
       mechanical: {
-        title: 'Mechanical Repair',
+        title: 'Mechanical Repairs',
         badge: 'Engine • Brakes • Diagnostics',
         summary:
           'Engine, brakes, suspension and electrical faults, found and fixed properly.',
@@ -138,7 +141,7 @@ export const en: TranslationDictionary = {
         ],
       },
       'car-wash': {
-        title: 'Car Wash & Steam Wash',
+        title: 'Car Wash & Steam Cleaning',
         badge: 'Outside • Inside • Steam Clean',
         summary:
           'A proper wash outside, and a steam clean inside that gets the dirt out for good.',
@@ -154,7 +157,7 @@ export const en: TranslationDictionary = {
         ],
       },
       'auto-painting': {
-        title: 'Auto Painting & Denting',
+        title: 'Auto Body Repair & Painting',
         badge: 'Body Repair • Colour Matching',
         summary:
           'Dents pulled out, panels repaired and sprayed in a colour that matches yours.',
@@ -170,7 +173,7 @@ export const en: TranslationDictionary = {
         ],
       },
       detailing: {
-        title: 'Detailing & Polish',
+        title: 'Car Detailing & Polishing',
         badge: 'Paint Polish • Interior Care',
         summary:
           'Machine polishing to remove swirl marks, plus protection that keeps the shine.',
@@ -186,24 +189,30 @@ export const en: TranslationDictionary = {
         ],
       },
       maintenance: {
-        title: 'Maintenance & Oil Change',
-        badge: 'Regular Service • AC • Alignment',
+        title: 'Periodic Maintenance & Oil Change',
+        // badge: 'Regular Service • AC • Alignment',
+        badge: 'Regular Service • Oil • AC',
+        // summary: 'Oil changes, filters, AC, tyres and wheel alignment to keep you running smoothly.',
         summary:
-          'Oil changes, filters, AC, tyres and wheel alignment to keep you running smoothly.',
+          'Oil changes, filters, fluid checks and AC servicing to keep you running smoothly.',
         storyTitle: 'Keep it running',
+        // storySubtitle: 'Oil, filters, AC, tyres and alignment, so the little things never turn into big bills.',
         storySubtitle:
-          'Oil, filters, AC, tyres and alignment, so the little things never turn into big bills.',
-        storyMetric: 'Oil, AC, tyres and alignment',
+          'Oil, filters, fluids and AC checks, so the little things never turn into big bills.',
+        // storyMetric: 'Oil, AC, tyres and alignment',
+        storyMetric: 'Oil, filters, fluids and AC',
         highlights: [
           'Engine oil, oil filter, air and cabin filters',
           'Safety check and fluid top-up',
           'AC gas refill, compressor and cooling check',
-          'Tyre fitting, balancing and wheel alignment',
+          // Temporarily disabled — coming soon:
+          // 'Tyre fitting, balancing and wheel alignment',
         ],
       },
     },
     secondaryEyebrow: 'MORE WE DO',
-    secondaryHeading: 'Nine jobs we do every day',
+    // secondaryHeading: 'Nine jobs we do every day',
+    secondaryHeading: 'Jobs we do every day',
     secondarySubheading: 'Tap any job to add it to your booking.',
     addCapabilityHint: 'Tap to add to your booking',
     secondaryItems: {
@@ -220,11 +229,11 @@ export const en: TranslationDictionary = {
         subtitle: 'Dents and body damage repaired',
       },
       'ac-service': {
-        title: 'AC Service',
+        title: 'Car AC Service & Repair',
         subtitle: 'Leak check, gas refill, colder cabin',
       },
       electrical: {
-        title: 'Electrical',
+        title: 'Auto Electrical',
         subtitle: 'Battery, alternator, wiring and sensors',
       },
       diagnostics: {
@@ -232,40 +241,123 @@ export const en: TranslationDictionary = {
         subtitle: 'Find out why that warning light is on',
       },
       tyres: {
-        title: 'Tyres',
+        title: 'Tyre Services',
         subtitle: 'New tyres, rotation and pressure checks',
       },
       brakes: {
-        title: 'Brakes',
+        title: 'Brake Service & Repair',
         subtitle: 'Pads, discs and brake fluid',
       },
       alignment: {
-        title: 'Wheel Alignment & Balancing',
+        title: '3D Wheel Alignment & Balancing',
         subtitle: 'Fixes steering pull and shaky wheels',
       },
     },
   },
   comparison: {
-    eyebrow: 'BEFORE & AFTER',
-    heading: 'Bring dull paint back to life',
+    eyebrow: 'BEFORE & AFTER · OUR WORK',
+    heading: 'See the difference we deliver',
     subheading:
-      'Drag the slider to see the difference. Same car, same paint: swirl marks and sun haze on one side, deep shine on the other.',
+      'Switch between completed jobs and drag the slider to compare. Sample previews are shown below and will be updated with approved customer projects.',
     beforeLabel: 'BEFORE',
     beforeSublabel: 'Swirl marks & faded paint',
     afterLabel: 'AFTER',
     afterSublabel: 'After our polish',
     dragHint: 'Drag to compare, or use the arrow keys',
+    sampleBadge: 'Sample Preview',
     presets: {
       before: 'Before',
       split: 'Half & half',
       after: 'After',
     },
     bookDetailingCta: 'Book a Polish',
+    bookSimilarCta: 'Book This Service',
     highlights: [
       'Swirl marks and light scratches polished out',
       'Colour looks deeper in strong sunlight',
       'Sealed to help it stay glossy',
     ],
+    pairs: {
+      'paint-correction': {
+        tabLabel: 'Paint Correction',
+        title: 'Multi-Stage Paint Correction & Gloss Seal',
+        beforeSublabel: 'Swirl marks & sun haze',
+        afterSublabel: 'Deep mirror-gloss finish',
+        highlights: [
+          'Swirl marks and light scratches polished out',
+          'Colour looks deeper in strong UAE sunlight',
+          'Sealed to help protect clear-coat gloss',
+        ],
+      },
+      'body-respray': {
+        tabLabel: 'Body & Paint',
+        title: 'Panel Repair & Oven Colour-Matched Respray',
+        beforeSublabel: 'Body panel prep & priming',
+        afterSublabel: 'OEM colour-matched finish',
+        highlights: [
+          'Panel denting and surface alignment before paint',
+          'Computerised OEM colour matching to paint code',
+          'Dust-controlled booth bake for smooth clear coat',
+        ],
+      },
+      'steam-restoration': {
+        tabLabel: 'Steam & Interior',
+        title: 'Deep Steam Wash & Cabin Detailing',
+        beforeSublabel: 'Dusty trims & engine bay',
+        afterSublabel: 'Sanitised cabin & dressed finish',
+        highlights: [
+          'High-temperature steam cleaning for seats and vents',
+          'Safe engine bay degrease and trim dressing',
+          'Hand-dried microfibre finish with zero swirl marks',
+        ],
+      },
+    },
+  },
+  gallery: {
+    eyebrow: 'WORKSHOP SHOWCASE',
+    heading: 'Photos & videos from the bays',
+    subheading:
+      'Explore sample photos and short clips of our detailing, painting, mechanical, and wash divisions. Real customer vehicles are shared only with consent and concealed plates.',
+    sampleBadge: 'Sample Preview',
+    photoBadge: 'Photo',
+    videoBadge: 'Video',
+    filters: {
+      all: 'All Work',
+      photo: 'Photos',
+      video: 'Videos',
+    },
+    playVideoHint: 'Play workshop clip',
+    viewPhotoHint: 'Inspect full photo',
+    bookSimilarCta: 'Book Similar Work',
+    closeLabel: 'Close gallery preview',
+    prevLabel: 'Previous item',
+    nextLabel: 'Next item',
+    items: {
+      'work-detailing-reel': {
+        title: 'Paint Correction & Polish Reel',
+        caption: 'Short before-to-after polish preview from our detailing bay.',
+      },
+      'work-paint-booth-reel': {
+        title: 'Spray Booth Refinishing Clip',
+        caption: 'Panel prep to oven-baked clear-coat gloss transition.',
+      },
+      'work-ceramic-gloss': {
+        title: 'Protective Film & Gloss Finish',
+        caption: 'Precision panel polishing and UV protection for Sharjah heat.',
+      },
+      'work-engine-overhaul': {
+        title: 'Mechanical Bay Inspection',
+        caption: 'Engine, suspension, and brake diagnostics on the hydraulic lift.',
+      },
+      'work-steam-sanitization': {
+        title: 'Thermal Steam Wash & Cabin Care',
+        caption: 'Snow-foam wash paired with interior steam sanitization.',
+      },
+      'work-body-panel-finish': {
+        title: 'Completed Bodywork Delivery',
+        caption: 'Final inspection under showroom lighting before handover.',
+      },
+    },
   },
   whyChoose: {
     eyebrow: 'WHY SYAMZ GARAGE®',
@@ -317,7 +409,7 @@ export const en: TranslationDictionary = {
     ],
     directAssistanceTitle: 'In a hurry?',
     directAssistanceText:
-      'Call or WhatsApp +971 555 41 66 55 and we’ll tell you what we can fit in today.',
+      'Call or WhatsApp +971 55 541 6655 and we’ll tell you what we can fit in today.',
     fields: {
       vehicleSection: 'Your car',
       vehicleMake: 'Make',
@@ -346,7 +438,10 @@ export const en: TranslationDictionary = {
       notes: 'Anything we should know? (optional)',
       notesPlaceholder: 'A warning light, a strange noise, a scratch to fix…',
     },
-    submitButton: 'Send My Request',
+    submitButton: 'Send Appointment Request',
+    requestNotice:
+      'Appointment request only — your slot is confirmed once our workshop team replies via WhatsApp or phone.',
+    dateFormatHint: 'UAE time (GMT+4)',
     selectedCountLabel: 'selected',
     errors: {
       requiredMake: 'What make is your car?',
@@ -358,10 +453,10 @@ export const en: TranslationDictionary = {
       invalidPhone: 'That phone number doesn’t look right. Please check it.',
     },
     confirmation: {
-      badge: 'ALMOST DONE · SYAMZ GARAGE®',
-      heading: 'You’re nearly done',
+      badge: 'APPOINTMENT REQUEST · SYAMZ GARAGE®',
+      heading: 'Request ready — confirm with our team',
       message:
-        'Here’s your reference. Send it to us on WhatsApp and our team will confirm your slot.',
+        'This is an appointment request, not a confirmed slot yet. Send your reference on WhatsApp or Email and our team will confirm bay availability.',
       referenceLabel: 'Reference',
       vehicleLabel: 'Car',
       servicesLabel: 'Services',
@@ -370,6 +465,48 @@ export const en: TranslationDictionary = {
       whatsappSendCta: 'Send on WhatsApp',
       emailSendCta: 'Send by Email',
       resetCta: 'Book Another Car',
+    },
+  },
+  faq: {
+    eyebrow: 'COMMON QUESTIONS',
+    heading: 'Frequently asked questions',
+    subheading:
+      'Quick answers about our hours, booking requests, estimates, and workshop location in Sharjah.',
+    ctaTitle: 'Still have a question?',
+    ctaSubtitle:
+      'Message or call our reception team directly and we will help you right away.',
+    ctaWhatsapp: 'Ask on WhatsApp',
+    items: {
+      'working-hours': {
+        question: 'What are your working days and hours?',
+        answer:
+          'SyamZ Garage® is open daily, 7 days a week, from 8:00 AM to 9:00 PM. You can call or WhatsApp +971 55 541 6655 before visiting to confirm immediate bay availability.',
+      },
+      'booking-confirmation': {
+        question: 'Is my appointment confirmed immediately when I submit the form?',
+        answer:
+          'Submitting the form creates an appointment request with a reference code that you send to us via WhatsApp or Email. Your time slot is confirmed once our workshop team replies to verify bay availability.',
+      },
+      'estimates-pricing': {
+        question: 'Will I receive a clear estimate before any work starts?',
+        answer:
+          'Yes. We inspect or scan your vehicle first and confirm the scope of work and cost with you before starting any repair, painting, or detailing job.',
+      },
+      'service-duration': {
+        question: 'How long does a typical service or repair take?',
+        answer:
+          'Routine jobs such as oil changes, car wash, steam cleaning, and computer diagnostics are usually completed the same day. Auto painting, bodywork, and major mechanical repairs depend on parts and curing time — we will give you a clear timeframe after inspection.',
+      },
+      'location-landmarks': {
+        question: 'Where is SyamZ Garage® located in Sharjah?',
+        answer:
+          'We are in Industrial Area 11, Sharjah, U.A.E., directly opposite the Industrial Area Police Station (P.O. Box: 20151). Tap “Get Directions” below or ask us on WhatsApp for our live location pin.',
+      },
+      'services-offered': {
+        question: 'What services do you provide under one roof?',
+        answer:
+          'We handle mechanical repairs, computer diagnostics, auto electrical and brake servicing, car wash and thermal steam cleaning, auto body repair and oven painting, multi-stage detailing and polishing, and periodic maintenance including oil changes and Car AC servicing.',
+      },
     },
   },
   location: {
@@ -394,9 +531,38 @@ export const en: TranslationDictionary = {
       'Car repair, painting, polishing, car wash and servicing in Industrial Area 11, Sharjah, U.A.E.',
     quickLinksHeading: 'Quick Links',
     coreServicesHeading: 'Our Services',
+    followUsHeading: 'Follow Us',
     legalEntityLabel: 'Company',
     taxRegistrationLabel: 'Tax Registration (TRN)',
+    privacyNoticeLink: 'Privacy Notice',
     rightsReserved: 'All rights reserved.',
+  },
+  privacyModal: {
+    eyebrow: 'UAE PRIVACY NOTICE',
+    heading: 'How SyamZ Garage® handles your information',
+    closeLabel: 'Close privacy notice',
+    sections: [
+      {
+        title: '1. Who We Are',
+        body: 'This website is operated by Tareeq Al Fakhr Auto Maintenance L.L.C. (SyamZ Garage®), Industrial Area 11, Opp. Industrial Area Police Station, P.O. Box: 20151, Sharjah, U.A.E. (TRN: 104839620200003).',
+      },
+      {
+        title: '2. Appointment & Enquiry Information',
+        body: 'When you fill out the booking request form, your vehicle details, preferred date, name, and phone number are formatted on your device so you can send them directly to our team via WhatsApp or Email. We do not store your form submission on a third-party database.',
+      },
+      {
+        title: '3. Workshop Photos, Videos & Number Plates',
+        body: 'Real customer vehicle photos and videos are published in our gallery only with customer consent, and vehicle number plates are concealed to protect owner privacy.',
+      },
+      {
+        title: '4. Local Preferences & Analytics',
+        body: 'We use your browser’s local storage solely to remember your language (English/Arabic) and display theme (Light/Dark). Where enabled, anonymised Google Analytics 4 (GA4) events measure aggregated page views and contact button clicks.',
+      },
+      {
+        title: '5. Contact for Privacy Requests',
+        body: 'To request removal of a vehicle photo or ask questions about your information, email tagarageshj@gmail.com or call/WhatsApp +971 55 541 6655.',
+      },
+    ],
   },
   mobileDock: {
     call: 'Call',
