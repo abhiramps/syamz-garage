@@ -132,12 +132,12 @@ export const CONTACT_CONSTANTS = {
   phoneE164: '+971555416655',
   phoneHref: 'tel:+971555416655',
   whatsappBaseUrl: 'https://wa.me/971555416655',
-  email: 'tagarageshj@gmail.com',
-  emailHref: 'mailto:tagarageshj@gmail.com',
+  email: 'syamzgarageuae@gmail.com',
+  emailHref: 'mailto:syamzgarageuae@gmail.com',
   trn: '104839620200003',
   poBoxNumber: '20151',
   googleMapsDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Industrial+Area+Police+Station+Industrial+Area+11+Sharjah+UAE',
+    'https://www.google.com/maps/dir/?api=1&destination=25.301495%2C55.428600',
   googleMapsEmbedUrl:
-    'https://maps.google.com/maps?q=Industrial%20Area%20Police%20Station,%20Industrial%20Area%2011,%20Sharjah,%20UAE&t=m&z=15&ie=UTF8&iwloc=&output=embed',
+    'https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d1803.4!2d55.428600!3d25.301495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMjXCsDE4JzA1LjQiTiA1NcKwMjUnNDMuMCJF!5e0!3m2!1sen!2sae!4v1700000000000!5m2!1sen!2sae',
 } as const;

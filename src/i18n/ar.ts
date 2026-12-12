@@ -32,7 +32,7 @@ export const ar: TranslationDictionary = {
     poBox: 'ص.ب: 20151، الشارقة - إ.ع.م',
     phoneDisplayLocal: '+971 55 541 6655',
     phoneDisplayIntl: '+971 55 541 6655',
-    email: 'tagarageshj@gmail.com',
+    email: 'syamzgarageuae@gmail.com',
     trnLabel: 'الرقم الضريبي (TRN)',
     trnNumber: '104839620200003',
     scheduleSummary: 'مفتوح يومياً (7 أيام) · 8:00 صباحاً – 9:00 مساءً',
@@ -560,7 +560,7 @@ export const ar: TranslationDictionary = {
       },
       {
         title: '5. التواصل لطلبات الخصوصية',
-        body: 'لطلب إزالة أي صورة لسيارتك أو للاستفسار حول بياناتك، راسلنا على tagarageshj@gmail.com أو تواصل عبر الاتصال/واتساب على +971 55 541 6655.',
+        body: 'لطلب إزالة أي صورة لسيارتك أو للاستفسار حول بياناتك، راسلنا على syamzgarageuae@gmail.com أو تواصل عبر الاتصال/واتساب على +971 55 541 6655.',
       },
     ],
   },

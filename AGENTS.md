@@ -34,7 +34,7 @@ The repository intentionally maintains **two distinct visual versions** across G
   - Standardised display: `+971 55 541 6655`
   - `tel:` link: `tel:+971555416655`
   - WhatsApp link: `https://wa.me/971555416655`
-- **Official Email:** `tagarageshj@gmail.com` (`mailto:tagarageshj@gmail.com`)
+- **Official Email:** `syamzgarageuae@gmail.com` (`mailto:syamzgarageuae@gmail.com`)
 - **UAE Tax Registration Number (TRN):** `104839620200003`
 - **Confirmed Business Hours:** `Open Daily (7 Days) · 8:00 AM – 9:00 PM` (Arabic: `مفتوح يومياً (7 أيام) · 8:00 صباحاً – 9:00 مساءً`) — *"Call or WhatsApp to confirm immediate bay availability"*.
 
@@ -129,7 +129,7 @@ All service IDs are strongly typed in `src/i18n/types.ts` and configured in `src
   `oil-change`, `steam-wash`, `denting`, `ac-service`, `electrical`, `diagnostics`, `tyres`, `brakes`, `alignment`
 
 ### Booking Flow Behavior
-The site is a static Vite frontend with no backend database. Submitting the booking form validates all required fields, produces a localized confirmation summary with a reference code (`SYZ-XXXX`), and provides one-tap **WhatsApp** (`https://wa.me/971555416655?text=...`) and **Email** (`mailto:tagarageshj@gmail.com?...`) links pre-filled in the active language.
+The site is a static Vite frontend with no backend database. Submitting the booking form validates all required fields, produces a localized confirmation summary with a reference code (`SYZ-XXXX`), and provides one-tap **WhatsApp** (`https://wa.me/971555416655?text=...`) and **Email** (`mailto:syamzgarageuae@gmail.com?...`) links pre-filled in the active language.
 
 ---
 

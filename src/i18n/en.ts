@@ -32,7 +32,7 @@ export const en: TranslationDictionary = {
     poBox: 'P.O. Box: 20151, Sharjah - U.A.E.',
     phoneDisplayLocal: '+971 55 541 6655',
     phoneDisplayIntl: '+971 55 541 6655',
-    email: 'tagarageshj@gmail.com',
+    email: 'syamzgarageuae@gmail.com',
     trnLabel: 'TRN',
     trnNumber: '104839620200003',
     scheduleSummary: 'Open Daily (7 Days) · 8:00 AM – 9:00 PM',
@@ -560,7 +560,7 @@ export const en: TranslationDictionary = {
       },
       {
         title: '5. Contact for Privacy Requests',
-        body: 'To request removal of a vehicle photo or ask questions about your information, email tagarageshj@gmail.com or call/WhatsApp +971 55 541 6655.',
+        body: 'To request removal of a vehicle photo or ask questions about your information, email syamzgarageuae@gmail.com or call/WhatsApp +971 55 541 6655.',
       },
     ],
   },

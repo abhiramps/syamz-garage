@@ -55,7 +55,7 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
       `${SITE_ORIGIN}/images/showroom/hero-showroom.webp`,
     ],
     telephone: '+971555416655',
-    email: 'tagarageshj@gmail.com',
+    email: 'syamzgarageuae@gmail.com',
     taxID: '104839620200003',
     address: {
       '@type': 'PostalAddress',
@@ -67,8 +67,8 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
     },
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 25.3029,
-      longitude: 55.4192,
+      latitude: 25.301495,
+      longitude: 55.4286,
     },
     currenciesAccepted: 'AED',
     openingHours: 'Mo-Su 08:00-21:00',
@@ -99,12 +99,12 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
       },
     ],
     hasMap:
-      'https://www.google.com/maps/search/?api=1&query=Industrial+Area+Police+Station+Industrial+Area+11+Sharjah+UAE',
+      'https://www.google.com/maps/search/?api=1&query=25.301495%2C55.428600',
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+971555416655',
       contactType: 'customer service',
-      email: 'tagarageshj@gmail.com',
+      email: 'syamzgarageuae@gmail.com',
       availableLanguage: ['English', 'Arabic'],
       areaServed: 'AE',
     },
