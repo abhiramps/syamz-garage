@@ -52,8 +52,8 @@ export const en: TranslationDictionary = {
   },
   hero: {
     eyebrow: 'COMPLETE AUTO CARE · INDUSTRIAL AREA 11, SHARJAH',
-    headlineTop: 'Complete Automotive Care',
-    headlineBottom: 'in Sharjah',
+    headlineTop: 'ONE GARAGE.',
+    headlineBottom: 'EVERYTHING YOUR CAR NEEDS.',
     description:
       'Repairs, painting, polishing, washing and servicing, all in one place. Tell us what’s wrong, get a clear price before we start, and drive away happy. We’re opposite the Industrial Area Police Station.',
     primaryCta: 'Book a Visit',
