@@ -4,12 +4,13 @@ export const ar: TranslationDictionary = {
   meta: {
     pageTitle: 'سيامز مرآب | SyamZ Garage® — عناية متكاملة بالسيارات في الشارقة',
     metaDescription:
-      'سيامز مرآب (طريق الفخر لصيانة السيارات ذ.م.م | Tareeq Al Fakhr Auto Maintenance L.L.C.) — إصلاح السيارات، الصبغ والسمكرة، التلميع، الغسيل بالبخار والصيانة الدورية في المنطقة الصناعية 11، الشارقة، الإمارات. اتصل أو واتساب 055 541 6655.',
+      'سيامز مرآب (طريق الفخر لصيانة السيارات ذ.م.م | Tareeq Al Fakhr Auto Maintenance L.L.C.) — إصلاح السيارات، الصبغ والسمكرة، التلميع، الغسيل بالبخار والصيانة الدورية في المنطقة الصناعية 11، الشارقة، الإمارات. اتصل أو واتساب +971 55 541 6655.',
     langSwitchLabel: 'التبديل إلى اللغة الإنجليزية',
     themeSwitchToLight: 'التبديل إلى الوضع النهاري',
     themeSwitchToDark: 'التبديل إلى الوضع الداكن',
     lightModeLabel: 'الوضع النهاري',
     darkModeLabel: 'الوضع الداكن',
+    skipToContent: 'تخطي إلى المحتوى الرئيسي',
   },
   preloader: {
     bayTag: 'المنطقة الصناعية 11 · الشارقة',
@@ -29,8 +30,8 @@ export const ar: TranslationDictionary = {
     addressLine1: 'المنطقة الصناعية 11، الشارقة، الإمارات العربية المتحدة',
     landmark: 'مقابل مركز شرطة المنطقة الصناعية',
     poBox: 'ص.ب: 20151، الشارقة - إ.ع.م',
-    phoneDisplayLocal: '055 541 6655',
-    phoneDisplayIntl: '+971 555 41 66 55',
+    phoneDisplayLocal: '+971 55 541 6655',
+    phoneDisplayIntl: '+971 55 541 6655',
     email: 'tagarageshj@gmail.com',
     trnLabel: 'الرقم الضريبي (TRN)',
     trnNumber: '104839620200003',
@@ -43,20 +44,20 @@ export const ar: TranslationDictionary = {
     transformations: 'قبل وبعد',
     location: 'موقعنا',
     bookService: 'احجز زيارتك',
-    callWorkshop: '055 541 6655',
+    callWorkshop: '+971 55 541 6655',
     whatsappUs: 'واتساب',
     menuOpen: 'فتح القائمة',
     menuClose: 'إغلاق القائمة',
   },
   hero: {
     eyebrow: 'عناية متكاملة بالسيارات · المنطقة الصناعية 11، الشارقة',
-    headlineTop: 'ورشة واحدة.',
-    headlineBottom: 'وكل ما تحتاجه سيارتك.',
+    headlineTop: 'عناية متكاملة بالسيارات',
+    headlineBottom: 'في الشارقة',
     description:
       'إصلاح وصبغ وتلميع وغسيل وصيانة دورية في مكان واحد. أخبرنا بالمشكلة، وتعرف السعر قبل أن نبدأ، وتستلم سيارتك وأنت مرتاح. نحن مقابل مركز شرطة المنطقة الصناعية.',
     primaryCta: 'احجز زيارتك',
-    whatsappCta: 'واتساب +971 555 41 66 55',
-    callCta: 'اتصل 055 541 6655',
+    whatsappCta: 'واتساب +971 55 541 6655',
+    callCta: 'اتصل +971 55 541 6655',
     scrollCue: 'مرّر للأسفل',
     carousel: {
       regionLabel: 'صور من ورشتنا',
@@ -317,7 +318,7 @@ export const ar: TranslationDictionary = {
     ],
     directAssistanceTitle: 'مستعجل؟',
     directAssistanceText:
-      'اتصل أو راسلنا عبر واتساب على +971 555 41 66 55 ونخبرك بما نستطيع إنجازه اليوم.',
+      'اتصل أو راسلنا عبر واتساب على +971 55 541 6655 ونخبرك بما نستطيع إنجازه اليوم.',
     fields: {
       vehicleSection: 'سيارتك',
       vehicleMake: 'الماركة',
@@ -346,7 +347,10 @@ export const ar: TranslationDictionary = {
       notes: 'هل هناك ما يجب أن نعرفه؟ (اختياري)',
       notesPlaceholder: 'لمبة تنبيه، صوت غريب، خدش يحتاج إصلاحاً…',
     },
-    submitButton: 'أرسل طلبي',
+    submitButton: 'إرسال طلب الموعد',
+    requestNotice:
+      'هذا طلب موعد فقط — يتم تأكيد الموعد بعد تواصل فريق الورشة معك عبر واتساب أو الهاتف.',
+    dateFormatHint: 'بتوقيت الإمارات (GMT+4)',
     selectedCountLabel: 'تم اختيارها',
     errors: {
       requiredMake: 'ما ماركة سيارتك؟',
@@ -358,10 +362,10 @@ export const ar: TranslationDictionary = {
       invalidPhone: 'رقم الهاتف غير صحيح. تأكد منه من فضلك.',
     },
     confirmation: {
-      badge: 'اقتربت من الانتهاء · سيامز مرآب',
-      heading: 'اقتربت من الانتهاء',
+      badge: 'طلب موعد · سيامز مرآب',
+      heading: 'طلبك جاهز — أكّده مع فريقنا',
       message:
-        'هذا رقمك المرجعي. أرسله إلينا عبر واتساب وسيؤكد لك فريقنا الموعد.',
+        'هذا طلب موعد وليس حجزاً مؤكداً بعد. أرسل رقمك المرجعي عبر واتساب أو البريد الإلكتروني ليؤكد لك فريقنا توفر المسار.',
       referenceLabel: 'الرقم المرجعي',
       vehicleLabel: 'السيارة',
       servicesLabel: 'الخدمات',

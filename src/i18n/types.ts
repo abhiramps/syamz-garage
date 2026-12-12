@@ -72,6 +72,7 @@ export interface TranslationDictionary {
     themeSwitchToDark: string;
     lightModeLabel: string;
     darkModeLabel: string;
+    skipToContent: string;
   };
   preloader: {
     bayTag: string;
@@ -230,6 +231,8 @@ export interface TranslationDictionary {
       notesPlaceholder: string;
     };
     submitButton: string;
+    requestNotice: string;
+    dateFormatHint: string;
     selectedCountLabel: string;
     errors: {
       requiredMake: string;

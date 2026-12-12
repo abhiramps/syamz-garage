@@ -31,8 +31,7 @@ The repository intentionally maintains **two distinct visual versions** across G
 - **Key Landmark:** `Opp. Industrial Area Police Station` (Arabic: `مقابل مركز شرطة المنطقة الصناعية`)
 - **Postal Address:** `P.O. Box: 20151, Sharjah - U.A.E.` (Arabic: `ص.ب: 20151، الشارقة - إ.ع.م`)
 - **Phone / WhatsApp:**
-  - International display: `+971 555 41 66 55`
-  - Local UAE display: `055 541 6655`
+  - Standardised display: `+971 55 541 6655`
   - `tel:` link: `tel:+971555416655`
   - WhatsApp link: `https://wa.me/971555416655`
 - **Official Email:** `tagarageshj@gmail.com` (`mailto:tagarageshj@gmail.com`)
@@ -148,7 +147,7 @@ The site is a static Vite frontend with no backend database. Submitting the book
 ### Non-Negotiable Localization & RTL Rules
 1. **Zero Hardcoded UI Copy:** Every user-facing label, placeholder, error, aria-label, and CTA must live in `src/i18n/types.ts` and be implemented in both `src/i18n/en.ts` and `src/i18n/ar.ts`.
 2. **Logical Tailwind Utilities:** Prefer `ps-*`, `pe-*`, `ms-*`, `me-*`, `start-*`, `end-*`, `text-start`, and `rtl:bg-gradient-to-l` over physical `left`/`right` properties. Mirror directional icons and diagonal corner accents with `rtl:-scale-x-100`.
-3. **Protect Numeric / LTR Data in Arabic Mode:** Always wrap phone numbers (`+971 555 41 66 55`, `055 541 6655`), `TRN: 104839620200003`, emails, booking codes (`SYZ-XXXX`), and `tel`/numeric/date inputs in `dir="ltr"` with `tabular-nums` so RTL never reverses digits.
+3. **Protect Numeric / LTR Data in Arabic Mode:** Always wrap phone numbers (`+971 55 541 6655`), `TRN: 104839620200003`, emails, booking codes (`SYZ-XXXX`), and `tel`/numeric/date inputs in `dir="ltr"` with `tabular-nums` so RTL never reverses digits.
 4. **Zero Horizontal Overflow Invariant:** `document.documentElement.scrollWidth <= document.documentElement.clientWidth` must hold across **375px (mobile)**, **768px (tablet)**, and **1440px (desktop)** in both `LTR` and `RTL`. Use `overflow-x: clip` (not `overflow-x: hidden`, which breaks `position: sticky` in `StandardStorySection`!).
 5. **Logo Asset Clarity:** Never embed raster JPEGs for the logo. Use `<BrandLogo />` or the lossless vector/transparent files under `public/brand/`. Keep `BrandLogo` horizontal lockup `dir="ltr"` so the trademark wordmark geometry stays intact while showing the `سيامز مرآب` subtitle in Arabic mode.
 

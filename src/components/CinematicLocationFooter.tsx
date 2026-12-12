@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { CONTACT_CONSTANTS, PRIMARY_SERVICES } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
+import { trackEvent } from '../utils/analytics';
 import { useTheme } from '../theme/ThemeContext';
 import { BrandLogo } from './BrandLogo';
 import {
@@ -139,19 +140,20 @@ export function CinematicLocationFooter({
                     <a
                       href={CONTACT_CONSTANTS.phoneHref}
                       dir="ltr"
+                      onClick={() => trackEvent('click_call', { location: 'location_card' })}
                       className="text-base font-extrabold text-[#0B0C0E] dark:text-white hover:text-[#E11D2A] tabular-nums"
                     >
-                      {t.brand.phoneDisplayLocal}
+                      {t.brand.phoneDisplayIntl}
                     </a>
                     <span className="text-slate-300 dark:text-slate-600">|</span>
                     <a
                       href={CONTACT_CONSTANTS.whatsappBaseUrl}
                       target="_blank"
                       rel="noreferrer"
-                      dir="ltr"
-                      className="text-sm font-bold text-slate-600 dark:text-slate-300 hover:text-[#E11D2A] dark:hover:text-white tabular-nums"
+                      onClick={() => trackEvent('click_whatsapp', { location: 'location_card' })}
+                      className="text-sm font-bold text-[#16A34A] dark:text-[#25D366] hover:underline"
                     >
-                      {t.brand.phoneDisplayIntl}
+                      {t.nav.whatsappUs}
                     </a>
                   </div>
                 </div>
@@ -168,6 +170,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.emailHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_email', { location: 'location_card' })}
                     className="mt-0.5 block truncate text-sm sm:text-base font-bold text-[#0B0C0E] dark:text-white hover:text-[#E11D2A]"
                   >
                     {t.brand.email}
@@ -181,6 +184,7 @@ export function CinematicLocationFooter({
                 href={CONTACT_CONSTANTS.googleMapsDirectionsUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('click_directions', { location: 'location_card' })}
                 className="inline-flex flex-1 min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#E11D2A] px-4 text-xs sm:text-sm font-bold text-white transition-colors hover:bg-[#DC2626]"
               >
                 <span>{t.location.directionsCta}</span>
@@ -193,6 +197,7 @@ export function CinematicLocationFooter({
                 )}`}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'location_pin' })}
                 className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-slate-50 text-[#0B0C0E] hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-white dark:hover:bg-white/12 px-4 text-xs sm:text-sm font-bold transition-colors"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
@@ -404,6 +409,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.phoneHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_call', { location: 'footer' })}
                     className="font-semibold text-[#0B0C0E] dark:text-slate-200 hover:text-[#E11D2A] dark:hover:text-white tabular-nums"
                   >
                     {t.brand.phoneDisplayIntl}
@@ -414,6 +420,7 @@ export function CinematicLocationFooter({
                   <a
                     href={CONTACT_CONSTANTS.emailHref}
                     dir="ltr"
+                    onClick={() => trackEvent('click_email', { location: 'footer' })}
                     className="truncate font-medium text-[#0B0C0E] dark:text-slate-200 hover:text-[#E11D2A] dark:hover:text-white"
                   >
                     {t.brand.email}

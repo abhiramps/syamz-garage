@@ -11,6 +11,7 @@ import {
   HERO_CAROUSEL_SLIDES,
 } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
+import { trackEvent } from '../utils/analytics';
 import {
   ArrowIcon,
   ClockIcon,
@@ -49,13 +50,7 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
   const currentSlide = HERO_CAROUSEL_SLIDES[activeSlide];
   const currentSlideCopy = t.hero.carousel.slides[currentSlide.id];
 
-  // Preload all carousel images for seamless crossfades
-  useEffect(() => {
-    HERO_CAROUSEL_SLIDES.forEach((slide) => {
-      const img = new Image();
-      img.src = slide.image;
-    });
-  }, []);
+  // Avoid eager preloading of slides 2–4 so hero slide 1 gets full LCP bandwidth.
 
   // Auto-advance carousel once shutter preloader finishes
   useEffect(() => {
@@ -104,19 +99,19 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
     offset: ['start start', 'end start'],
   });
 
-  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '18%']);
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.35]);
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.95], [1, 0.72]);
   const topLineX = useTransform(
     scrollYProgress,
     [0, 1],
-    ['0%', isRTL ? '7%' : '-7%'],
+    ['0%', isRTL ? '2.5%' : '-2.5%'],
   );
   const bottomLineX = useTransform(
     scrollYProgress,
     [0, 1],
-    ['0%', isRTL ? '-7%' : '7%'],
+    ['0%', isRTL ? '-2.5%' : '2.5%'],
   );
-  const contentOpacity = useTransform(scrollYProgress, [0, 0.72], [1, 0]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.85], [1, 0.45]);
 
   return (
     <section
@@ -141,16 +136,20 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
             key={currentSlide.id}
             src={currentSlide.image}
             alt={currentSlideCopy.alt}
-            decoding="async"
+            width={1600}
+            height={1067}
+            fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
+            loading="eager"
+            decoding={activeSlide === 0 ? 'sync' : 'async'}
             initial={
               prefersReducedMotion
                 ? { opacity: 0 }
-                : { opacity: 0, scale: 1.06 }
+                : { opacity: 0, scale: 1.03 }
             }
             animate={
               prefersReducedMotion
                 ? { opacity: 1 }
-                : { opacity: 1, scale: introDone ? 1.0 : 1.08 }
+                : { opacity: 1, scale: introDone ? 1.0 : 1.04 }
             }
             exit={{ opacity: 0 }}
             transition={{
@@ -199,9 +198,9 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
         <div className="max-w-4xl text-start">
           {/* Eyebrow telemetry pill */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 18 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            initial={introDone ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 12 }}
+            transition={{ duration: 0.4, delay: 0.05 }}
             className="inline-flex max-w-full items-center gap-2 rounded-full border border-slate-300/90 bg-white/90 text-slate-800 dark:border-white/15 dark:bg-black/60 dark:text-slate-200 sm:backdrop-blur-md px-3 py-1 sm:px-4 sm:py-1.5 text-[10px] sm:text-xs font-bold tracking-[0.14em] sm:tracking-[0.16em] shadow-xs dark:shadow-none"
           >
             <span className="h-2 w-2 shrink-0 rounded-full bg-[#E11D2A] shadow-[0_0_10px_#E11D2A]" />
@@ -216,9 +215,9 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
                   ? { x: topLineX }
                   : undefined
               }
-              initial={{ opacity: 0, y: 28 }}
-              animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 28 }}
-              transition={{ duration: 0.7, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+              initial={introDone ? false : { opacity: 0, y: 18 }}
+              animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 18 }}
+              transition={{ duration: 0.45, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
               className="block text-[1.85rem] min-[375px]:text-[2.25rem] sm:text-6xl lg:text-[74px] leading-[1.08] rtl:leading-[1.22] drop-shadow-[0_1px_14px_rgba(248,249,250,0.9)] dark:drop-shadow-[0_6px_28px_rgba(0,0,0,0.65)]"
             >
               {t.hero.headlineTop}
@@ -229,9 +228,9 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
                   ? { x: bottomLineX }
                   : undefined
               }
-              initial={{ opacity: 0, y: 32 }}
-              animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 32 }}
-              transition={{ duration: 0.75, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              initial={introDone ? false : { opacity: 0, y: 20 }}
+              animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 20 }}
+              transition={{ duration: 0.5, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
               className="mt-1 sm:mt-2 block text-[1.85rem] min-[375px]:text-[2.25rem] sm:text-6xl lg:text-[74px] leading-[1.08] rtl:leading-[1.22] text-[#E11D2A] drop-shadow-[0_1px_12px_rgba(248,249,250,0.85)] dark:drop-shadow-none dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-r dark:from-[#FF3B47] dark:via-[#E11D2A] dark:to-white dark:rtl:bg-gradient-to-l"
             >
               {t.hero.headlineBottom}
@@ -240,9 +239,9 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
 
           {/* Description */}
           <motion.p
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 22 }}
-            transition={{ duration: 0.65, delay: 0.34 }}
+            initial={introDone ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 14 }}
+            transition={{ duration: 0.45, delay: 0.18 }}
             className="mt-3.5 sm:mt-6 max-w-2xl text-sm min-[375px]:text-[15px] sm:text-lg leading-relaxed text-slate-800 drop-shadow-[0_1px_10px_rgba(248,249,250,0.9)] dark:drop-shadow-[0_2px_14px_rgba(0,0,0,0.6)] dark:text-slate-100/95 font-semibold dark:font-normal"
           >
             {t.hero.description}
@@ -250,9 +249,9 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
 
           {/* Glowing Crimson Primary CTA + High-Contrast Secondary Actions */}
           <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 22 }}
-            transition={{ duration: 0.65, delay: 0.42 }}
+            initial={introDone ? false : { opacity: 0, y: 14 }}
+            animate={{ opacity: introDone ? 1 : 0, y: introDone ? 0 : 14 }}
+            transition={{ duration: 0.45, delay: 0.22 }}
             className="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5"
           >
             <a
@@ -268,6 +267,7 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
                 href={CONTACT_CONSTANTS.whatsappBaseUrl}
                 target="_blank"
                 rel="noreferrer"
+                onClick={() => trackEvent('click_whatsapp', { location: 'hero' })}
                 className="inline-flex min-h-[48px] sm:min-h-[54px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/95 text-[#0B0C0E] shadow-sm dark:border-white/20 dark:bg-black/45 dark:text-white backdrop-blur-md px-3 sm:px-6 py-2.5 sm:py-3.5 text-xs min-[375px]:text-sm sm:text-base font-bold transition-all duration-200 hover:border-slate-400 hover:bg-white dark:hover:border-white/40 dark:hover:bg-white/10"
               >
                 <WhatsAppIcon className="h-4 w-4 sm:h-5 sm:w-5 text-[#16A34A] dark:text-[#25D366] shrink-0" />
@@ -278,6 +278,7 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
 
               <a
                 href={CONTACT_CONSTANTS.phoneHref}
+                onClick={() => trackEvent('click_call', { location: 'hero' })}
                 className="inline-flex min-h-[48px] sm:min-h-[54px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white/85 text-slate-800 dark:border-white/15 dark:bg-black/35 dark:text-slate-100 backdrop-blur-md px-3 sm:px-5 py-2.5 sm:py-3.5 text-xs min-[375px]:text-sm font-bold transition-colors hover:border-[#E11D2A] hover:text-[#0B0C0E] dark:hover:border-[#E11D2A]/60 dark:hover:text-white"
               >
                 <PhoneIcon className="h-4 w-4 text-[#E11D2A] shrink-0" />

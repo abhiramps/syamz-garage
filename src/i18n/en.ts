@@ -2,14 +2,15 @@ import type { TranslationDictionary } from './types';
 
 export const en: TranslationDictionary = {
   meta: {
-    pageTitle: 'SyamZ Garage® | Complete Auto Care — Sharjah Industrial Area 11',
+    pageTitle: 'SyamZ Garage® | Car Repair & Auto Services in Sharjah, UAE',
     metaDescription:
-      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp 055 541 6655.',
+      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C. | طريق الفخر لصيانة السيارات ذ.م.م) — car repair, painting, detailing, car wash and servicing in one workshop. Industrial Area 11, Sharjah, UAE. Call or WhatsApp +971 55 541 6655.',
     langSwitchLabel: 'Switch language to Arabic',
     themeSwitchToLight: 'Switch to Light Mode',
     themeSwitchToDark: 'Switch to Dark Mode',
     lightModeLabel: 'Light Mode',
     darkModeLabel: 'Dark Mode',
+    skipToContent: 'Skip to main content',
   },
   preloader: {
     bayTag: 'SHARJAH · INDUSTRIAL AREA 11',
@@ -29,8 +30,8 @@ export const en: TranslationDictionary = {
     addressLine1: 'Industrial Area 11, Sharjah, U.A.E.',
     landmark: 'Opp. Industrial Area Police Station',
     poBox: 'P.O. Box: 20151, Sharjah - U.A.E.',
-    phoneDisplayLocal: '055 541 6655',
-    phoneDisplayIntl: '+971 555 41 66 55',
+    phoneDisplayLocal: '+971 55 541 6655',
+    phoneDisplayIntl: '+971 55 541 6655',
     email: 'tagarageshj@gmail.com',
     trnLabel: 'TRN',
     trnNumber: '104839620200003',
@@ -43,20 +44,20 @@ export const en: TranslationDictionary = {
     transformations: 'Before & After',
     location: 'Find Us',
     bookService: 'Book a Visit',
-    callWorkshop: '055 541 6655',
+    callWorkshop: '+971 55 541 6655',
     whatsappUs: 'WhatsApp',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
   },
   hero: {
     eyebrow: 'COMPLETE AUTO CARE · INDUSTRIAL AREA 11, SHARJAH',
-    headlineTop: 'ONE GARAGE.',
-    headlineBottom: 'EVERYTHING YOUR CAR NEEDS.',
+    headlineTop: 'Complete Automotive Care',
+    headlineBottom: 'in Sharjah',
     description:
       'Repairs, painting, polishing, washing and servicing, all in one place. Tell us what’s wrong, get a clear price before we start, and drive away happy. We’re opposite the Industrial Area Police Station.',
     primaryCta: 'Book a Visit',
-    whatsappCta: 'WhatsApp +971 555 41 66 55',
-    callCta: 'Call 055 541 6655',
+    whatsappCta: 'WhatsApp +971 55 541 6655',
+    callCta: 'Call +971 55 541 6655',
     scrollCue: 'SCROLL DOWN',
     carousel: {
       regionLabel: 'Photos of our workshop',
@@ -122,7 +123,7 @@ export const en: TranslationDictionary = {
     },
     primaryItems: {
       mechanical: {
-        title: 'Mechanical Repair',
+        title: 'Mechanical Repairs',
         badge: 'Engine • Brakes • Diagnostics',
         summary:
           'Engine, brakes, suspension and electrical faults, found and fixed properly.',
@@ -138,7 +139,7 @@ export const en: TranslationDictionary = {
         ],
       },
       'car-wash': {
-        title: 'Car Wash & Steam Wash',
+        title: 'Car Wash & Steam Cleaning',
         badge: 'Outside • Inside • Steam Clean',
         summary:
           'A proper wash outside, and a steam clean inside that gets the dirt out for good.',
@@ -154,7 +155,7 @@ export const en: TranslationDictionary = {
         ],
       },
       'auto-painting': {
-        title: 'Auto Painting & Denting',
+        title: 'Auto Body Repair & Painting',
         badge: 'Body Repair • Colour Matching',
         summary:
           'Dents pulled out, panels repaired and sprayed in a colour that matches yours.',
@@ -170,7 +171,7 @@ export const en: TranslationDictionary = {
         ],
       },
       detailing: {
-        title: 'Detailing & Polish',
+        title: 'Car Detailing & Polishing',
         badge: 'Paint Polish • Interior Care',
         summary:
           'Machine polishing to remove swirl marks, plus protection that keeps the shine.',
@@ -186,7 +187,7 @@ export const en: TranslationDictionary = {
         ],
       },
       maintenance: {
-        title: 'Maintenance & Oil Change',
+        title: 'Periodic Maintenance & Oil Change',
         badge: 'Regular Service • AC • Alignment',
         summary:
           'Oil changes, filters, AC, tyres and wheel alignment to keep you running smoothly.',
@@ -220,11 +221,11 @@ export const en: TranslationDictionary = {
         subtitle: 'Dents and body damage repaired',
       },
       'ac-service': {
-        title: 'AC Service',
+        title: 'Car AC Service & Repair',
         subtitle: 'Leak check, gas refill, colder cabin',
       },
       electrical: {
-        title: 'Electrical',
+        title: 'Auto Electrical',
         subtitle: 'Battery, alternator, wiring and sensors',
       },
       diagnostics: {
@@ -232,15 +233,15 @@ export const en: TranslationDictionary = {
         subtitle: 'Find out why that warning light is on',
       },
       tyres: {
-        title: 'Tyres',
+        title: 'Tyre Services',
         subtitle: 'New tyres, rotation and pressure checks',
       },
       brakes: {
-        title: 'Brakes',
+        title: 'Brake Service & Repair',
         subtitle: 'Pads, discs and brake fluid',
       },
       alignment: {
-        title: 'Wheel Alignment & Balancing',
+        title: '3D Wheel Alignment & Balancing',
         subtitle: 'Fixes steering pull and shaky wheels',
       },
     },
@@ -317,7 +318,7 @@ export const en: TranslationDictionary = {
     ],
     directAssistanceTitle: 'In a hurry?',
     directAssistanceText:
-      'Call or WhatsApp +971 555 41 66 55 and we’ll tell you what we can fit in today.',
+      'Call or WhatsApp +971 55 541 6655 and we’ll tell you what we can fit in today.',
     fields: {
       vehicleSection: 'Your car',
       vehicleMake: 'Make',
@@ -346,7 +347,10 @@ export const en: TranslationDictionary = {
       notes: 'Anything we should know? (optional)',
       notesPlaceholder: 'A warning light, a strange noise, a scratch to fix…',
     },
-    submitButton: 'Send My Request',
+    submitButton: 'Send Appointment Request',
+    requestNotice:
+      'Appointment request only — your slot is confirmed once our workshop team replies via WhatsApp or phone.',
+    dateFormatHint: 'UAE time (GMT+4)',
     selectedCountLabel: 'selected',
     errors: {
       requiredMake: 'What make is your car?',
@@ -358,10 +362,10 @@ export const en: TranslationDictionary = {
       invalidPhone: 'That phone number doesn’t look right. Please check it.',
     },
     confirmation: {
-      badge: 'ALMOST DONE · SYAMZ GARAGE®',
-      heading: 'You’re nearly done',
+      badge: 'APPOINTMENT REQUEST · SYAMZ GARAGE®',
+      heading: 'Request ready — confirm with our team',
       message:
-        'Here’s your reference. Send it to us on WhatsApp and our team will confirm your slot.',
+        'This is an appointment request, not a confirmed slot yet. Send your reference on WhatsApp or Email and our team will confirm bay availability.',
       referenceLabel: 'Reference',
       vehicleLabel: 'Car',
       servicesLabel: 'Services',

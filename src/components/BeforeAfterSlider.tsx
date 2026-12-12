@@ -174,6 +174,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                 <img
                   src={SHOWROOM_MEDIA.compareAfter}
                   alt={`${t.comparison.afterLabel} — ${t.comparison.afterSublabel}`}
+                  width={1200}
+                  height={670}
                   loading="lazy"
                   decoding="async"
                   draggable={false}
@@ -188,6 +190,8 @@ export function BeforeAfterSlider({ onBookDetailing }: BeforeAfterSliderProps) {
                   <img
                     src={SHOWROOM_MEDIA.compareBefore}
                     alt={`${t.comparison.beforeLabel} — ${t.comparison.beforeSublabel}`}
+                    width={1200}
+                    height={670}
                     loading="lazy"
                     decoding="async"
                     draggable={false}

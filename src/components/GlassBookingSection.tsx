@@ -22,6 +22,7 @@ import {
   WhatsAppIcon,
 } from './ServiceIcons';
 import { useSmoothScroll } from './SmoothScrollProvider';
+import { trackEvent } from '../utils/analytics';
 
 interface GlassBookingSectionProps {
   selectedServices: SelectableServiceId[];
@@ -43,11 +44,22 @@ interface SubmittedSnapshot {
 }
 
 function getTodayIsoDate(): string {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
-  const d = String(now.getDate()).padStart(2, '0');
+  const parts = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Dubai',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const y = parts.find((p) => p.type === 'year')?.value ?? '2026';
+  const m = parts.find((p) => p.type === 'month')?.value ?? '01';
+  const d = parts.find((p) => p.type === 'day')?.value ?? '01';
   return `${y}-${m}-${d}`;
+}
+
+function formatDisplayDate(isoDate: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(isoDate.trim());
+  if (!match) return isoDate;
+  return `${match[3]}/${match[2]}/${match[1]}`;
 }
 
 function isPrimaryId(id: SelectableServiceId): id is PrimaryServiceId {
@@ -71,7 +83,7 @@ export function GlassBookingSection({
   const [preferredDate, setPreferredDate] = useState(getTodayIsoDate);
   const [preferredTime, setPreferredTime] = useState<TimeSlotId>('morning');
   const [customerName, setCustomerName] = useState('');
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState('+971 ');
   const [notes, setNotes] = useState('');
 
   const [errors, setErrors] = useState<BookingValidationErrors>({});
@@ -103,7 +115,8 @@ export function GlassBookingSection({
     if (!preferredDate) next.preferredDate = t.booking.errors.requiredDate;
     if (!customerName.trim()) next.customerName = t.booking.errors.requiredName;
     const digits = phone.replace(/\D/g, '');
-    if (digits.length < 7) next.phone = t.booking.errors.invalidPhone;
+    const localDigits = digits.startsWith('971') ? digits.slice(3) : digits;
+    if (localDigits.length < 7) next.phone = t.booking.errors.invalidPhone;
     return next;
   };
 
@@ -138,6 +151,11 @@ export function GlassBookingSection({
       return;
     }
     setErrors({});
+    trackEvent('booking_request_submit', {
+      location: 'booking_form',
+      language,
+      service_count: selectedServices.length,
+    });
     const stamp = String(Date.now()).slice(-4);
     setSubmitted({
       referenceCode: `SYZ-${stamp}`,
@@ -170,14 +188,15 @@ export function GlassBookingSection({
   const buildDispatchSummary = (snap: SubmittedSnapshot): string => {
     const serviceNames = snap.selectedServices.map(getServiceLabel).join(', ');
     const timeLabel = t.booking.fields.timeSlots[snap.preferredTime];
+    const formattedDate = formatDisplayDate(snap.preferredDate);
 
     if (language === 'ar') {
       return [
-        `*طلب حجز صيانة / تسعيرة — سيامز مرآب (SyamZ Garage®)*`,
+        `*طلب موعد صيانة / تسعيرة (بانتظار التأكيد) — سيامز مرآب (SyamZ Garage®)*`,
         `رقم المرجع: ${snap.referenceCode}`,
         `المركبة: ${snap.vehicleMake} ${snap.vehicleModel} (${snap.vehicleYear})`,
         `الخدمات المطلوبة: ${serviceNames}`,
-        `التاريخ المفضل: ${snap.preferredDate} | ${timeLabel}`,
+        `التاريخ المفضل: ${formattedDate} | ${timeLabel}`,
         `الاسم: ${snap.customerName}`,
         `الهاتف: ${snap.phone}`,
         snap.notes ? `ملاحظات: ${snap.notes}` : '',
@@ -187,11 +206,11 @@ export function GlassBookingSection({
     }
 
     return [
-      `*Service Booking / Estimate Request — SyamZ Garage®*`,
+      `*Appointment Request (Pending Confirmation) — SyamZ Garage®*`,
       `Ref: ${snap.referenceCode}`,
       `Vehicle: ${snap.vehicleYear} ${snap.vehicleMake} ${snap.vehicleModel}`,
       `Services: ${serviceNames}`,
-      `Preferred Slot: ${snap.preferredDate} • ${timeLabel}`,
+      `Preferred Slot: ${formattedDate} • ${timeLabel}`,
       `Customer: ${snap.customerName}`,
       `Phone: ${snap.phone}`,
       snap.notes ? `Notes: ${snap.notes}` : '',
@@ -316,7 +335,7 @@ export function GlassBookingSection({
                       </dt>
                       <dd className="mt-1 text-sm font-semibold text-slate-800 dark:text-slate-200">
                         <span dir="ltr" className="tabular-nums">
-                          {submitted.preferredDate}
+                          {formatDisplayDate(submitted.preferredDate)}
                         </span>{' '}
                         • {t.booking.fields.timeSlots[submitted.preferredTime]}
                       </dd>
@@ -347,6 +366,13 @@ export function GlassBookingSection({
                       )}`}
                       target="_blank"
                       rel="noreferrer"
+                      onClick={() =>
+                        trackEvent('booking_dispatch_whatsapp', {
+                          location: 'booking_confirmation',
+                          language,
+                          service_count: submitted.selectedServices.length,
+                        })
+                      }
                       className="inline-flex flex-1 min-h-[50px] items-center justify-center gap-2 rounded-full bg-[#E11D2A] px-6 text-sm font-extrabold text-white crimson-glow transition-colors hover:bg-[#DC2626]"
                     >
                       <WhatsAppIcon className="h-4 w-4" />
@@ -356,6 +382,13 @@ export function GlassBookingSection({
                       href={`${CONTACT_CONSTANTS.emailHref}?subject=${encodeURIComponent(
                         `SyamZ Garage Booking ${submitted.referenceCode} - ${submitted.vehicleMake} ${submitted.vehicleModel}`,
                       )}&body=${encodeURIComponent(buildDispatchSummary(submitted))}`}
+                      onClick={() =>
+                        trackEvent('booking_dispatch_email', {
+                          location: 'booking_confirmation',
+                          language,
+                          service_count: submitted.selectedServices.length,
+                        })
+                      }
                       className="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.06] dark:text-white px-5 text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                     >
                       <MailIcon className="h-4 w-4 text-[#E11D2A]" />
@@ -676,9 +709,16 @@ export function GlassBookingSection({
                                     : 'border-slate-300 dark:border-white/15'
                                 }`}
                               />
-                              {errors.preferredDate && (
+                              {errors.preferredDate ? (
                                 <p className="mt-1 text-xs font-semibold text-[#E11D2A] dark:text-[#FF4A56]">
                                   {errors.preferredDate}
+                                </p>
+                              ) : (
+                                <p className="mt-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                  <span dir="ltr" className="font-semibold tabular-nums">
+                                    {formatDisplayDate(preferredDate)}
+                                  </span>{' '}
+                                  · {t.booking.dateFormatHint}
                                 </p>
                               )}
                             </div>
@@ -802,21 +842,26 @@ export function GlassBookingSection({
                           </div>
                         </div>
 
-                        <div className="flex flex-col sm:flex-row gap-3">
-                          <button
-                            type="button"
-                            onClick={() => setStep(1)}
-                            className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/12 px-5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
-                          >
-                            {t.booking.steps.backCta}
-                          </button>
+                        <div className="space-y-3">
+                          <div className="flex flex-col sm:flex-row gap-3">
+                            <button
+                              type="button"
+                              onClick={() => setStep(1)}
+                              className="inline-flex min-h-[50px] items-center justify-center rounded-full border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/12 px-5 text-xs sm:text-sm font-bold transition-colors cursor-pointer"
+                            >
+                              {t.booking.steps.backCta}
+                            </button>
 
-                          <button
-                            type="submit"
-                            className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#E11D2A] px-6 text-sm sm:text-base font-extrabold text-white crimson-glow transition-all hover:bg-[#DC2626] cursor-pointer"
-                          >
-                            {t.booking.submitButton}
-                          </button>
+                            <button
+                              type="submit"
+                              className="inline-flex flex-1 min-h-[50px] items-center justify-center rounded-full bg-[#E11D2A] px-6 text-sm sm:text-base font-extrabold text-white crimson-glow transition-all hover:bg-[#DC2626] cursor-pointer"
+                            >
+                              {t.booking.submitButton}
+                            </button>
+                          </div>
+                          <p className="text-[11px] leading-relaxed text-slate-500 dark:text-slate-400 text-center sm:text-start">
+                            {t.booking.requestNotice}
+                          </p>
                         </div>
                       </motion.div>
                     )}
@@ -845,6 +890,7 @@ export function GlassBookingSection({
                   href={CONTACT_CONSTANTS.whatsappBaseUrl}
                   target="_blank"
                   rel="noreferrer"
+                  onClick={() => trackEvent('click_whatsapp', { location: 'booking_sidebar' })}
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-4 text-xs sm:text-sm font-extrabold text-[#07140B] transition-opacity hover:opacity-95"
                 >
                   <WhatsAppIcon className="h-4 w-4 shrink-0" />
@@ -852,6 +898,7 @@ export function GlassBookingSection({
                 </a>
                 <a
                   href={CONTACT_CONSTANTS.phoneHref}
+                  onClick={() => trackEvent('click_call', { location: 'booking_sidebar' })}
                   className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-xs sm:text-sm font-bold transition-colors hover:bg-slate-100 dark:hover:bg-white/12"
                 >
                   <PhoneIcon className="h-4 w-4 text-[#E11D2A] shrink-0" />

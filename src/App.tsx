@@ -13,13 +13,15 @@ import {
 } from './components/SmoothScrollProvider';
 import { StandardStorySection } from './components/StandardStorySection';
 import { VisualServicesShowcase } from './components/VisualServicesShowcase';
-import { LanguageProvider } from './i18n/LanguageContext';
+import { isShutterPreloaderEnabled } from './data/siteConfig';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import type { PrimaryServiceId, SelectableServiceId } from './i18n/types';
 import { ThemeProvider } from './theme/ThemeContext';
 
 function CinematicShowroomApp() {
+  const { t } = useLanguage();
   const { scrollToTarget } = useSmoothScroll();
-  const [preloaderActive, setPreloaderActive] = useState(true);
+  const [preloaderActive, setPreloaderActive] = useState(isShutterPreloaderEnabled);
   const [selectedServices, setSelectedServices] = useState<SelectableServiceId[]>([
     'mechanical',
   ]);
@@ -63,10 +65,16 @@ function CinematicShowroomApp() {
 
   return (
     <div className="min-h-dvh flex flex-col bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:start-3 focus:z-[100] focus:rounded-full focus:bg-[#E11D2A] focus:px-4 focus:py-2 focus:text-xs focus:font-bold focus:text-white focus:shadow-lg"
+      >
+        {t.meta.skipToContent}
+      </a>
       <ScrollProgressBar />
       <ShutterPreloader active={preloaderActive} onComplete={handlePreloaderDone} />
       <CinematicHeader />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <ParallaxHero introDone={!preloaderActive} />
         <StandardStorySection onSelectDivision={handleSelectStoryDivision} />
         <VisualServicesShowcase

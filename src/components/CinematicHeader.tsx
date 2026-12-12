@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { CONTACT_CONSTANTS } from '../data/services';
+import { trackEvent } from '../utils/analytics';
 import { useLanguage } from '../i18n/LanguageContext';
 import { useTheme } from '../theme/ThemeContext';
 import { BrandLogo } from './BrandLogo';
@@ -167,6 +168,7 @@ export function CinematicHeader() {
           <a
             href={CONTACT_CONSTANTS.phoneHref}
             dir="ltr"
+            onClick={() => trackEvent('click_call', { location: 'header' })}
             className="hidden xl:inline-flex min-h-[40px] items-center gap-2 rounded-full border border-slate-200 bg-slate-100/80 text-slate-800 dark:border-white/12 dark:bg-white/[0.04] dark:text-slate-200 px-3.5 text-xs font-semibold tabular-nums transition-colors hover:border-slate-300 dark:hover:border-white/25 dark:hover:bg-white/[0.08]"
           >
             <PhoneIcon className="h-3.5 w-3.5 text-[#E11D2A]" />
@@ -266,7 +268,10 @@ export function CinematicHeader() {
                     href={CONTACT_CONSTANTS.whatsappBaseUrl}
                     target="_blank"
                     rel="noreferrer"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      trackEvent('click_whatsapp', { location: 'header_drawer' });
+                      setMobileOpen(false);
+                    }}
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-[#0B0C0E] dark:border-white/15 dark:bg-white/[0.05] dark:text-white px-4 text-sm font-semibold"
                   >
                     <WhatsAppIcon className="h-4 w-4 text-[#16A34A] dark:text-[#25D366]" />
@@ -275,7 +280,10 @@ export function CinematicHeader() {
                   <a
                     href={CONTACT_CONSTANTS.phoneHref}
                     dir="ltr"
-                    onClick={() => setMobileOpen(false)}
+                    onClick={() => {
+                      trackEvent('click_call', { location: 'header_drawer' });
+                      setMobileOpen(false);
+                    }}
                     className="flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white text-slate-800 dark:border-white/15 dark:bg-white/[0.05] dark:text-slate-200 px-4 text-sm font-semibold tabular-nums"
                   >
                     <PhoneIcon className="h-4 w-4 text-[#E11D2A]" />
