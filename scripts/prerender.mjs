@@ -176,8 +176,8 @@ async function main() {
     } else if (routePath === '/404') {
       outFile = path.join(DIST_DIR, '404.html');
     } else {
-      const cleanDir = routePath.replace(/^\/+/, '');
-      outFile = path.join(DIST_DIR, cleanDir, 'index.html');
+      const cleanPath = routePath.replace(/^\/+|\/+$/g, '');
+      outFile = path.join(DIST_DIR, `${cleanPath}.html`);
     }
 
     fs.mkdirSync(path.dirname(outFile), { recursive: true });
