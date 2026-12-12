@@ -8,9 +8,10 @@
  */
 
 export const PRELOADER_STORAGE_KEY = 'syamz-garage-preloader';
+export const PRELOADER_SESSION_SEEN_KEY = 'syamz-garage-preloader-seen';
 
 export const SITE_CONFIG = {
-  shutterPreloaderEnabledByDefault: false,
+  shutterPreloaderEnabledByDefault: true,
 } as const;
 
 export type SocialPlatformId = 'instagram' | 'facebook' | 'tiktok' | 'youtube';
@@ -58,15 +59,35 @@ export function getActiveSocialLinks(): SocialLinkConfig[] {
   return SOCIAL_LINKS.filter((item) => item.url.trim().length > 0);
 }
 
+export function markShutterPreloaderSeen(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.sessionStorage.setItem(PRELOADER_SESSION_SEEN_KEY, '1');
+  } catch {
+    // Ignore storage access restrictions
+  }
+}
+
 export function isShutterPreloaderEnabled(): boolean {
-  if (typeof window !== 'undefined') {
-    try {
-      const stored = window.localStorage.getItem(PRELOADER_STORAGE_KEY);
-      if (stored === 'enabled') return true;
-      if (stored === 'disabled') return false;
-    } catch {
-      // Ignore storage access restrictions
+  // Never render the blocking shutter overlay into static pre-rendered SSR HTML
+  if (typeof window === 'undefined') {
+    return false;
+  }
+
+  try {
+    const stored = window.localStorage.getItem(PRELOADER_STORAGE_KEY);
+    if (stored === 'enabled') return true;
+    if (stored === 'disabled') return false;
+  } catch {
+    // Ignore storage access restrictions
+  }
+
+  try {
+    if (window.sessionStorage.getItem(PRELOADER_SESSION_SEEN_KEY) === '1') {
+      return false;
     }
+  } catch {
+    // Ignore storage access restrictions
   }
 
   if (import.meta.env.VITE_ENABLE_SHUTTER_PRELOADER === 'true') {

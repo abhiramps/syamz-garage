@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CONTACT_CONSTANTS } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 import { PhoneIcon, WhatsAppIcon } from './ServiceIcons';
@@ -35,12 +36,12 @@ export function MobileStickyBar() {
           <span className="truncate">{t.mobileDock.whatsapp}</span>
         </a>
 
-        <a
-          href="#booking"
+        <Link
+          to="/#booking"
           className="flex min-h-[46px] items-center justify-center rounded-xl bg-[#E11D2A] px-2.5 text-xs font-extrabold text-white shadow-sm transition-transform active:scale-[0.97]"
         >
           <span className="truncate">{t.mobileDock.book}</span>
-        </a>
+        </Link>
       </div>
     </nav>
   );

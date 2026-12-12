@@ -1,5 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { getServiceRouteByServiceId } from '../data/seoRoutes';
 import {
   CONTACT_CONSTANTS,
   PRIMARY_SERVICES,
@@ -221,6 +223,23 @@ export function VisualServicesShowcase({
                       </span>
                     </button>
                   </div>
+
+                  {(() => {
+                    const serviceRoute = getServiceRouteByServiceId(service.id);
+                    if (!serviceRoute) return null;
+                    return (
+                      <div className="mt-2.5">
+                        <Link
+                          to={serviceRoute.path}
+                          onClick={(e) => e.stopPropagation()}
+                          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-[#E11D2A]"
+                        >
+                          <span>{t.seoPages.viewServicePageCta}</span>
+                          <ArrowIcon className="h-3 w-3 shrink-0" />
+                        </Link>
+                      </div>
+                    );
+                  })()}
                 </div>
               </motion.article>
             );

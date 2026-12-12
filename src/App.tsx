@@ -1,4 +1,5 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { CinematicHeader } from './components/CinematicHeader';
 import { CinematicLocationFooter } from './components/CinematicLocationFooter';
@@ -14,18 +15,59 @@ import {
 } from './components/SmoothScrollProvider';
 import { StandardStorySection } from './components/StandardStorySection';
 import { VisualServicesShowcase } from './components/VisualServicesShowcase';
-import { isShutterPreloaderEnabled } from './data/siteConfig';
+import { PRIVACY_POLICY_PATH } from './data/seoRoutes';
+import {
+  isShutterPreloaderEnabled,
+  markShutterPreloaderSeen,
+} from './data/siteConfig';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import type { PrimaryServiceId, SelectableServiceId } from './i18n/types';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
+import { ServiceDetailPage } from './pages/ServiceDetailPage';
 import { ThemeProvider } from './theme/ThemeContext';
+import { applyClientSeoMeta } from './utils/seo';
+
+const subscribeNoop = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 function CinematicShowroomApp() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { scrollToTarget } = useSmoothScroll();
-  const [preloaderActive, setPreloaderActive] = useState(isShutterPreloaderEnabled);
+  const location = useLocation();
+  const isClient = useSyncExternalStore(
+    subscribeNoop,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  const [preloaderDismissed, setPreloaderDismissed] = useState(false);
+  const [preloaderReplayRequested, setPreloaderReplayRequested] = useState(false);
   const [selectedServices, setSelectedServices] = useState<SelectableServiceId[]>([
     'mechanical',
   ]);
+
+  const preloaderActive =
+    isClient &&
+    !preloaderDismissed &&
+    (preloaderReplayRequested ||
+      (location.pathname === '/' && isShutterPreloaderEnabled()));
+
+  useEffect(() => {
+    applyClientSeoMeta(location.pathname, language);
+  }, [location.pathname, language]);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (location.hash) {
+      const targetId = location.hash;
+      const timer = window.setTimeout(() => {
+        scrollToTarget(targetId);
+      }, 60);
+      return () => window.clearTimeout(timer);
+    }
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [location.pathname, location.hash, scrollToTarget]);
 
   const handleToggleService = useCallback(
     (id: SelectableServiceId, scrollToBooking = false) => {
@@ -47,6 +89,10 @@ function CinematicShowroomApp() {
     [scrollToTarget],
   );
 
+  const handleSelectServiceForBooking = useCallback((id: SelectableServiceId) => {
+    setSelectedServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
+  }, []);
+
   const handleSelectStoryDivision = useCallback(
     (id: PrimaryServiceId) => {
       setSelectedServices((prev) => (prev.includes(id) ? prev : [...prev, id]));
@@ -57,12 +103,34 @@ function CinematicShowroomApp() {
 
   const handleReplayIntro = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
-    setPreloaderActive(true);
+    setPreloaderDismissed(false);
+    setPreloaderReplayRequested(true);
   }, []);
 
   const handlePreloaderDone = useCallback(() => {
-    setPreloaderActive(false);
+    markShutterPreloaderSeen();
+    setPreloaderDismissed(true);
+    setPreloaderReplayRequested(false);
   }, []);
+
+  const homePageContent = (
+    <>
+      <ParallaxHero introDone={!preloaderActive} />
+      <StandardStorySection onSelectDivision={handleSelectStoryDivision} />
+      <VisualServicesShowcase
+        selectedServices={selectedServices}
+        onToggleService={handleToggleService}
+        onBookSpecificService={handleBookSpecificService}
+      />
+      <BeforeAfterSlider onBookService={handleBookSpecificService} />
+      <GlassBookingSection
+        selectedServices={selectedServices}
+        onToggleService={handleToggleService}
+        onSetServices={setSelectedServices}
+      />
+      <FaqSection />
+    </>
+  );
 
   return (
     <div className="min-h-dvh flex flex-col bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
@@ -76,20 +144,19 @@ function CinematicShowroomApp() {
       <ShutterPreloader active={preloaderActive} onComplete={handlePreloaderDone} />
       <CinematicHeader />
       <main id="main-content" className="flex-1">
-        <ParallaxHero introDone={!preloaderActive} />
-        <StandardStorySection onSelectDivision={handleSelectStoryDivision} />
-        <VisualServicesShowcase
-          selectedServices={selectedServices}
-          onToggleService={handleToggleService}
-          onBookSpecificService={handleBookSpecificService}
-        />
-        <BeforeAfterSlider onBookService={handleBookSpecificService} />
-        <GlassBookingSection
-          selectedServices={selectedServices}
-          onToggleService={handleToggleService}
-          onSetServices={setSelectedServices}
-        />
-        <FaqSection />
+        <Routes>
+          <Route path="/" element={homePageContent} />
+          <Route
+            path="/services/:slug"
+            element={
+              <ServiceDetailPage
+                onSelectServiceForBooking={handleSelectServiceForBooking}
+              />
+            }
+          />
+          <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicyPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
         <CinematicLocationFooter onReplayIntro={handleReplayIntro} />
       </main>
       <MobileStickyBar />
