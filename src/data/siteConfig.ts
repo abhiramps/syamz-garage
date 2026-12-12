@@ -10,7 +10,7 @@
 export const PRELOADER_STORAGE_KEY = 'syamz-garage-preloader';
 
 export const SITE_CONFIG = {
-  shutterPreloaderEnabledByDefault: false,
+  shutterPreloaderEnabledByDefault: true,
 } as const;
 
 export type SocialPlatformId = 'instagram' | 'facebook' | 'tiktok' | 'youtube';
