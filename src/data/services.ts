@@ -62,7 +62,13 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     code: '05',
     category: 'maintenance',
     image: '/images/showroom/story-maintenance.webp',
-    relatedCapabilities: ['oil-change', 'ac-service', 'tyres', 'alignment'],
+    relatedCapabilities: [
+      'oil-change',
+      'ac-service',
+      // Temporarily disabled — coming soon:
+      // 'tyres',
+      // 'alignment',
+    ],
   },
 ];
 
@@ -86,9 +92,10 @@ export const SECONDARY_CAPABILITIES: SecondaryCapabilityConfig[] = [
   { id: 'ac-service', parentCategory: 'maintenance' },
   { id: 'electrical', parentCategory: 'mechanical' },
   { id: 'diagnostics', parentCategory: 'mechanical' },
-  { id: 'tyres', parentCategory: 'maintenance' },
+  // Temporarily disabled — coming soon:
+  // { id: 'tyres', parentCategory: 'maintenance' },
   { id: 'brakes', parentCategory: 'mechanical' },
-  { id: 'alignment', parentCategory: 'maintenance' },
+  // { id: 'alignment', parentCategory: 'maintenance' },
 ];
 
 export interface HeroSlideConfig {

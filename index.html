@@ -108,6 +108,23 @@
           "longitude": 55.4192
         },
         "currenciesAccepted": "AED",
+        "openingHours": "Mo-Su 08:00-21:00",
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "08:00",
+            "closes": "21:00"
+          }
+        ],
         "areaServed": [
           {
             "@type": "City",
@@ -168,7 +185,7 @@
               "itemOffered": {
                 "@type": "Service",
                 "name": "Periodic Maintenance & Oil Change",
-                "description": "Synthetic oil and filter change, Car AC service & repair, tyre services, and 3D wheel alignment and balancing."
+                "description": "Synthetic oil and filter change, fluid checks, and Car AC service & repair."
               }
             },
             {
@@ -194,19 +211,21 @@
                 "name": "Brake Service & Repair",
                 "description": "Brake pads, discs, calipers, ABS diagnostics, and brake fluid service."
               }
-            },
-            {
-              "@type": "Offer",
-              "itemOffered": {
-                "@type": "Service",
-                "name": "Tyre Services & 3D Wheel Alignment",
-                "description": "Tyre replacement, wheel balancing, rotation, and 3D wheel alignment."
-              }
             }
           ]
         }
       }
     </script>
+    <!-- Temporarily disabled JSON-LD offer (coming soon):
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Tyre Services & 3D Wheel Alignment",
+          "description": "Tyre replacement, wheel balancing, rotation, and 3D wheel alignment."
+        }
+      }
+    -->
 
     <!-- Google Fonts: Plus Jakarta Sans (EN) + IBM Plex Sans Arabic & Cairo (AR) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -241,10 +260,10 @@
         <p>
           Services: Mechanical Repair, Car Wash &amp; Steam Wash, Auto Painting &amp; Denting,
           Detailing &amp; Polish, Maintenance &amp; Oil Change, AC Service, Electrical &amp; OBD Diagnostics,
-          Brakes, Tyres, and 3D Wheel Alignment.
+          Brakes<!-- , Tyres, and 3D Wheel Alignment -->.
         </p>
         <p>
-          Schedule: Saturday – Thursday (Call or WhatsApp to confirm immediate bay availability).
+          Hours: Open Daily (7 Days), 8:00 AM – 9:00 PM (Call or WhatsApp to confirm immediate bay availability).
         </p>
         <p>
           Phone / WhatsApp: <a href="tel:+971555416655">+971 55 541 6655</a> |

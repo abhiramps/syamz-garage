@@ -35,7 +35,7 @@ export const ar: TranslationDictionary = {
     email: 'tagarageshj@gmail.com',
     trnLabel: 'الرقم الضريبي (TRN)',
     trnNumber: '104839620200003',
-    scheduleSummary: 'السبت – الخميس',
+    scheduleSummary: 'مفتوح يومياً (7 أيام) · 8:00 صباحاً – 9:00 مساءً',
     scheduleDetail: 'اتصل أو تواصل عبر واتساب لتأكيد توفر المسار الفوري',
   },
   nav: {
@@ -87,7 +87,7 @@ export const ar: TranslationDictionary = {
       location: 'المنطقة الصناعية 11، الشارقة',
       facility: 'ميكانيكا وصبغ وتلميع',
       trn: 'TRN: 104839620200003',
-      schedule: 'من السبت إلى الخميس',
+      schedule: 'مفتوح يومياً · 8 ص – 9 م',
     },
   },
   story: {
@@ -109,7 +109,8 @@ export const ar: TranslationDictionary = {
       mechanical: 'الإصلاح',
       'wash-detailing': 'الغسيل والتلميع',
       'body-paint': 'الصبغ والسمكرة',
-      maintenance: 'الصيانة والإطارات',
+      // maintenance: 'الصيانة والإطارات', // Temporarily updated while Tyres & Alignment are coming soon
+      maintenance: 'الصيانة والمكيف',
     },
     inspectCta: 'التفاصيل',
     selectServiceCta: 'أضف للحجز',
@@ -188,23 +189,29 @@ export const ar: TranslationDictionary = {
       },
       maintenance: {
         title: 'الصيانة وتغيير الزيت',
-        badge: 'صيانة دورية • مكيف • ترصيص',
+        // badge: 'صيانة دورية • مكيف • ترصيص',
+        badge: 'صيانة دورية • زيت • مكيف',
+        // summary: 'تغيير الزيت والفلاتر والمكيف والإطارات وترصيص العجلات لتبقى سيارتك بأفضل حال.',
         summary:
-          'تغيير الزيت والفلاتر والمكيف والإطارات وترصيص العجلات لتبقى سيارتك بأفضل حال.',
+          'تغيير الزيت والفلاتر وفحص السوائل وخدمة المكيف لتبقى سيارتك بأفضل حال.',
         storyTitle: 'لتبقى سيارتك تعمل',
+        // storySubtitle: 'الزيت والفلاتر والمكيف والإطارات والترصيص، حتى لا تتحول الأمور الصغيرة إلى فواتير كبيرة.',
         storySubtitle:
-          'الزيت والفلاتر والمكيف والإطارات والترصيص، حتى لا تتحول الأمور الصغيرة إلى فواتير كبيرة.',
-        storyMetric: 'زيت ومكيف وإطارات وترصيص',
+          'الزيت والفلاتر والسوائل والمكيف، حتى لا تتحول الأمور الصغيرة إلى فواتير كبيرة.',
+        // storyMetric: 'زيت ومكيف وإطارات وترصيص',
+        storyMetric: 'زيت وفلاتر وسوائل ومكيف',
         highlights: [
           'زيت المحرك وفلتر الزيت وفلتر الهواء وفلتر المكيف',
           'فحص السلامة وتعبئة السوائل',
           'تعبئة غاز المكيف وفحص الضاغط والتبريد',
-          'تركيب الإطارات وموازنتها وترصيص العجلات',
+          // Temporarily disabled — coming soon:
+          // 'تركيب الإطارات وموازنتها وترصيص العجلات',
         ],
       },
     },
     secondaryEyebrow: 'والمزيد',
-    secondaryHeading: 'تسعة أعمال ننجزها كل يوم',
+    // secondaryHeading: 'تسعة أعمال ننجزها كل يوم',
+    secondaryHeading: 'أعمال ننجزها كل يوم',
     secondarySubheading: 'اضغط على أي عمل لتضيفه إلى حجزك.',
     addCapabilityHint: 'اضغط للإضافة إلى حجزك',
     secondaryItems: {

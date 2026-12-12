@@ -36,7 +36,7 @@ The repository intentionally maintains **two distinct visual versions** across G
   - WhatsApp link: `https://wa.me/971555416655`
 - **Official Email:** `tagarageshj@gmail.com` (`mailto:tagarageshj@gmail.com`)
 - **UAE Tax Registration Number (TRN):** `104839620200003`
-- **Operating Schedule Guidance:** `Saturday – Thursday` — *"Call or WhatsApp to confirm immediate bay availability"* (*"السبت – الخميس | اتصل أو تواصل عبر واتساب لتأكيد توفر المسار الفوري"*). **Do not fabricate exact daily opening/closing clock hours** unless explicitly provided by the business owner.
+- **Confirmed Business Hours:** `Open Daily (7 Days) · 8:00 AM – 9:00 PM` (Arabic: `مفتوح يومياً (7 أيام) · 8:00 صباحاً – 9:00 مساءً`) — *"Call or WhatsApp to confirm immediate bay availability"*.
 
 ---
 

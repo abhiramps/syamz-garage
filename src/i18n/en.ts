@@ -35,7 +35,7 @@ export const en: TranslationDictionary = {
     email: 'tagarageshj@gmail.com',
     trnLabel: 'TRN',
     trnNumber: '104839620200003',
-    scheduleSummary: 'Saturday – Thursday',
+    scheduleSummary: 'Open Daily (7 Days) · 8:00 AM – 9:00 PM',
     scheduleDetail: 'Call or WhatsApp to confirm immediate bay availability',
   },
   nav: {
@@ -87,7 +87,7 @@ export const en: TranslationDictionary = {
       location: 'Industrial Area 11, Sharjah',
       facility: 'Mechanics, Paint & Detailing',
       trn: 'TRN: 104839620200003',
-      schedule: 'Open Sat – Thu',
+      schedule: 'Open Daily · 8 AM – 9 PM',
     },
   },
   story: {
@@ -109,7 +109,8 @@ export const en: TranslationDictionary = {
       mechanical: 'Repairs',
       'wash-detailing': 'Wash & Detailing',
       'body-paint': 'Paint & Dents',
-      maintenance: 'Servicing & Tyres',
+      // maintenance: 'Servicing & Tyres', // Temporarily updated while Tyres & Alignment are coming soon
+      maintenance: 'Servicing & AC',
     },
     inspectCta: 'See Details',
     selectServiceCta: 'Add to Booking',
@@ -188,23 +189,29 @@ export const en: TranslationDictionary = {
       },
       maintenance: {
         title: 'Periodic Maintenance & Oil Change',
-        badge: 'Regular Service • AC • Alignment',
+        // badge: 'Regular Service • AC • Alignment',
+        badge: 'Regular Service • Oil • AC',
+        // summary: 'Oil changes, filters, AC, tyres and wheel alignment to keep you running smoothly.',
         summary:
-          'Oil changes, filters, AC, tyres and wheel alignment to keep you running smoothly.',
+          'Oil changes, filters, fluid checks and AC servicing to keep you running smoothly.',
         storyTitle: 'Keep it running',
+        // storySubtitle: 'Oil, filters, AC, tyres and alignment, so the little things never turn into big bills.',
         storySubtitle:
-          'Oil, filters, AC, tyres and alignment, so the little things never turn into big bills.',
-        storyMetric: 'Oil, AC, tyres and alignment',
+          'Oil, filters, fluids and AC checks, so the little things never turn into big bills.',
+        // storyMetric: 'Oil, AC, tyres and alignment',
+        storyMetric: 'Oil, filters, fluids and AC',
         highlights: [
           'Engine oil, oil filter, air and cabin filters',
           'Safety check and fluid top-up',
           'AC gas refill, compressor and cooling check',
-          'Tyre fitting, balancing and wheel alignment',
+          // Temporarily disabled — coming soon:
+          // 'Tyre fitting, balancing and wheel alignment',
         ],
       },
     },
     secondaryEyebrow: 'MORE WE DO',
-    secondaryHeading: 'Nine jobs we do every day',
+    // secondaryHeading: 'Nine jobs we do every day',
+    secondaryHeading: 'Jobs we do every day',
     secondarySubheading: 'Tap any job to add it to your booking.',
     addCapabilityHint: 'Tap to add to your booking',
     secondaryItems: {

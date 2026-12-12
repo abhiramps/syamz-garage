@@ -49,7 +49,7 @@ export interface PrimaryServiceTranslation {
   storyTitle: string;
   storySubtitle: string;
   storyMetric: string;
-  highlights: [string, string, string, string];
+  highlights: string[];
 }
 
 export interface SecondaryCapabilityTranslation {
