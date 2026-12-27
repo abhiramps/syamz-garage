@@ -55,7 +55,7 @@ function SocialPlatformIcon({ id }: { id: SocialPlatformId }) {
 export function CinematicLocationFooter({
   onReplayIntro,
 }: CinematicLocationFooterProps) {
-  const { language, t, isRTL } = useLanguage();
+  const { language, localizePath, t, isRTL } = useLanguage();
   const { isDark } = useTheme();
   const socialLinks = getActiveSocialLinks();
   const currentYear = 2026;
@@ -375,32 +375,32 @@ export function CinematicLocationFooter({
                 </h3>
                 <ul className="mt-3 sm:mt-4 space-y-1 text-sm text-slate-600 dark:text-slate-400">
                   <li>
-                    <Link to="/#the-standard" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#the-standard')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.standard}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/#services" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#services')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.services}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/#transformations" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#transformations')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.transformations}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/#booking" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#booking')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.bookService}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/#faq" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#faq')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.faq}
                     </Link>
                   </li>
                   <li>
-                    <Link to="/#location" className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
+                    <Link to={localizePath('/#location')} className="inline-flex min-h-[36px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors">
                       {t.nav.location}
                     </Link>
                   </li>
@@ -416,7 +416,7 @@ export function CinematicLocationFooter({
                   {SERVICE_PAGE_ROUTES.map((svcRoute) => (
                     <li key={svcRoute.slug}>
                       <Link
-                        to={svcRoute.path}
+                        to={localizePath(svcRoute.path)}
                         className="inline-flex min-h-[34px] items-center hover:text-[#0B0C0E] dark:hover:text-white transition-colors"
                       >
                         {svcRoute.copy[language].shortTitle}
@@ -514,7 +514,7 @@ export function CinematicLocationFooter({
             </p>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <Link
-                to={PRIVACY_POLICY_PATH}
+                to={localizePath(PRIVACY_POLICY_PATH)}
                 className="inline-flex min-h-[36px] items-center font-semibold text-slate-700 underline underline-offset-4 hover:text-[#E11D2A] dark:text-slate-300 dark:hover:text-white transition-colors"
               >
                 {t.footer.privacyNoticeLink}

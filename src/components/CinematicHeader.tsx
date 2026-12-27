@@ -10,7 +10,7 @@ import { MoonIcon, PhoneIcon, SunIcon, WhatsAppIcon } from './ServiceIcons';
 import { useSmoothScroll } from './SmoothScrollProvider';
 
 export function CinematicHeader() {
-  const { language, setLanguage, isRTL, t } = useLanguage();
+  const { language, setLanguage, localizePath, isRTL, t } = useLanguage();
   const { isDark, toggleTheme } = useTheme();
   const { setLocked } = useSmoothScroll();
   const [scrolled, setScrolled] = useState(
@@ -45,10 +45,10 @@ export function CinematicHeader() {
   }, [mobileOpen, setLocked]);
 
   const navLinks = [
-    { href: '/#the-standard', label: t.nav.standard },
-    { href: '/#services', label: t.nav.services },
-    { href: '/#transformations', label: t.nav.transformations },
-    { href: '/#location', label: t.nav.location },
+    { href: localizePath('/#the-standard'), label: t.nav.standard },
+    { href: localizePath('/#services'), label: t.nav.services },
+    { href: localizePath('/#transformations'), label: t.nav.transformations },
+    { href: localizePath('/#location'), label: t.nav.location },
   ];
 
   const themeToggleLabel = isDark
@@ -71,7 +71,7 @@ export function CinematicHeader() {
       <div className="mx-auto flex h-[64px] sm:h-[78px] max-w-7xl items-center justify-between gap-2 sm:gap-4 ps-[max(0.75rem,env(safe-area-inset-left))] pe-[max(0.75rem,env(safe-area-inset-right))] sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link
-          to="/"
+          to={localizePath('/')}
           onClick={() => setMobileOpen(false)}
           className="min-w-0 shrink-0 rounded-lg py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2A]"
           aria-label={t.brand.name}
@@ -177,7 +177,7 @@ export function CinematicHeader() {
           </a>
 
           <Link
-            to="/#booking"
+            to={localizePath('/#booking')}
             className="hidden md:inline-flex min-h-[40px] items-center justify-center rounded-full bg-[#E11D2A] px-5 text-xs sm:text-sm font-bold text-white crimson-glow transition-all duration-200 hover:bg-[#DC2626] active:scale-[0.98]"
           >
             {t.nav.bookService}
@@ -259,7 +259,7 @@ export function CinematicHeader() {
 
                 <div className="pt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5 border-t border-slate-200 dark:border-white/10">
                   <Link
-                    to="/#booking"
+                    to={localizePath('/#booking')}
                     onClick={() => setMobileOpen(false)}
                     className="flex min-h-[48px] items-center justify-center rounded-xl bg-[#E11D2A] px-4 text-sm font-bold text-white crimson-glow"
                   >

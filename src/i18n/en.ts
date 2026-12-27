@@ -4,7 +4,7 @@ export const en: TranslationDictionary = {
   meta: {
     pageTitle: 'SyamZ Garage® | Car Repair & Auto Services in Sharjah, UAE',
     metaDescription:
-      'SyamZ Garage® in Industrial Area 11, Sharjah — car repair, painting, detailing, steam wash, AC & oil change. Open daily 8 AM–9 PM. Call +971 55 541 6655.',
+      'SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance), Industrial Area 11, Sharjah — car repair, painting, detailing, steam wash, AC & oil change. +971 55 541 6655.',
     langSwitchLabel: 'Switch language to Arabic',
     themeSwitchToLight: 'Switch to Light Mode',
     themeSwitchToDark: 'Switch to Dark Mode',

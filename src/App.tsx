@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { BeforeAfterSlider } from './components/BeforeAfterSlider';
 import { CinematicHeader } from './components/CinematicHeader';
@@ -15,7 +15,11 @@ import {
 } from './components/SmoothScrollProvider';
 import { StandardStorySection } from './components/StandardStorySection';
 import { VisualServicesShowcase } from './components/VisualServicesShowcase';
-import { PRIVACY_POLICY_PATH } from './data/seoRoutes';
+import {
+  ARABIC_PREFIX,
+  PRIVACY_POLICY_PATH,
+  stripLocalePrefix,
+} from './data/seoRoutes';
 import {
   isShutterPreloaderEnabled,
   markShutterPreloaderSeen,
@@ -47,11 +51,14 @@ function CinematicShowroomApp() {
     'mechanical',
   ]);
 
+  const basePath = stripLocalePrefix(location.pathname);
+  const prevBasePathRef = useRef(basePath);
+
   const preloaderActive =
     isClient &&
     !preloaderDismissed &&
     (preloaderReplayRequested ||
-      (location.pathname === '/' && isShutterPreloaderEnabled()));
+      (basePath === '/' && isShutterPreloaderEnabled()));
 
   useEffect(() => {
     applyClientSeoMeta(location.pathname, language);
@@ -59,6 +66,9 @@ function CinematicShowroomApp() {
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    const baseChanged = prevBasePathRef.current !== basePath;
+    prevBasePathRef.current = basePath;
+
     if (location.hash) {
       const targetId = location.hash;
       const timer = window.setTimeout(() => {
@@ -66,8 +76,10 @@ function CinematicShowroomApp() {
       }, 60);
       return () => window.clearTimeout(timer);
     }
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname, location.hash, scrollToTarget]);
+    if (baseChanged) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [basePath, location.hash, scrollToTarget]);
 
   const handleToggleService = useCallback(
     (id: SelectableServiceId, scrollToBooking = false) => {
@@ -146,6 +158,7 @@ function CinematicShowroomApp() {
       <main id="main-content" className="flex-1">
         <Routes>
           <Route path="/" element={homePageContent} />
+          <Route path={ARABIC_PREFIX} element={homePageContent} />
           <Route
             path="/services/:slug"
             element={
@@ -154,7 +167,19 @@ function CinematicShowroomApp() {
               />
             }
           />
+          <Route
+            path={`${ARABIC_PREFIX}/services/:slug`}
+            element={
+              <ServiceDetailPage
+                onSelectServiceForBooking={handleSelectServiceForBooking}
+              />
+            }
+          />
           <Route path={PRIVACY_POLICY_PATH} element={<PrivacyPolicyPage />} />
+          <Route
+            path={`${ARABIC_PREFIX}${PRIVACY_POLICY_PATH}`}
+            element={<PrivacyPolicyPage />}
+          />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
         <CinematicLocationFooter onReplayIntro={handleReplayIntro} />

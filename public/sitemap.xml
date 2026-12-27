@@ -1,61 +1,181 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.syamzgarage.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/mechanical-repairs-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/mechanical-repairs-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/mechanical-repairs-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/mechanical-repairs-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/car-wash-steam-cleaning-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-wash-steam-cleaning-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-wash-steam-cleaning-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-wash-steam-cleaning-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/auto-body-repair-painting-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/auto-body-repair-painting-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/auto-body-repair-painting-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/auto-body-repair-painting-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/car-detailing-polishing-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-detailing-polishing-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-detailing-polishing-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-detailing-polishing-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/periodic-maintenance-oil-change-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/periodic-maintenance-oil-change-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/periodic-maintenance-oil-change-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/periodic-maintenance-oil-change-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/car-ac-service-repair-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-ac-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-ac-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-ac-service-repair-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/auto-electrical-computer-diagnostics-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/auto-electrical-computer-diagnostics-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/auto-electrical-computer-diagnostics-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/auto-electrical-computer-diagnostics-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/services/brake-service-repair-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/brake-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/brake-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/brake-service-repair-sharjah" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.syamzgarage.com/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/privacy-policy" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/mechanical-repairs-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/mechanical-repairs-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/mechanical-repairs-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/mechanical-repairs-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/car-wash-steam-cleaning-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-wash-steam-cleaning-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-wash-steam-cleaning-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-wash-steam-cleaning-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/auto-body-repair-painting-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/auto-body-repair-painting-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/auto-body-repair-painting-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/auto-body-repair-painting-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/car-detailing-polishing-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-detailing-polishing-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-detailing-polishing-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-detailing-polishing-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/periodic-maintenance-oil-change-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/periodic-maintenance-oil-change-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/periodic-maintenance-oil-change-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/periodic-maintenance-oil-change-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/car-ac-service-repair-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/car-ac-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/car-ac-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/car-ac-service-repair-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/auto-electrical-computer-diagnostics-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/auto-electrical-computer-diagnostics-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/auto-electrical-computer-diagnostics-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/auto-electrical-computer-diagnostics-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/services/brake-service-repair-sharjah</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/services/brake-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/services/brake-service-repair-sharjah" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/services/brake-service-repair-sharjah" />
+    <lastmod>2026-12-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.syamzgarage.com/ar/privacy-policy</loc>
+    <xhtml:link rel="alternate" hreflang="en-AE" href="https://www.syamzgarage.com/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="ar-AE" href="https://www.syamzgarage.com/ar/privacy-policy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.syamzgarage.com/privacy-policy" />
     <lastmod>2026-12-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>

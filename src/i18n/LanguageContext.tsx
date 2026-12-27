@@ -1,11 +1,16 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
-  useState,
   type ReactNode,
 } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
+import {
+  isArabicPath,
+  localizePath as localizeRoutePath,
+} from '../data/seoRoutes';
 import { ar } from './ar';
 import { en } from './en';
 import type { Direction, Language, TranslationDictionary } from './types';
@@ -15,6 +20,7 @@ interface LanguageContextValue {
   dir: Direction;
   isRTL: boolean;
   t: TranslationDictionary;
+  localizePath: (path: string) => string;
   setLanguage: (lang: Language) => void;
   toggleLanguage: () => void;
 }
@@ -28,20 +34,11 @@ const dictionaries: Record<Language, TranslationDictionary> = {
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
 
-function getInitialLanguage(): Language {
-  if (typeof window === 'undefined') return 'en';
-  try {
-    const saved = window.localStorage.getItem(STORAGE_KEY);
-    if (saved === 'en' || saved === 'ar') return saved;
-  } catch {
-    // Ignore storage access errors in restricted modes
-  }
-  return 'en';
-}
-
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(getInitialLanguage);
+  const location = useLocation();
+  const navigate = useNavigate();
 
+  const language: Language = isArabicPath(location.pathname) ? 'ar' : 'en';
   const dir: Direction = language === 'ar' ? 'rtl' : 'ltr';
   const isRTL = dir === 'rtl';
   const t = dictionaries[language];
@@ -57,17 +54,38 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, [language, dir]);
 
+  const setLanguage = useCallback(
+    (nextLang: Language) => {
+      if (nextLang === language) return;
+      const target = localizeRoutePath(
+        `${location.pathname}${location.hash}`,
+        nextLang,
+      );
+      navigate(target);
+    },
+    [language, location.pathname, location.hash, navigate],
+  );
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === 'en' ? 'ar' : 'en');
+  }, [language, setLanguage]);
+
+  const localizePath = useCallback(
+    (rawPath: string) => localizeRoutePath(rawPath, language),
+    [language],
+  );
+
   const value = useMemo<LanguageContextValue>(
     () => ({
       language,
       dir,
       isRTL,
       t,
-      setLanguage: (lang: Language) => setLanguageState(lang),
-      toggleLanguage: () =>
-        setLanguageState((prev) => (prev === 'en' ? 'ar' : 'en')),
+      localizePath,
+      setLanguage,
+      toggleLanguage,
     }),
-    [language, dir, isRTL, t],
+    [language, dir, isRTL, t, localizePath, setLanguage, toggleLanguage],
   );
 
   return (

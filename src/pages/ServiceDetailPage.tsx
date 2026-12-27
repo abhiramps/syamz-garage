@@ -24,7 +24,7 @@ export function ServiceDetailPage({
 }: ServiceDetailPageProps) {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { language, t } = useLanguage();
+  const { language, localizePath, t } = useLanguage();
 
   const route = getServiceRouteBySlug(slug);
   if (!route) {
@@ -42,7 +42,7 @@ export function ServiceDetailPage({
 
   const handleBookNow = () => {
     onSelectServiceForBooking(route.serviceId);
-    navigate('/#booking');
+    navigate(localizePath('/#booking'));
   };
 
   return (
@@ -53,7 +53,7 @@ export function ServiceDetailPage({
           <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             <li>
               <Link
-                to="/"
+                to={localizePath('/')}
                 className="font-semibold hover:text-[#E11D2A] dark:hover:text-white transition-colors"
               >
                 {t.seoPages.homeLabel}
@@ -64,7 +64,7 @@ export function ServiceDetailPage({
             </li>
             <li>
               <Link
-                to="/#services"
+                to={localizePath('/#services')}
                 className="font-semibold hover:text-[#E11D2A] dark:hover:text-white transition-colors"
               >
                 {t.seoPages.servicesLabel}
@@ -249,7 +249,7 @@ export function ServiceDetailPage({
               {t.seoPages.relatedHeading}
             </h2>
             <Link
-              to="/"
+              to={localizePath('/')}
               className="text-xs sm:text-sm font-bold text-[#E11D2A] hover:underline underline-offset-4"
             >
               {t.seoPages.backToHomeCta}
@@ -262,7 +262,7 @@ export function ServiceDetailPage({
               return (
                 <Link
                   key={rel.slug}
-                  to={rel.path}
+                  to={localizePath(rel.path)}
                   className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-[#E11D2A]/60 dark:border-white/10 dark:bg-[#11141C] dark:hover:border-[#E11D2A]/60"
                 >
                   <p className="text-[11px] font-bold uppercase tracking-wider text-[#E11D2A]">

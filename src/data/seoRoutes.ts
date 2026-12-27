@@ -642,11 +642,50 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
 */
 
 export const PRIVACY_POLICY_PATH = '/privacy-policy';
+export const ARABIC_PREFIX = '/ar';
 
-export const ALL_INDEXABLE_PATHS: string[] = [
+export function isArabicPath(pathname: string): boolean {
+  return pathname === ARABIC_PREFIX || pathname.startsWith(`${ARABIC_PREFIX}/`);
+}
+
+export function stripLocalePrefix(pathname: string): string {
+  if (!pathname || pathname === '/' || pathname === ARABIC_PREFIX || pathname === `${ARABIC_PREFIX}/`) {
+    return '/';
+  }
+  const stripped = pathname.startsWith(`${ARABIC_PREFIX}/`)
+    ? pathname.slice(ARABIC_PREFIX.length)
+    : pathname;
+  return stripped.length > 1 && stripped.endsWith('/')
+    ? stripped.slice(0, -1)
+    : stripped;
+}
+
+export function localizePath(rawPath: string, language: Language): string {
+  const hashIndex = rawPath.indexOf('#');
+  const pathPart = hashIndex >= 0 ? rawPath.slice(0, hashIndex) : rawPath;
+  const hashPart = hashIndex >= 0 ? rawPath.slice(hashIndex) : '';
+  const basePath = stripLocalePrefix(pathPart || '/');
+
+  if (language === 'ar') {
+    const arPath = basePath === '/' ? ARABIC_PREFIX : `${ARABIC_PREFIX}${basePath}`;
+    return `${arPath}${hashPart}`;
+  }
+  return `${basePath}${hashPart}`;
+}
+
+export const ENGLISH_INDEXABLE_PATHS: string[] = [
   '/',
   ...SERVICE_PAGE_ROUTES.map((route) => route.path),
   PRIVACY_POLICY_PATH,
+];
+
+export const ARABIC_INDEXABLE_PATHS: string[] = ENGLISH_INDEXABLE_PATHS.map((p) =>
+  localizePath(p, 'ar'),
+);
+
+export const ALL_INDEXABLE_PATHS: string[] = [
+  ...ENGLISH_INDEXABLE_PATHS,
+  ...ARABIC_INDEXABLE_PATHS,
 ];
 
 export function getServiceRouteBySlug(
