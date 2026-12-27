@@ -137,6 +137,8 @@ export function BeforeAfterSlider({ onBookService }: BeforeAfterSliderProps) {
     onBookService(serviceId);
   };
 
+  const hasMultipleMediaTypes =
+    new Set(COMPLETED_WORKS_GALLERY.map((item) => item.type)).size > 1;
   const filterOptions: GalleryFilter[] = ['all', 'photo', 'video'];
 
   return (
@@ -384,26 +386,28 @@ export function BeforeAfterSlider({ onBookService }: BeforeAfterSliderProps) {
               </p>
             </div>
 
-            {/* Media Type Filter Pills */}
-            <div className="flex flex-wrap gap-2">
-              {filterOptions.map((opt) => {
-                const active = mediaFilter === opt;
-                return (
-                  <button
-                    key={opt}
-                    type="button"
-                    onClick={() => setMediaFilter(opt)}
-                    className={`min-h-[44px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
-                      active
-                        ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
-                        : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
-                    }`}
-                  >
-                    {t.gallery.filters[opt]}
-                  </button>
-                );
-              })}
-            </div>
+            {/* Media Type Filter Pills (rendered when gallery includes both photos and videos) */}
+            {hasMultipleMediaTypes && (
+              <div className="flex flex-wrap gap-2">
+                {filterOptions.map((opt) => {
+                  const active = mediaFilter === opt;
+                  return (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => setMediaFilter(opt)}
+                      className={`min-h-[44px] rounded-full px-4 text-xs font-bold transition-all cursor-pointer ${
+                        active
+                          ? 'bg-[#0B0C0E] text-white dark:bg-white dark:text-[#07080A]'
+                          : 'border border-slate-300 bg-white text-slate-700 hover:border-slate-400 dark:border-white/15 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-white'
+                      }`}
+                    >
+                      {t.gallery.filters[opt]}
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
 
           {/* Responsive Photo & Video Grid */}

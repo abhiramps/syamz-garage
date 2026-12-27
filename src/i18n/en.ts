@@ -67,20 +67,20 @@ export const en: TranslationDictionary = {
       goToSlidePrefix: 'Show photo',
       slides: {
         showroom: {
-          label: 'Our Workshop',
-          alt: 'Sports cars parked on the tiled floor of a bright garage',
+          label: 'Industrial Area 11 Workshop',
+          alt: 'Exterior storefront of SyamZ Garage (Tareeq Al Fakhr Auto Maintenance L.L.C.) in Industrial Area 11, Sharjah',
         },
         mechanical: {
-          label: 'Mechanical Work',
-          alt: 'A mechanic checks the engine of a car raised on a lift',
+          label: 'Multi-Lift Mechanical Hall',
+          alt: 'Multi-bay mechanical workshop hall at SyamZ Garage Sharjah with hydraulic two-post lifts and epoxy floor',
         },
         detailing: {
-          label: 'Detailing',
-          alt: 'A detailer applies a protective film to a car’s body panel',
+          label: 'Performance & Finishing Bay',
+          alt: 'Widebody Dodge Charger and Ford Mustang inside the SyamZ Garage finishing bay beside the WÜRTH paint booth',
         },
-        electrical: {
-          label: 'Electrical Checks',
-          alt: 'Hands testing the fuse and relay box under a car’s bonnet',
+        wash: {
+          label: 'Car Wash & Steam Bays',
+          alt: 'Technician pressure-washing a raised vehicle on a hydraulic wash lift under the SyamZ Garage Sharjah canopy',
         },
       },
     },
@@ -317,7 +317,7 @@ export const en: TranslationDictionary = {
     eyebrow: 'WORKSHOP SHOWCASE',
     heading: 'Photos & videos from the bays',
     subheading:
-      'Explore sample photos and short clips of our detailing, painting, mechanical, and wash divisions. Real customer vehicles are shared only with consent and concealed plates.',
+      'Step inside our Industrial Area 11, Sharjah workshop — real photos of our mechanical lifts, WÜRTH oven paint booth, wash bays, and reception lounge (with number plates concealed for owner privacy), alongside short sample work clips.',
     sampleBadge: 'Sample Preview',
     photoBadge: 'Photo',
     videoBadge: 'Video',
@@ -333,6 +333,41 @@ export const en: TranslationDictionary = {
     prevLabel: 'Previous item',
     nextLabel: 'Next item',
     items: {
+      'work-exterior-facade': {
+        title: 'SyamZ Garage® — Industrial Area 11',
+        caption:
+          'Our multi-bay Sharjah facility opposite the Industrial Area Police Station, with dedicated mechanical, wash, polish, and service lanes.',
+      },
+      'work-mechanical-hall': {
+        title: 'Multi-Lift Mechanical Hall',
+        caption:
+          'Bright epoxy-floored workshop equipped with multiple two-post hydraulic lifts for SUVs, sedans, and daily servicing.',
+      },
+      'work-engine-overhaul': {
+        title: 'Engine Overhaul & Heavy Mechanical Bay',
+        caption:
+          'Complete engine removal, inspection, and precision mechanical rebuilds handled in-house by our workshop technicians.',
+      },
+      'work-paint-booth': {
+        title: 'WÜRTH Oven Paint & Spray Booth',
+        caption:
+          'Dedicated dust-controlled oven spray booth for OEM colour-matched resprays and smooth, baked clear-coat finishes.',
+      },
+      'work-performance-bay': {
+        title: 'Performance & Finishing Bay',
+        caption:
+          'Clean indoor bay beside our spray booth for widebody muscle cars, coupes, and high-gloss finishing before handover.',
+      },
+      'work-wash-steam-bay': {
+        title: 'Hydraulic Lift Car Wash & Steam Bay',
+        caption:
+          'Elevated underbody pressure wash, snow-foam exterior wash, and high-temperature steam sanitization under shaded bays.',
+      },
+      'work-reception-lounge': {
+        title: 'Air-Conditioned Customer Reception',
+        caption:
+          'Comfortable indoor waiting lounge with direct viewing glass into the service bays while your vehicle is inspected.',
+      },
       'work-detailing-reel': {
         title: 'Paint Correction & Polish Reel',
         caption: 'Short before-to-after polish preview from our detailing bay.',
@@ -340,22 +375,6 @@ export const en: TranslationDictionary = {
       'work-paint-booth-reel': {
         title: 'Spray Booth Refinishing Clip',
         caption: 'Panel prep to oven-baked clear-coat gloss transition.',
-      },
-      'work-ceramic-gloss': {
-        title: 'Protective Film & Gloss Finish',
-        caption: 'Precision panel polishing and UV protection for Sharjah heat.',
-      },
-      'work-engine-overhaul': {
-        title: 'Mechanical Bay Inspection',
-        caption: 'Engine, suspension, and brake diagnostics on the hydraulic lift.',
-      },
-      'work-steam-sanitization': {
-        title: 'Thermal Steam Wash & Cabin Care',
-        caption: 'Snow-foam wash paired with interior steam sanitization.',
-      },
-      'work-body-panel-finish': {
-        title: 'Completed Bodywork Delivery',
-        caption: 'Final inspection under showroom lighting before handover.',
       },
     },
   },

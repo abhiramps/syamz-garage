@@ -52,7 +52,8 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
     logo: `${SITE_ORIGIN}/android-chrome-512x512.png`,
     image: [
       `${SITE_ORIGIN}/og-image.png`,
-      `${SITE_ORIGIN}/images/showroom/hero-showroom.webp`,
+      `${SITE_ORIGIN}/images/workshop/workshop-exterior-facade.webp`,
+      `${SITE_ORIGIN}/images/workshop/workshop-mechanical-hall.webp`,
     ],
     telephone: '+971555416655',
     email: 'syamzgarageuae@gmail.com',
