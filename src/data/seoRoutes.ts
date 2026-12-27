@@ -33,7 +33,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'mechanical-repairs-sharjah',
     path: '/services/mechanical-repairs-sharjah',
     serviceId: 'mechanical',
-    image: '/images/showroom/story-mechanical.webp',
+    image: '/images/workshop/workshop-engine-overhaul.webp',
     relatedSlugs: [
       'auto-electrical-computer-diagnostics-sharjah',
       'brake-service-repair-sharjah',
@@ -108,7 +108,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'car-wash-steam-cleaning-sharjah',
     path: '/services/car-wash-steam-cleaning-sharjah',
     serviceId: 'car-wash',
-    image: '/images/showroom/story-steam-wash.webp',
+    image: '/images/workshop/workshop-wash-steam-bay.webp',
     relatedSlugs: [
       'car-detailing-polishing-sharjah',
       'auto-body-repair-painting-sharjah',
@@ -183,7 +183,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'auto-body-repair-painting-sharjah',
     path: '/services/auto-body-repair-painting-sharjah',
     serviceId: 'auto-painting',
-    image: '/images/showroom/story-painting.webp',
+    image: '/images/workshop/workshop-paint-booth.webp',
     relatedSlugs: [
       'car-detailing-polishing-sharjah',
       'car-wash-steam-cleaning-sharjah',
@@ -258,7 +258,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'car-detailing-polishing-sharjah',
     path: '/services/car-detailing-polishing-sharjah',
     serviceId: 'detailing',
-    image: '/images/showroom/story-detailing.webp',
+    image: '/images/workshop/workshop-performance-bay.webp',
     relatedSlugs: [
       'car-wash-steam-cleaning-sharjah',
       'auto-body-repair-painting-sharjah',
@@ -333,7 +333,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'periodic-maintenance-oil-change-sharjah',
     path: '/services/periodic-maintenance-oil-change-sharjah',
     serviceId: 'maintenance',
-    image: '/images/showroom/story-maintenance.webp',
+    image: '/images/workshop/workshop-mechanical-hall.webp',
     relatedSlugs: [
       'car-ac-service-repair-sharjah',
       'brake-service-repair-sharjah',
@@ -408,7 +408,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'car-ac-service-repair-sharjah',
     path: '/services/car-ac-service-repair-sharjah',
     serviceId: 'ac-service',
-    image: '/images/showroom/story-maintenance.webp',
+    image: '/images/workshop/workshop-mechanical-hall.webp',
     relatedSlugs: [
       'periodic-maintenance-oil-change-sharjah',
       'auto-electrical-computer-diagnostics-sharjah',
@@ -558,7 +558,7 @@ export const SERVICE_PAGE_ROUTES: ServicePageRouteConfig[] = [
     slug: 'brake-service-repair-sharjah',
     path: '/services/brake-service-repair-sharjah',
     serviceId: 'brakes',
-    image: '/images/showroom/hero-workshop-mechanical.webp',
+    image: '/images/workshop/workshop-entrance-bays.webp',
     relatedSlugs: [
       'mechanical-repairs-sharjah',
       'periodic-maintenance-oil-change-sharjah',
