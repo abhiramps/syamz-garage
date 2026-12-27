@@ -40,7 +40,7 @@ export interface BookingValidationErrors {
   phone?: string;
 }
 
-export type HeroSlideId = 'showroom' | 'mechanical' | 'detailing' | 'electrical';
+export type HeroSlideId = 'showroom' | 'mechanical' | 'detailing' | 'wash';
 
 export interface PrimaryServiceTranslation {
   title: string;
@@ -219,12 +219,15 @@ export interface TranslationDictionary {
     prevLabel: string;
     nextLabel: string;
     items: Record<
-      | 'work-ceramic-gloss'
-      | 'work-detailing-reel'
-      | 'work-paint-booth-reel'
+      | 'work-exterior-facade'
+      | 'work-mechanical-hall'
       | 'work-engine-overhaul'
-      | 'work-steam-sanitization'
-      | 'work-body-panel-finish',
+      | 'work-paint-booth'
+      | 'work-performance-bay'
+      | 'work-wash-steam-bay'
+      | 'work-reception-lounge'
+      | 'work-detailing-reel'
+      | 'work-paint-booth-reel',
       {
         title: string;
         caption: string;

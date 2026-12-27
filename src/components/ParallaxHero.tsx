@@ -136,8 +136,8 @@ export function ParallaxHero({ introDone }: ParallaxHeroProps) {
             key={currentSlide.id}
             src={currentSlide.image}
             alt={currentSlideCopy.alt}
-            width={1600}
-            height={1067}
+            width={1344}
+            height={756}
             fetchPriority={activeSlide === 0 ? 'high' : 'auto'}
             loading="eager"
             decoding={activeSlide === 0 ? 'sync' : 'async'}

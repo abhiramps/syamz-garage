@@ -3,7 +3,7 @@ import { CONTACT_CONSTANTS } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function PrivacyPolicyPage() {
-  const { t } = useLanguage();
+  const { localizePath, t } = useLanguage();
 
   return (
     <article className="pt-[88px] sm:pt-[112px] pb-16 sm:pb-24 bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
@@ -12,7 +12,7 @@ export function PrivacyPolicyPage() {
           <ol className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
             <li>
               <Link
-                to="/"
+                to={localizePath('/')}
                 className="font-semibold hover:text-[#E11D2A] dark:hover:text-white transition-colors"
               >
                 {t.seoPages.homeLabel}
@@ -56,7 +56,7 @@ export function PrivacyPolicyPage() {
               {t.brand.legalName} · TRN: {CONTACT_CONSTANTS.trn}
             </span>
             <Link
-              to="/"
+              to={localizePath('/')}
               className="inline-flex min-h-[44px] items-center justify-center rounded-full bg-[#E11D2A] px-5 text-xs font-extrabold text-white hover:bg-[#DC2626] transition-colors"
             >
               {t.seoPages.backToHomeCta}

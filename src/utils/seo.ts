@@ -4,6 +4,9 @@ import {
   SERVICE_PAGE_ROUTES,
   SITE_ORIGIN,
   getServiceRouteBySlug,
+  isArabicPath,
+  localizePath,
+  stripLocalePrefix,
   type ServicePageRouteConfig,
 } from '../data/seoRoutes';
 import { ar } from '../i18n/ar';
@@ -11,9 +14,18 @@ import { en } from '../i18n/en';
 import type { Language } from '../i18n/types';
 
 export interface RouteSeoMeta {
+  lang: Language;
+  dir: 'ltr' | 'rtl';
+  ogLocale: 'en_AE' | 'ar_AE';
+  ogLocaleAlternate: 'ar_AE' | 'en_AE';
   title: string;
   description: string;
   canonicalUrl: string;
+  alternates?: {
+    enUrl: string;
+    arUrl: string;
+    xDefaultUrl: string;
+  };
   robots: string;
   ogType: 'website' | 'article';
   ogImage: string;
@@ -33,36 +45,45 @@ const DEFAULT_OG_ALT =
 const BUSINESS_ID = `${SITE_ORIGIN}/#business`;
 const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
 
-export function buildAutoRepairSchema(): Record<string, unknown> {
+export function buildAutoRepairSchema(
+  language: Language = 'en',
+): Record<string, unknown> {
+  const isAr = language === 'ar';
   return {
     '@context': 'https://schema.org',
     '@type': 'AutoRepair',
     '@id': BUSINESS_ID,
-    name: 'SyamZ Garage®',
+    name: isAr ? 'سيامز مرآب | SyamZ Garage®' : 'SyamZ Garage®',
     alternateName: [
       'سيامز مرآب',
       'Tareeq Al Fakhr Auto Maintenance L.L.C.',
       'طريق الفخر لصيانة السيارات ذ.م.م',
     ],
-    legalName: 'Tareeq Al Fakhr Auto Maintenance L.L.C.',
-    slogan: 'Complete Auto Care',
-    description:
-      'Multi-bay automotive repair, car wash, steam wash, auto painting, denting, ceramic detailing, and scheduled maintenance workshop in Industrial Area 11, Sharjah, U.A.E. (Opp. Industrial Area Police Station).',
-    url: `${SITE_ORIGIN}/`,
+    legalName: isAr
+      ? 'طريق الفخر لصيانة السيارات ذ.م.م'
+      : 'Tareeq Al Fakhr Auto Maintenance L.L.C.',
+    slogan: isAr ? 'عناية متكاملة بالسيارات' : 'Complete Auto Care',
+    description: isAr
+      ? 'ورشة متكاملة لصيانة وإصلاح السيارات والغسيل بالبخار والسمكرة والصبغ بالفرن والتلميع والصيانة الدورية في المنطقة الصناعية 11 بالشارقة، إ.ع.م (مقابل مركز شرطة المنطقة الصناعية).'
+      : 'Multi-bay automotive repair, car wash, steam wash, auto painting, denting, ceramic detailing, and scheduled maintenance workshop in Industrial Area 11, Sharjah, U.A.E. (Opp. Industrial Area Police Station).',
+    url: `${SITE_ORIGIN}${localizePath('/', language)}`,
     logo: `${SITE_ORIGIN}/android-chrome-512x512.png`,
     image: [
       `${SITE_ORIGIN}/og-image.png`,
-      `${SITE_ORIGIN}/images/showroom/hero-showroom.webp`,
+      `${SITE_ORIGIN}/images/workshop/workshop-exterior-facade.webp`,
+      `${SITE_ORIGIN}/images/workshop/workshop-mechanical-hall.webp`,
     ],
     telephone: '+971555416655',
     email: 'syamzgarageuae@gmail.com',
     taxID: '104839620200003',
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Industrial Area 11, Opp. Industrial Area Police Station',
+      streetAddress: isAr
+        ? 'المنطقة الصناعية 11، مقابل مركز شرطة المنطقة الصناعية'
+        : 'Industrial Area 11, Opp. Industrial Area Police Station',
       postOfficeBoxNumber: '20151',
-      addressLocality: 'Sharjah',
-      addressRegion: 'Sharjah',
+      addressLocality: isAr ? 'الشارقة' : 'Sharjah',
+      addressRegion: isAr ? 'الشارقة' : 'Sharjah',
       addressCountry: 'AE',
     },
     geo: {
@@ -91,11 +112,11 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
     areaServed: [
       {
         '@type': 'City',
-        name: 'Sharjah',
+        name: isAr ? 'الشارقة' : 'Sharjah',
       },
       {
         '@type': 'Country',
-        name: 'United Arab Emirates',
+        name: isAr ? 'الإمارات العربية المتحدة' : 'United Arab Emirates',
       },
     ],
     hasMap:
@@ -110,15 +131,15 @@ export function buildAutoRepairSchema(): Record<string, unknown> {
     },
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Complete Auto Care Services',
+      name: isAr ? 'خدمات العناية المتكاملة بالسيارات' : 'Complete Auto Care Services',
       itemListElement: SERVICE_PAGE_ROUTES.map((route) => ({
         '@type': 'Offer',
-        url: `${SITE_ORIGIN}${route.path}`,
+        url: `${SITE_ORIGIN}${localizePath(route.path, language)}`,
         itemOffered: {
           '@type': 'Service',
-          name: route.copy.en.shortTitle,
-          description: route.copy.en.metaDescription,
-          url: `${SITE_ORIGIN}${route.path}`,
+          name: route.copy[language].shortTitle,
+          description: route.copy[language].metaDescription,
+          url: `${SITE_ORIGIN}${localizePath(route.path, language)}`,
         },
       })),
     },
@@ -131,7 +152,11 @@ function buildWebSiteSchema(): Record<string, unknown> {
     '@type': 'WebSite',
     '@id': WEBSITE_ID,
     name: 'SyamZ Garage®',
-    alternateName: 'سيامز مرآب',
+    alternateName: [
+      'سيامز مرآب',
+      'Tareeq Al Fakhr Auto Maintenance L.L.C.',
+      'طريق الفخر لصيانة السيارات ذ.م.م',
+    ],
     url: `${SITE_ORIGIN}/`,
     inLanguage: ['en-AE', 'ar-AE'],
     publisher: {
@@ -140,41 +165,49 @@ function buildWebSiteSchema(): Record<string, unknown> {
   };
 }
 
-function buildHomepageFaqSchema(): Record<string, unknown> {
+function buildHomepageFaqSchema(language: Language): Record<string, unknown> {
+  const dict = language === 'ar' ? ar : en;
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     mainEntity: FAQ_ITEMS.map((item) => ({
       '@type': 'Question',
-      name: en.faq.items[item.id].question,
+      name: dict.faq.items[item.id].question,
       acceptedAnswer: {
         '@type': 'Answer',
-        text: en.faq.items[item.id].answer,
+        text: dict.faq.items[item.id].answer,
       },
     })),
   };
 }
 
-function buildServiceSchemas(route: ServicePageRouteConfig): Record<string, unknown>[] {
-  const canonicalUrl = `${SITE_ORIGIN}${route.path}`;
+function buildServiceSchemas(
+  route: ServicePageRouteConfig,
+  language: Language,
+): Record<string, unknown>[] {
+  const isAr = language === 'ar';
+  const copy = route.copy[language];
+  const canonicalUrl = `${SITE_ORIGIN}${localizePath(route.path, language)}`;
+  const homeUrl = `${SITE_ORIGIN}${localizePath('/', language)}`;
+
   const serviceSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    name: route.copy.en.h1,
-    serviceType: route.copy.en.shortTitle,
-    description: route.copy.en.metaDescription,
+    name: copy.h1,
+    serviceType: copy.shortTitle,
+    description: copy.metaDescription,
     url: canonicalUrl,
     image: `${SITE_ORIGIN}${route.image}`,
     provider: {
       '@type': 'AutoRepair',
       '@id': BUSINESS_ID,
-      name: 'SyamZ Garage®',
+      name: isAr ? 'سيامز مرآب | SyamZ Garage®' : 'SyamZ Garage®',
       telephone: '+971555416655',
-      url: `${SITE_ORIGIN}/`,
+      url: homeUrl,
     },
     areaServed: {
       '@type': 'City',
-      name: 'Sharjah',
+      name: isAr ? 'الشارقة' : 'Sharjah',
     },
   };
 
@@ -185,13 +218,13 @@ function buildServiceSchemas(route: ServicePageRouteConfig): Record<string, unkn
       {
         '@type': 'ListItem',
         position: 1,
-        name: 'Home',
-        item: `${SITE_ORIGIN}/`,
+        name: isAr ? 'الرئيسية' : 'Home',
+        item: homeUrl,
       },
       {
         '@type': 'ListItem',
         position: 2,
-        name: route.copy.en.shortTitle,
+        name: copy.shortTitle,
         item: canonicalUrl,
       },
     ],
@@ -200,7 +233,7 @@ function buildServiceSchemas(route: ServicePageRouteConfig): Record<string, unkn
   const faqSchema: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: route.copy.en.faqs.map((faq) => ({
+    mainEntity: copy.faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {
@@ -213,74 +246,105 @@ function buildServiceSchemas(route: ServicePageRouteConfig): Record<string, unkn
   return [serviceSchema, breadcrumbSchema, faqSchema];
 }
 
-function normalizePathname(pathname: string): string {
-  if (!pathname || pathname === '/') return '/';
-  return pathname.endsWith('/') ? pathname.slice(0, -1) : pathname;
+function buildAlternates(basePath: string) {
+  const enUrl = `${SITE_ORIGIN}${localizePath(basePath, 'en')}`;
+  const arUrl = `${SITE_ORIGIN}${localizePath(basePath, 'ar')}`;
+  return {
+    enUrl,
+    arUrl,
+    xDefaultUrl: enUrl,
+  };
 }
 
 export function getRouteSeoMeta(
   pathname: string,
-  language: Language = 'en',
+  language?: Language,
 ): RouteSeoMeta {
-  const cleanPath = normalizePathname(pathname);
-  const dict = language === 'ar' ? ar : en;
+  const resolvedLang: Language = language ?? (isArabicPath(pathname) ? 'ar' : 'en');
+  const isAr = resolvedLang === 'ar';
+  const basePath = stripLocalePrefix(pathname);
+  const dict = isAr ? ar : en;
+  const ogLocale = isAr ? 'ar_AE' : 'en_AE';
+  const ogLocaleAlternate = isAr ? 'en_AE' : 'ar_AE';
+  const defaultOgAlt = isAr
+    ? 'سيامز مرآب (طريق الفخر لصيانة السيارات ذ.م.م) — عناية متكاملة بالسيارات في المنطقة الصناعية 11 بالشارقة'
+    : DEFAULT_OG_ALT;
 
-  if (cleanPath === '/') {
+  if (basePath === '/') {
+    const alternates = buildAlternates('/');
     return {
+      lang: resolvedLang,
+      dir: isAr ? 'rtl' : 'ltr',
+      ogLocale,
+      ogLocaleAlternate,
       title: dict.meta.pageTitle,
       description: dict.meta.metaDescription,
-      canonicalUrl: `${SITE_ORIGIN}/`,
+      canonicalUrl: isAr ? alternates.arUrl : alternates.enUrl,
+      alternates,
       robots: INDEX_ROBOTS,
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_ALT,
+      ogImageAlt: defaultOgAlt,
       jsonLdBlocks: [
-        buildAutoRepairSchema(),
+        buildAutoRepairSchema(resolvedLang),
         buildWebSiteSchema(),
-        buildHomepageFaqSchema(),
+        buildHomepageFaqSchema(resolvedLang),
       ],
     };
   }
 
-  if (cleanPath.startsWith('/services/')) {
-    const slug = cleanPath.slice('/services/'.length);
+  if (basePath.startsWith('/services/')) {
+    const slug = basePath.slice('/services/'.length);
     const serviceRoute = getServiceRouteBySlug(slug);
     if (serviceRoute) {
-      const copy = serviceRoute.copy[language];
+      const copy = serviceRoute.copy[resolvedLang];
+      const alternates = buildAlternates(serviceRoute.path);
       return {
+        lang: resolvedLang,
+        dir: isAr ? 'rtl' : 'ltr',
+        ogLocale,
+        ogLocaleAlternate,
         title: copy.metaTitle,
         description: copy.metaDescription,
-        canonicalUrl: `${SITE_ORIGIN}${serviceRoute.path}`,
+        canonicalUrl: isAr ? alternates.arUrl : alternates.enUrl,
+        alternates,
         robots: INDEX_ROBOTS,
         ogType: 'website',
         ogImage: `${SITE_ORIGIN}${serviceRoute.image}`,
-        ogImageAlt: `${copy.h1} — SyamZ Garage® Sharjah`,
-        jsonLdBlocks: buildServiceSchemas(serviceRoute),
+        ogImageAlt: isAr
+          ? `${copy.h1} — سيامز مرآب الشارقة`
+          : `${copy.h1} — SyamZ Garage® Sharjah`,
+        jsonLdBlocks: buildServiceSchemas(serviceRoute, resolvedLang),
       };
     }
   }
 
-  if (cleanPath === PRIVACY_POLICY_PATH) {
-    const canonicalUrl = `${SITE_ORIGIN}${PRIVACY_POLICY_PATH}`;
+  if (basePath === PRIVACY_POLICY_PATH) {
+    const alternates = buildAlternates(PRIVACY_POLICY_PATH);
+    const canonicalUrl = isAr ? alternates.arUrl : alternates.enUrl;
+    const homeUrl = `${SITE_ORIGIN}${localizePath('/', resolvedLang)}`;
     return {
-      title:
-        language === 'ar'
-          ? 'إشعار الخصوصية | سيامز مرآب — الشارقة، إ.ع.م'
-          : 'Privacy Notice | SyamZ Garage® — Sharjah, UAE',
-      description:
-        language === 'ar'
-          ? 'كيف تتعامل شركة طريق الفخر لصيانة السيارات ذ.م.م (سيامز مرآب) في الشارقة مع بيانات الحجز وصور المركبات وتفضيلات المتصفح.'
-          : 'How SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C., Sharjah) handles booking details, workshop media, and local browser preferences.',
+      lang: resolvedLang,
+      dir: isAr ? 'rtl' : 'ltr',
+      ogLocale,
+      ogLocaleAlternate,
+      title: isAr
+        ? 'إشعار الخصوصية | سيامز مرآب (طريق الفخر لصيانة السيارات) — الشارقة'
+        : 'Privacy Notice | SyamZ Garage® — Sharjah, UAE',
+      description: isAr
+        ? 'كيف تتعامل شركة طريق الفخر لصيانة السيارات ذ.م.م (سيامز مرآب) في الشارقة مع بيانات الحجز وصور المركبات وتفضيلات المتصفح.'
+        : 'How SyamZ Garage® (Tareeq Al Fakhr Auto Maintenance L.L.C., Sharjah) handles booking details, workshop media, and local browser preferences.',
       canonicalUrl,
+      alternates,
       robots: INDEX_ROBOTS,
       ogType: 'website',
       ogImage: DEFAULT_OG_IMAGE,
-      ogImageAlt: DEFAULT_OG_ALT,
+      ogImageAlt: defaultOgAlt,
       jsonLdBlocks: [
         {
           '@context': 'https://schema.org',
           '@type': 'WebPage',
-          name: 'Privacy Notice | SyamZ Garage®',
+          name: isAr ? 'إشعار الخصوصية | سيامز مرآب' : 'Privacy Notice | SyamZ Garage®',
           url: canonicalUrl,
           isPartOf: { '@id': WEBSITE_ID },
         },
@@ -291,13 +355,13 @@ export function getRouteSeoMeta(
             {
               '@type': 'ListItem',
               position: 1,
-              name: 'Home',
-              item: `${SITE_ORIGIN}/`,
+              name: isAr ? 'الرئيسية' : 'Home',
+              item: homeUrl,
             },
             {
               '@type': 'ListItem',
               position: 2,
-              name: 'Privacy Notice',
+              name: isAr ? 'إشعار الخصوصية' : 'Privacy Notice',
               item: canonicalUrl,
             },
           ],
@@ -307,19 +371,21 @@ export function getRouteSeoMeta(
   }
 
   return {
-    title:
-      language === 'ar'
-        ? 'الصفحة غير موجودة (404) | سيامز مرآب'
-        : 'Page Not Found (404) | SyamZ Garage®',
-    description:
-      language === 'ar'
-        ? 'الصفحة التي تبحث عنها غير متوفرة. عد إلى الصفحة الرئيسية لسيامز مرآب في المنطقة الصناعية 11 بالشارقة.'
-        : 'The requested page could not be found. Return to SyamZ Garage® in Industrial Area 11, Sharjah, U.A.E.',
-    canonicalUrl: `${SITE_ORIGIN}/`,
+    lang: resolvedLang,
+    dir: isAr ? 'rtl' : 'ltr',
+    ogLocale,
+    ogLocaleAlternate,
+    title: isAr
+      ? 'الصفحة غير موجودة (404) | سيامز مرآب'
+      : 'Page Not Found (404) | SyamZ Garage®',
+    description: isAr
+      ? 'الصفحة التي تبحث عنها غير متوفرة. عد إلى الصفحة الرئيسية لسيامز مرآب في المنطقة الصناعية 11 بالشارقة.'
+      : 'The requested page could not be found. Return to SyamZ Garage® in Industrial Area 11, Sharjah, U.A.E.',
+    canonicalUrl: `${SITE_ORIGIN}${localizePath('/', resolvedLang)}`,
     robots: NOINDEX_ROBOTS,
     ogType: 'website',
     ogImage: DEFAULT_OG_IMAGE,
-    ogImageAlt: DEFAULT_OG_ALT,
+    ogImageAlt: defaultOgAlt,
     jsonLdBlocks: [],
     isNotFound: true,
   };
@@ -332,22 +398,47 @@ function setMetaContent(selector: string, content: string): void {
   }
 }
 
+function setAlternateLink(hreflang: string, href: string | undefined): void {
+  const selector = `link[rel="alternate"][hreflang="${hreflang}"]`;
+  const existing = document.querySelector<HTMLLinkElement>(selector);
+  if (!href) {
+    existing?.remove();
+    return;
+  }
+  if (existing) {
+    existing.href = href;
+  } else {
+    const link = document.createElement('link');
+    link.rel = 'alternate';
+    link.hreflang = hreflang;
+    link.href = href;
+    document.head.appendChild(link);
+  }
+}
+
 export function applyClientSeoMeta(pathname: string, language: Language): void {
   if (typeof document === 'undefined') return;
   const meta = getRouteSeoMeta(pathname, language);
   document.title = meta.title;
   setMetaContent('meta[name="description"]', meta.description);
   setMetaContent('meta[name="robots"]', meta.robots);
+  setMetaContent('meta[property="og:locale"]', meta.ogLocale);
+  setMetaContent('meta[property="og:locale:alternate"]', meta.ogLocaleAlternate);
   setMetaContent('meta[property="og:title"]', meta.title);
   setMetaContent('meta[property="og:description"]', meta.description);
   setMetaContent('meta[property="og:url"]', meta.canonicalUrl);
   setMetaContent('meta[property="og:image"]', meta.ogImage);
+  setMetaContent('meta[property="og:image:alt"]', meta.ogImageAlt);
   setMetaContent('meta[name="twitter:title"]', meta.title);
   setMetaContent('meta[name="twitter:description"]', meta.description);
   setMetaContent('meta[name="twitter:image"]', meta.ogImage);
+  setMetaContent('meta[name="twitter:image:alt"]', meta.ogImageAlt);
 
   const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
   if (canonical) {
     canonical.href = meta.canonicalUrl;
   }
+  setAlternateLink('en-AE', meta.alternates?.enUrl);
+  setAlternateLink('ar-AE', meta.alternates?.arUrl);
+  setAlternateLink('x-default', meta.alternates?.xDefaultUrl);
 }

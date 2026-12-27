@@ -54,20 +54,35 @@ function getDubaiIsoDate() {
   return `${y}-${m}-${d}`;
 }
 
-function buildSitemapXml(origin, paths, lastmod) {
+function buildHreflangLinks(alternates) {
+  if (!alternates) return '';
+  return [
+    `    <link rel="alternate" hreflang="en-AE" href="${escapeHtmlAttr(alternates.enUrl)}" />`,
+    `    <link rel="alternate" hreflang="ar-AE" href="${escapeHtmlAttr(alternates.arUrl)}" />`,
+    `    <link rel="alternate" hreflang="x-default" href="${escapeHtmlAttr(alternates.xDefaultUrl)}" />`,
+  ].join('\n');
+}
+
+function buildSitemapXml(origin, paths, lastmod, stripLocalePrefix, localizePath) {
   const urls = paths
     .map((routePath) => {
+      const basePath = stripLocalePrefix(routePath);
       const loc = routePath === '/' ? `${origin}/` : `${origin}${routePath}`;
+      const enHref = `${origin}${localizePath(basePath, 'en')}`;
+      const arHref = `${origin}${localizePath(basePath, 'ar')}`;
       const priority =
-        routePath === '/'
+        basePath === '/'
           ? '1.0'
-          : routePath.startsWith('/services/')
+          : basePath.startsWith('/services/')
             ? '0.9'
             : '0.4';
-      const changefreq = routePath === '/privacy-policy' ? 'yearly' : 'weekly';
+      const changefreq = basePath === '/privacy-policy' ? 'yearly' : 'weekly';
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,
+        `    <xhtml:link rel="alternate" hreflang="en-AE" href="${enHref}" />`,
+        `    <xhtml:link rel="alternate" hreflang="ar-AE" href="${arHref}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${enHref}" />`,
         `    <lastmod>${lastmod}</lastmod>`,
         `    <changefreq>${changefreq}</changefreq>`,
         `    <priority>${priority}</priority>`,
@@ -76,7 +91,7 @@ function buildSitemapXml(origin, paths, lastmod) {
     })
     .join('\n');
 
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls}\n</urlset>\n`;
 }
 
 async function main() {
@@ -84,9 +99,13 @@ async function main() {
   const template = fs.readFileSync(templatePath, 'utf-8');
 
   const ssrEntryFile = path.join(SSR_DIR, 'entry-server.js');
-  const { render, ALL_INDEXABLE_PATHS, SITE_ORIGIN } = await import(
-    pathToFileURL(ssrEntryFile).href
-  );
+  const {
+    render,
+    ALL_INDEXABLE_PATHS,
+    SITE_ORIGIN,
+    stripLocalePrefix,
+    localizePath,
+  } = await import(pathToFileURL(ssrEntryFile).href);
 
   const routesToRender = [...ALL_INDEXABLE_PATHS, '/404'];
 
@@ -94,6 +113,11 @@ async function main() {
     const { appHtml, seoMeta } = render(routePath);
 
     let html = template;
+    html = replaceTag(
+      html,
+      /<html\s+lang="[^"]*"\s+dir="[^"]*">/,
+      `<html lang="${escapeHtmlAttr(seoMeta.lang)}" dir="${escapeHtmlAttr(seoMeta.dir)}">`,
+    );
     html = replaceTag(
       html,
       /<title>[\s\S]*?<\/title>/,
@@ -113,6 +137,23 @@ async function main() {
       html,
       /<link\s+rel="canonical"[\s\S]*?\/>/,
       `<link rel="canonical" href="${escapeHtmlAttr(seoMeta.canonicalUrl)}" />`,
+    );
+    html = replaceTag(
+      html,
+      /<!-- SEO_HREFLANG_START -->[\s\S]*?<!-- SEO_HREFLANG_END -->/,
+      seoMeta.alternates
+        ? `<!-- SEO_HREFLANG_START -->\n${buildHreflangLinks(seoMeta.alternates)}\n    <!-- SEO_HREFLANG_END -->`
+        : '<!-- SEO_HREFLANG_START --><!-- SEO_HREFLANG_END -->',
+    );
+    html = replaceTag(
+      html,
+      /<meta\s+property="og:locale"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:locale" content="${escapeHtmlAttr(seoMeta.ogLocale)}" />`,
+    );
+    html = replaceTag(
+      html,
+      /<meta\s+property="og:locale:alternate"\s+content="[^"]*"\s*\/>/,
+      `<meta property="og:locale:alternate" content="${escapeHtmlAttr(seoMeta.ogLocaleAlternate)}" />`,
     );
     html = replaceTag(
       html,
@@ -186,7 +227,13 @@ async function main() {
   }
 
   const lastmod = getDubaiIsoDate();
-  const sitemapXml = buildSitemapXml(SITE_ORIGIN, ALL_INDEXABLE_PATHS, lastmod);
+  const sitemapXml = buildSitemapXml(
+    SITE_ORIGIN,
+    ALL_INDEXABLE_PATHS,
+    lastmod,
+    stripLocalePrefix,
+    localizePath,
+  );
   fs.writeFileSync(path.join(DIST_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   fs.writeFileSync(path.join(PUBLIC_DIR, 'sitemap.xml'), sitemapXml, 'utf-8');
   console.log(

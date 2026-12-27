@@ -32,7 +32,7 @@ export function VisualServicesShowcase({
   onToggleService,
   onBookSpecificService,
 }: VisualServicesShowcaseProps) {
-  const { t } = useLanguage();
+  const { localizePath, t } = useLanguage();
   const { setLocked } = useSmoothScroll();
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>('all');
   const [inspectedService, setInspectedService] =
@@ -230,7 +230,7 @@ export function VisualServicesShowcase({
                     return (
                       <div className="mt-2.5">
                         <Link
-                          to={serviceRoute.path}
+                          to={localizePath(serviceRoute.path)}
                           onClick={(e) => e.stopPropagation()}
                           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-200 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-[#E11D2A]"
                         >

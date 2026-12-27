@@ -3,12 +3,15 @@ import type { PrimaryServiceId } from '../i18n/types';
 export type BeforeAfterPairId = 'paint-correction' | 'body-respray' | 'steam-restoration';
 
 export type GalleryWorkId =
-  | 'work-ceramic-gloss'
-  | 'work-detailing-reel'
-  | 'work-paint-booth-reel'
+  | 'work-exterior-facade'
+  | 'work-mechanical-hall'
   | 'work-engine-overhaul'
-  | 'work-steam-sanitization'
-  | 'work-body-panel-finish';
+  | 'work-paint-booth'
+  | 'work-performance-bay'
+  | 'work-wash-steam-bay'
+  | 'work-reception-lounge'
+  | 'work-detailing-reel'
+  | 'work-paint-booth-reel';
 
 export type GalleryMediaType = 'photo' | 'video';
 
@@ -63,11 +66,72 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPairConfig[] = [
 ];
 
 /**
- * Completed Works Gallery (sample photos & videos).
- * Swap `src` / `poster` with real workshop photos & videos (with number plates concealed)
- * and flip `isSample: false` once approved client assets are ready.
+ * Workshop Showcase Gallery (real AI-enhanced workshop photos with plates concealed + sample short reels).
  */
 export const COMPLETED_WORKS_GALLERY: GalleryWorkItemConfig[] = [
+  {
+    id: 'work-exterior-facade',
+    type: 'photo',
+    serviceId: 'maintenance',
+    src: '/images/workshop/workshop-exterior-facade.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
+  {
+    id: 'work-mechanical-hall',
+    type: 'photo',
+    serviceId: 'mechanical',
+    src: '/images/workshop/workshop-mechanical-hall.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
+  {
+    id: 'work-engine-overhaul',
+    type: 'photo',
+    serviceId: 'mechanical',
+    src: '/images/workshop/workshop-engine-overhaul.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
+  {
+    id: 'work-paint-booth',
+    type: 'photo',
+    serviceId: 'auto-painting',
+    src: '/images/workshop/workshop-paint-booth.webp',
+    width: 1248,
+    height: 832,
+    isSample: false,
+  },
+  {
+    id: 'work-performance-bay',
+    type: 'photo',
+    serviceId: 'detailing',
+    src: '/images/workshop/workshop-performance-bay.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
+  {
+    id: 'work-wash-steam-bay',
+    type: 'photo',
+    serviceId: 'car-wash',
+    src: '/images/workshop/workshop-wash-steam-bay.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
+  {
+    id: 'work-reception-lounge',
+    type: 'photo',
+    serviceId: 'maintenance',
+    src: '/images/workshop/workshop-reception-lounge.webp',
+    width: 1344,
+    height: 756,
+    isSample: false,
+  },
   {
     id: 'work-detailing-reel',
     type: 'video',
@@ -84,46 +148,10 @@ export const COMPLETED_WORKS_GALLERY: GalleryWorkItemConfig[] = [
     type: 'video',
     serviceId: 'auto-painting',
     src: '/videos/gallery/sample-paint-booth.mp4',
-    poster: '/images/showroom/story-painting.webp',
+    poster: '/images/workshop/workshop-paint-booth.webp',
     duration: '0:04',
     width: 960,
     height: 540,
-    isSample: true,
-  },
-  {
-    id: 'work-ceramic-gloss',
-    type: 'photo',
-    serviceId: 'detailing',
-    src: '/images/showroom/hero-workshop-detailing.webp',
-    width: 1600,
-    height: 1067,
-    isSample: true,
-  },
-  {
-    id: 'work-engine-overhaul',
-    type: 'photo',
-    serviceId: 'mechanical',
-    src: '/images/showroom/hero-workshop-mechanical.webp',
-    width: 1600,
-    height: 1067,
-    isSample: true,
-  },
-  {
-    id: 'work-steam-sanitization',
-    type: 'photo',
-    serviceId: 'car-wash',
-    src: '/images/showroom/story-steam-wash.webp',
-    width: 1200,
-    height: 670,
-    isSample: true,
-  },
-  {
-    id: 'work-body-panel-finish',
-    type: 'photo',
-    serviceId: 'auto-painting',
-    src: '/images/showroom/hero-showroom.webp',
-    width: 1600,
-    height: 1067,
     isSample: true,
   },
 ];

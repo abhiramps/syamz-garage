@@ -32,7 +32,7 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     id: 'mechanical',
     code: '01',
     category: 'mechanical',
-    image: '/images/showroom/story-mechanical.webp',
+    image: '/images/workshop/workshop-engine-overhaul.webp',
     relatedCapabilities: ['diagnostics', 'electrical', 'brakes'],
     featured: true,
   },
@@ -40,28 +40,28 @@ export const PRIMARY_SERVICES: PrimaryServiceConfig[] = [
     id: 'car-wash',
     code: '02',
     category: 'wash-detailing',
-    image: '/images/showroom/story-steam-wash.webp',
+    image: '/images/workshop/workshop-wash-steam-bay.webp',
     relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'auto-painting',
     code: '03',
     category: 'body-paint',
-    image: '/images/showroom/story-painting.webp',
+    image: '/images/workshop/workshop-paint-booth.webp',
     relatedCapabilities: ['denting'],
   },
   {
     id: 'detailing',
     code: '04',
     category: 'wash-detailing',
-    image: '/images/showroom/story-detailing.webp',
+    image: '/images/workshop/workshop-performance-bay.webp',
     relatedCapabilities: ['steam-wash'],
   },
   {
     id: 'maintenance',
     code: '05',
     category: 'maintenance',
-    image: '/images/showroom/story-maintenance.webp',
+    image: '/images/workshop/workshop-mechanical-hall.webp',
     relatedCapabilities: [
       'oil-change',
       'ac-service',
@@ -106,24 +106,24 @@ export interface HeroSlideConfig {
 export const HERO_CAROUSEL_SLIDES: HeroSlideConfig[] = [
   {
     id: 'mechanical',
-    image: '/images/showroom/hero-workshop-mechanical.webp',
+    image: '/images/workshop/workshop-mechanical-hall.webp',
   },
   {
     id: 'showroom',
-    image: '/images/showroom/hero-showroom.webp',
+    image: '/images/workshop/workshop-exterior-facade.webp',
   },
   {
     id: 'detailing',
-    image: '/images/showroom/hero-workshop-detailing.webp',
+    image: '/images/workshop/workshop-performance-bay.webp',
   },
   {
-    id: 'electrical',
-    image: '/images/showroom/hero-workshop-electrical.webp',
+    id: 'wash',
+    image: '/images/workshop/workshop-wash-steam-bay.webp',
   },
 ];
 
 export const SHOWROOM_MEDIA = {
-  hero: '/images/showroom/hero-showroom.webp',
+  hero: '/images/workshop/workshop-exterior-facade.webp',
   compareBefore: '/images/showroom/compare-before.webp',
   compareAfter: '/images/showroom/compare-after.webp',
 } as const;

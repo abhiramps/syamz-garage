@@ -5,7 +5,7 @@ import { CONTACT_CONSTANTS } from '../data/services';
 import { useLanguage } from '../i18n/LanguageContext';
 
 export function NotFoundPage() {
-  const { language, t } = useLanguage();
+  const { language, localizePath, t } = useLanguage();
 
   return (
     <section className="pt-[104px] sm:pt-[132px] pb-20 sm:pb-28 bg-[#F8F9FA] text-[#0B0C0E] dark:bg-[#07080A] dark:text-white transition-colors duration-300">
@@ -24,7 +24,7 @@ export function NotFoundPage() {
 
         <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           <Link
-            to="/"
+            to={localizePath('/')}
             className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#E11D2A] px-6 text-sm font-extrabold text-white crimson-glow hover:bg-[#DC2626] transition-colors"
           >
             {t.seoPages.notFoundHomeCta}
@@ -54,7 +54,7 @@ export function NotFoundPage() {
           {SERVICE_PAGE_ROUTES.map((route) => (
             <Link
               key={route.slug}
-              to={route.path}
+              to={localizePath(route.path)}
               className="rounded-2xl border border-slate-200 bg-white px-4 py-3.5 text-xs sm:text-sm font-bold text-[#0B0C0E] hover:border-[#E11D2A] hover:text-[#E11D2A] dark:border-white/10 dark:bg-[#11141C] dark:text-slate-100 dark:hover:border-[#E11D2A] transition-colors"
             >
               {route.copy[language].shortTitle}
